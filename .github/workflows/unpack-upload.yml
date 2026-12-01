@@ -1,0 +1,65 @@
+name: Auto Unpack Uploaded ZIP
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract uploaded zip and update files
+        run: |
+          set -e
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No root .zip file found. Nothing to unpack."
+            exit 0
+          fi
+
+          rm -rf /tmp/_unpacked
+          mkdir -p /tmp/_unpacked
+          unzip -q -o "$ZIP_FILE" -d /tmp/_unpacked
+
+          SRC_DIR="/tmp/_unpacked"
+          TOP_COUNT=$(find "$SRC_DIR" -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$TOP_COUNT" -eq 1 ]; then
+            ONLY_ITEM=$(find "$SRC_DIR" -mindepth 1 -maxdepth 1)
+            if [ -d "$ONLY_ITEM" ] && [ -f "$ONLY_ITEM/package.json" ]; then
+              SRC_DIR="$ONLY_ITEM"
+            fi
+          fi
+
+          rm -rf "$SRC_DIR/node_modules" "$SRC_DIR/dist" "$SRC_DIR/.git" "$SRC_DIR/.github"
+          rm -f "$SRC_DIR/public/Billionaire-Watch-SEO-Optimized.zip"
+
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='*.zip' \
+            "$SRC_DIR/" ./
+
+          rm -f *.zip
+          rm -rf /tmp/_unpacked
+
+      - name: Commit unpacked site files
+        run: |
+          git config user.name "Akshat Kumar"
+          git config user.email "coder96xd@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Deploy updated BillionaireWatch from uploaded zip"
+          git push
