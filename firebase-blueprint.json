@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account preferences and display profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "Verified account email" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "currency": { "type": "string", "enum": ["INR", "USD", "EUR"], "description": "Preferred display currency (INR default)" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "currency", "createdAt", "updatedAt"]
+    },
+    "FinancialProfile": {
+      "title": "FinancialProfile",
+      "description": "User-supplied personal financial snapshot for My Wealth Plan (never stores bank credentials or card numbers).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "monthlyIncomeInr": { "type": "number" },
+        "monthlyFixedExpensesInr": { "type": "number" },
+        "monthlyVariableExpensesInr": { "type": "number" },
+        "cashSavingsInr": { "type": "number" },
+        "investmentsInr": { "type": "number" },
+        "propertyAssetsInr": { "type": "number" },
+        "otherAssetsInr": { "type": "number" },
+        "totalDebtInr": { "type": "number" },
+        "monthlyDebtPaymentsInr": { "type": "number" },
+        "avgDebtInterestPct": { "type": "number" },
+        "primaryGoal": { "type": "string" },
+        "goalTargetAmountInr": { "type": "number" },
+        "goalTargetMonths": { "type": "number" },
+        "educationLevel": { "type": "string" },
+        "primarySkills": { "type": "string" },
+        "careerOpportunity": { "type": "string" },
+        "incomeStability": { "type": "string", "enum": ["stable", "variable", "freelance", "starting_out"] },
+        "dependentsCount": { "type": "number" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "monthlyIncomeInr", "monthlyFixedExpensesInr", "monthlyVariableExpensesInr", "cashSavingsInr", "investmentsInr", "totalDebtInr", "monthlyDebtPaymentsInr", "updatedAt"]
+    },
+    "WealthPlanReport": {
+      "title": "WealthPlanReport",
+      "description": "Saved deterministic financial calculation + 7-section advisor report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "inputsJson": { "type": "string" },
+        "metricsJson": { "type": "string" },
+        "sectionsJson": { "type": "string" },
+        "sourceMode": { "type": "string", "enum": ["gemini", "deterministic-fallback"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "inputsJson", "metricsJson", "sectionsJson", "sourceMode", "createdAt", "updatedAt"]
+    },
+    "FinancialGoal": {
+      "title": "FinancialGoal",
+      "description": "User financial milestone tracked inside the dashboard.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmountInr": { "type": "number" },
+        "currentSavedInr": { "type": "number" },
+        "targetMonths": { "type": "number" },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "targetAmountInr", "currentSavedInr", "targetMonths", "priority", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile."
+    },
+    "/users/{userId}/financialProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/FinancialProfile" },
+      "description": "User personal financial profile snapshot (current)."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/WealthPlanReport" },
+      "description": "Saved personal wealth plan reports."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/FinancialGoal" },
+      "description": "User financial milestones and progress trackers."
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "secCiks": {
+    "TSLA": { "cik": "0001318605", "entity": "Tesla, Inc.", "filingType": "SEC Form 4 / DEF 14A" },
+    "AMZN": { "cik": "0001018724", "entity": "Amazon.com, Inc.", "filingType": "SEC Form 4 / Schedule 13G" },
+    "GOOGL": { "cik": "0001652044", "entity": "Alphabet Inc.", "filingType": "SEC Schedule 13G / DEF 14A" },
+    "META": { "cik": "0001326801", "entity": "Meta Platforms, Inc.", "filingType": "SEC Form 4 / Schedule 13G" },
+    "DELL": { "cik": "0001571996", "entity": "Dell Technologies Inc.", "filingType": "SEC Form 4 / Schedule 13D" },
+    "AVGO": { "cik": "0001730168", "entity": "Broadcom Inc.", "filingType": "SEC Form 4 / 13D Disclosure" },
+    "BRK-B": { "cik": "0001067983", "entity": "Berkshire Hathaway Inc.", "filingType": "SEC Form 4 / Proxy 14A" },
+    "WMT": { "cik": "0000104169", "entity": "Walmart Inc.", "filingType": "SEC Form 4 / Schedule 13D" },
+    "MSFT": { "cik": "0000789019", "entity": "Microsoft Corporation", "filingType": "SEC Form 4 / Proxy 14A" },
+    "ORCL": { "cik": "0001341439", "entity": "Oracle Corporation", "filingType": "SEC Form 4 / Proxy 14A" },
+    "NVDA": { "cik": "0001045810", "entity": "NVIDIA Corporation", "filingType": "SEC Form 4 / Proxy 14A" },
+    "IBKR": { "cik": "0001381197", "entity": "Interactive Brokers Group, Inc.", "filingType": "SEC Form 4 / 10-K" },
+    "NKE": { "cik": "0000320187", "entity": "NIKE, Inc.", "filingType": "SEC Form 4 / Proxy 14A" },
+    "BX": { "cik": "0001393818", "entity": "Blackstone Inc.", "filingType": "SEC Form 4 / Schedule 13D" },
+    "RKT": { "cik": "0001805284", "entity": "Rocket Companies, Inc.", "filingType": "SEC Form 4 / Schedule 13D" },
+    "LVS": { "cik": "0001300514", "entity": "Las Vegas Sands Corp.", "filingType": "SEC Form 4 / Schedule 13D" },
+    "BABA": { "cik": "0001577552", "entity": "Alibaba Group Holding Ltd.", "filingType": "SEC 20-F / Schedule 13G" },
+    "PDD": { "cik": "0001737806", "entity": "PDD Holdings Inc.", "filingType": "SEC 20-F / Schedule 13G" },
+    "NTES": { "cik": "0001110646", "entity": "NetEase, Inc.", "filingType": "SEC 20-F / Proxy" },
+    "MT": { "cik": "0001243429", "entity": "ArcelorMittal S.A.", "filingType": "SEC 20-F / Euronext Filing" },
+    "AMX": { "cik": "0001129137", "entity": "America Movil, S.A.B. de C.V.", "filingType": "SEC Schedule 13D / 20-F" }
+  },
+  "indiaPromoterFilings": {
+    "ADANIENT.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "74.87%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "ADANIPORTS.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "65.89%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "ADANIGREEN.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "60.94%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "ADANIPOWER.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "74.96%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "ATGL.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "37.40%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "AWL.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "30.97%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "RELIANCE.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "50.30%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "JSWSTEEL.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "44.81%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "BHARTIARTL.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "53.11%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "POONAWALLA.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "62.15%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "HCLTECH.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "60.81%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "SUNPHARMA.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "54.48%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "ULTRACEMCO.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "59.96%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "DMART.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "74.65%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "BAJAJFINSV.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "60.64%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "DLF.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "74.08%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "KOTAKBANK.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "25.89%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" },
+    "DIVISLAB.NS": { "exchange": "BSE/NSE", "quarter": "Q3 FY26-27", "promoterGroupPct": "51.89%", "filingBody": "SEBI Reg. 31 Shareholding Pattern" }
+  },
+  "tenderRoundBenchmarks": {
+    "elon-musk": {
+      "roundName": "SpaceX Vested Performance Options & xAI Series C Tender",
+      "benchmarkDate": "2026-Q3",
+      "method": "Black-Scholes Spread + Private Tender Benchmark",
+      "privateUsdBillions": 65.68
+    },
+    "jeff-bezos": {
+      "roundName": "Blue Origin Capital Commit & Bezos Expeditions 10b5-1 Cash",
+      "benchmarkDate": "2026-Q3",
+      "method": "Private Aerospace Peer EV + Disclosed Sale Proceeds",
+      "privateUsdBillions": 142.56
+    },
+    "michael-dell": {
+      "roundName": "DFO Management Private Credit, Real Estate & Cash Reserves",
+      "benchmarkDate": "2026-Q3",
+      "method": "Family Office NAV Benchmark + VMware Cash Proceeds",
+      "privateUsdBillions": 80.03
+    },
+    "gautam-adani": {
+      "roundName": "Adani Airports, Copper & Navi Mumbai Private Infra Stakes",
+      "benchmarkDate": "2026-Q3",
+      "method": "Private Infrastructure EV/EBITDA Peer Benchmark",
+      "privateUsdBillions": 38.28
+    },
+    "mukesh-ambani": {
+      "roundName": "Reliance New Energy & Private Family Office Treasury",
+      "benchmarkDate": "2026-Q3",
+      "method": "Private Subsidiary Tender + Dividend Reserve Benchmark",
+      "privateUsdBillions": 3.36
+    },
+    "michael-bloomberg": {
+      "roundName": "Bloomberg L.P. 88% Controlling Equity Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Recurring Terminal Revenue Peer EV/Sales Multiple",
+      "privateUsdBillions": 91.40
+    },
+    "charles-koch": {
+      "roundName": "Koch, Inc. 42% Voting & Economic Private Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Industrial & Refining Peer EV/EBITDA Benchmark",
+      "privateUsdBillions": 74.20
+    },
+    "julia-koch": {
+      "roundName": "Koch, Inc. 42% Family Trust Equity Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Industrial & Refining Peer EV/EBITDA Benchmark",
+      "privateUsdBillions": 74.20
+    },
+    "zhang-yiming": {
+      "roundName": "ByteDance $300B+ Secondary Employee Tender Offer Benchmark",
+      "benchmarkDate": "2026-Q3",
+      "method": "Secondary Share Buyback Tender Valuation (~21% stake)",
+      "privateUsdBillions": 68.40
+    },
+    "jeff-yass": {
+      "roundName": "Susquehanna International Group & ByteDance Institutional Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Trading Desk Equity + ByteDance Tender Benchmark",
+      "privateUsdBillions": 64.80
+    },
+    "mark-mateschitz": {
+      "roundName": "Red Bull GmbH 49% Controlling Private Shareholding",
+      "benchmarkDate": "2026-Q3",
+      "method": "Global Beverage Peer EV/EBITDA Multiple",
+      "privateUsdBillions": 56.20
+    },
+    "ken-griffin": {
+      "roundName": "Citadel LLC & Citadel Securities GP/LP Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "Sequoia/Paradigm Minority Tender Valuation + AUM Benchmark",
+      "privateUsdBillions": 54.80
+    },
+    "john-mars": {
+      "roundName": "Mars, Inc. 33.3% Private Confectionery & Petcare Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Consumer Staples Peer EV/EBITDA Multiple",
+      "privateUsdBillions": 48.20
+    },
+    "jacqueline-mars": {
+      "roundName": "Mars, Inc. 33.3% Private Confectionery & Petcare Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Consumer Staples Peer EV/EBITDA Multiple",
+      "privateUsdBillions": 48.20
+    },
+    "dieter-schwarz": {
+      "roundName": "Schwarz Group (Lidl & Kaufland) 100% Foundation Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "European Grocery Retail Peer Multiple",
+      "privateUsdBillions": 46.80
+    },
+    "rafaela-aponte-diamant": {
+      "roundName": "Mediterranean Shipping Company (MSC) 50% Private Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Container Fleet NAV + Port Terminal EV Multiple",
+      "privateUsdBillions": 45.40
+    },
+    "gianluigi-aponte": {
+      "roundName": "Mediterranean Shipping Company (MSC) 50% Private Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Container Fleet NAV + Port Terminal EV Multiple",
+      "privateUsdBillions": 45.40
+    },
+    "giovanni-ferrero": {
+      "roundName": "Ferrero Group Private Confectionery Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "European Packaged Food Peer EV/EBITDA Benchmark",
+      "privateUsdBillions": 43.90
+    },
+    "abigail-johnson": {
+      "roundName": "Fidelity Investments (FMR LLC) ~28.5% Family Voting Stake",
+      "benchmarkDate": "2026-Q3",
+      "method": "Asset Management Peer AUM & Fee Multiple",
+      "privateUsdBillions": 39.80
+    },
+    "gerard-wertheimer": {
+      "roundName": "Chanel Limited 50% Private Luxury Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "Luxury Peer Multiple (LVMH / Hermes Benchmark)",
+      "privateUsdBillions": 38.40
+    },
+    "alain-wertheimer": {
+      "roundName": "Chanel Limited 50% Private Luxury Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "Luxury Peer Multiple (LVMH / Hermes Benchmark)",
+      "privateUsdBillions": 38.40
+    },
+    "cyrus-poonawalla": {
+      "roundName": "Serum Institute of India Unlisted Vaccine Manufacturing Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "Biopharma Peer Multiple + Poonawalla Fincorp Listed Stake",
+      "privateUsdBillions": 25.76
+    },
+    "shapoor-mistry": {
+      "roundName": "Tata Sons 18.4% Unlisted Holding & Shapoorji Pallonji Equity",
+      "benchmarkDate": "2026-Q3",
+      "method": "Tata Sons Listed Subsidiary Look-Through Discounted NAV",
+      "privateUsdBillions": 16.40
+    }
+  }
+}

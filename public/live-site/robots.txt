@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /netlify/
+Disallow: /api/
+
+Sitemap: https://www.billionairewatch.in/sitemap.xml

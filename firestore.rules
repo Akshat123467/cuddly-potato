@@ -1,0 +1,149 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isTimestampOrString(val) {
+      return val is timestamp || (val is string && val.size() >= 10 && val.size() <= 64);
+    }
+
+    function isValidNonNegNumber(val) {
+      return (val is int || val is float) && val >= 0 && val <= 1000000000000;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'currency', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'currency', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.currency in ['INR', 'USD', 'EUR']
+        && isTimestampOrString(data.createdAt)
+        && isTimestampOrString(data.updatedAt);
+    }
+
+    function isValidFinancialProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'monthlyIncomeInr', 'monthlyFixedExpensesInr', 'monthlyVariableExpensesInr',
+          'cashSavingsInr', 'investmentsInr', 'totalDebtInr', 'monthlyDebtPaymentsInr', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'monthlyIncomeInr', 'monthlyFixedExpensesInr', 'monthlyVariableExpensesInr',
+          'cashSavingsInr', 'investmentsInr', 'propertyAssetsInr', 'otherAssetsInr',
+          'totalDebtInr', 'monthlyDebtPaymentsInr', 'avgDebtInterestPct',
+          'primaryGoal', 'goalTargetAmountInr', 'goalTargetMonths',
+          'educationLevel', 'primarySkills', 'careerOpportunity',
+          'incomeStability', 'dependentsCount', 'notes', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidNonNegNumber(data.monthlyIncomeInr)
+        && isValidNonNegNumber(data.monthlyFixedExpensesInr)
+        && isValidNonNegNumber(data.monthlyVariableExpensesInr)
+        && isValidNonNegNumber(data.cashSavingsInr)
+        && isValidNonNegNumber(data.investmentsInr)
+        && isValidNonNegNumber(data.totalDebtInr)
+        && isValidNonNegNumber(data.monthlyDebtPaymentsInr)
+        && (!('propertyAssetsInr' in data) || isValidNonNegNumber(data.propertyAssetsInr))
+        && (!('otherAssetsInr' in data) || isValidNonNegNumber(data.otherAssetsInr))
+        && (!('avgDebtInterestPct' in data) || ((data.avgDebtInterestPct is int || data.avgDebtInterestPct is float) && data.avgDebtInterestPct >= 0 && data.avgDebtInterestPct <= 100))
+        && (!('goalTargetAmountInr' in data) || isValidNonNegNumber(data.goalTargetAmountInr))
+        && (!('goalTargetMonths' in data) || ((data.goalTargetMonths is int || data.goalTargetMonths is float) && data.goalTargetMonths >= 0 && data.goalTargetMonths <= 600))
+        && (!('dependentsCount' in data) || ((data.dependentsCount is int || data.dependentsCount is float) && data.dependentsCount >= 0 && data.dependentsCount <= 30))
+        && (!('primaryGoal' in data) || (data.primaryGoal is string && data.primaryGoal.size() <= 200))
+        && (!('educationLevel' in data) || (data.educationLevel is string && data.educationLevel.size() <= 120))
+        && (!('primarySkills' in data) || (data.primarySkills is string && data.primarySkills.size() <= 300))
+        && (!('careerOpportunity' in data) || (data.careerOpportunity is string && data.careerOpportunity.size() <= 300))
+        && (!('incomeStability' in data) || data.incomeStability in ['stable', 'variable', 'freelance', 'starting_out'])
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && isTimestampOrString(data.updatedAt);
+    }
+
+    function isValidReport(data, userId, reportId) {
+      return data.keys().hasAll(['id', 'uid', 'title', 'inputsJson', 'metricsJson', 'sectionsJson', 'sourceMode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'uid', 'title', 'inputsJson', 'metricsJson', 'sectionsJson', 'sourceMode', 'createdAt', 'updatedAt'])
+        && data.id == reportId
+        && data.uid == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.inputsJson is string && data.inputsJson.size() >= 2 && data.inputsJson.size() <= 24000
+        && data.metricsJson is string && data.metricsJson.size() >= 2 && data.metricsJson.size() <= 24000
+        && data.sectionsJson is string && data.sectionsJson.size() >= 2 && data.sectionsJson.size() <= 64000
+        && data.sourceMode in ['gemini', 'deterministic-fallback']
+        && isTimestampOrString(data.createdAt)
+        && isTimestampOrString(data.updatedAt);
+    }
+
+    function isValidGoal(data, userId, goalId) {
+      return data.keys().hasAll(['id', 'uid', 'title', 'targetAmountInr', 'currentSavedInr', 'targetMonths', 'priority', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'uid', 'title', 'targetAmountInr', 'currentSavedInr', 'targetMonths', 'priority', 'status', 'createdAt', 'updatedAt'])
+        && data.id == goalId
+        && data.uid == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidNonNegNumber(data.targetAmountInr) && data.targetAmountInr > 0
+        && isValidNonNegNumber(data.currentSavedInr)
+        && (data.targetMonths is int || data.targetMonths is float) && data.targetMonths >= 1 && data.targetMonths <= 600
+        && data.priority in ['high', 'medium', 'low']
+        && data.status in ['active', 'completed']
+        && isTimestampOrString(data.createdAt)
+        && isTimestampOrString(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+
+      match /financialProfile/{profileId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && profileId == 'current'
+          && isValidFinancialProfile(request.resource.data, userId);
+        allow update: if isOwner(userId)
+          && profileId == 'current'
+          && isValidFinancialProfile(request.resource.data, userId)
+          && request.resource.data.uid == resource.data.uid;
+        allow delete: if isOwner(userId);
+      }
+
+      match /reports/{reportId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidReport(request.resource.data, userId, reportId);
+        allow update: if isOwner(userId)
+          && isValidReport(request.resource.data, userId, reportId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidGoal(request.resource.data, userId, goalId);
+        allow update: if isOwner(userId)
+          && isValidGoal(request.resource.data, userId, goalId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

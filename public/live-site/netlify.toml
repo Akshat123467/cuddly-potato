@@ -1,0 +1,63 @@
+[build]
+  publish = "."
+  command = "node scripts/sync-networth.mjs"
+  functions = "netlify/functions"
+
+# Scheduled Function: Checks public FX/market quotes and triggers build hook
+[functions."update-networth"]
+  schedule = "0 0 * * *"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/data/billionaires.json"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Access-Control-Allow-Origin = "*"
+
+[[redirects]]
+  from = "https://billionairewatch.in/*"
+  to = "https://www.billionairewatch.in/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/:slug-net-worth.html"
+  to = "/profiles/:slug.html"
+  status = 301
+
+[[redirects]]
+  from = "/:slug-net-worth"
+  to = "/profiles/:slug.html"
+  status = 301
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
+[[redirects]]
+  from = "/api/update-networth"
+  to = "/.netlify/functions/update-networth"
+  status = 200
+
+[[redirects]]
+  from = "/insights/:slug"
+  to = "/insights/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/profiles/:slug"
+  to = "/profiles/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

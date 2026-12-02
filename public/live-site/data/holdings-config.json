@@ -1,0 +1,985 @@
+{
+  "meta": {
+    "methodology": "Independent valuation model combining disclosed SEC EDGAR (Form 4, Schedule 13D), BSE/NSE promoter shareholding filings, public equity market prices, reference FX rates, and secondary private-market benchmarks.",
+    "defaultUsdInrRate": 92.54,
+    "defaultEurUsdRate": 1.08,
+    "cacheTtlMinutes": 60
+  },
+  "billionaires": [
+    {
+      "id": "elon-musk",
+      "name": "Elon Musk",
+      "country": "US",
+      "countryName": "United States",
+      "age": 55,
+      "industries": ["Technology", "Aerospace", "Automotive & AI"],
+      "primarySector": "Technology & Aerospace",
+      "source": "SpaceX, Tesla, xAI",
+      "baselineNetWorthUsd": 823.5,
+      "baselineDailyChange": -3.82,
+      "publicHoldings": [
+        {
+          "companyName": "SpaceX (NASDAQ: SPCX)",
+          "ticker": "SPCX",
+          "exchange": "NASDAQ",
+          "shares": 4766400000,
+          "currency": "USD",
+          "fallbackPrice": 127.44,
+          "exerciseOptionPrice": null,
+          "filingNote": "June 12, 2026 IPO & SEC Form 4 (~42% equity)"
+        },
+        {
+          "companyName": "Tesla, Inc. (Common Stock)",
+          "ticker": "TSLA",
+          "exchange": "NASDAQ",
+          "shares": 395620000,
+          "currency": "USD",
+          "fallbackPrice": 380.14,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Form 4 / Proxy Beneficial Ownership"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "SpaceX Vested Performance Options",
+          "ticker": "SPCX-OPT",
+          "exchange": "Option Spread Benchmark",
+          "shares": 350000000,
+          "priceUsd": 127.44,
+          "exerciseOptionPriceUsd": 8.40,
+          "isOption": true,
+          "valueBillions": 41.68
+        },
+        {
+          "companyName": "xAI, Neuralink, The Boring Company & X",
+          "ticker": "PRIVATE-VENTURES",
+          "exchange": "Private Funding Benchmarks",
+          "shares": 1,
+          "priceUsd": 24000000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 24.0
+        }
+      ],
+      "history": [11.6, 13.9, 20.8, 19.9, 22.3, 25.6, 36.2, 151.0, 219.0, 340.0, 823.5],
+      "color": "#E5B869",
+      "bio": "Elon Musk is the world's richest individual, leading orbital launch and Starlink broadband giant SpaceX (publicly listed on NASDAQ as SPCX since June 12, 2026), electric vehicle and robotics maker Tesla (TSLA), and AI developer xAI. Combined listed SpaceX and Tesla equity anchor over 90% of his real-time net worth.",
+      "wealthComposition": [
+        { "name": "SpaceX (NASDAQ: SPCX)", "value": 74, "color": "#E5B869" },
+        { "name": "Tesla Common Stock (TSLA)", "value": 18, "color": "#14B8A6" },
+        { "name": "SpaceX Options & xAI / Private AI", "value": 8, "color": "#60A5FA" }
+      ],
+      "careerTimeline": [
+        { "year": "1999", "event": "Co-founded X.com, later merged into PayPal." },
+        { "year": "2002", "event": "Founded SpaceX to lower orbital launch costs." },
+        { "year": "2004", "event": "Led Tesla Series A financing and became Chairman." },
+        { "year": "2020", "event": "Tesla joined the S&P 500; SpaceX crewed missions scaled." },
+        { "year": "June 2026", "event": "SpaceX completed landmark NASDAQ IPO under ticker SPCX." }
+      ],
+      "philanthropy": "The Musk Foundation focuses grants on renewable energy research, pediatric healthcare, STEM education, and safe artificial intelligence development.",
+      "faqs": [
+        { "q": "How is Elon Musk's net worth calculated on BillionaireWatch.in?", "a": "We combine Elon Musk's live NASDAQ-quoted SpaceX (SPCX) and Tesla (TSLA) beneficial shareholdings with vested option spreads and private financing valuations for xAI and Neuralink." },
+        { "q": "Did SpaceX go public in 2026?", "a": "Yes. SpaceX completed its initial public offering on June 12, 2026, trading on NASDAQ under the ticker SPCX, allowing real-time public mark-to-market tracking of Musk's largest equity holding." },
+        { "q": "Does Elon Musk take a cash salary from Tesla?", "a": "Musk takes no traditional cash base salary at Tesla; his wealth appreciation comes from equity ownership and long-term performance award tranches." }
+      ]
+    },
+    {
+      "id": "jeff-bezos",
+      "name": "Jeff Bezos",
+      "country": "US",
+      "countryName": "United States",
+      "age": 62,
+      "industries": ["E-Commerce", "Cloud Computing", "Aerospace"],
+      "primarySector": "Retail & Aerospace",
+      "source": "Amazon, Blue Origin",
+      "baselineNetWorthUsd": 385.3,
+      "baselineDailyChange": 0.8,
+      "publicHoldings": [
+        {
+          "companyName": "Amazon.com, Inc. (Common Stock)",
+          "ticker": "AMZN",
+          "exchange": "NASDAQ",
+          "shares": 910000000,
+          "currency": "USD",
+          "fallbackPrice": 243.30,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Form 4 Beneficial Ownership"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Blue Origin, Bezos Expeditions & Liquid Proceeds",
+          "ticker": "PRIVATE-BO",
+          "exchange": "Private Enterprise & Cash Estimates",
+          "shares": 1,
+          "priceUsd": 163900000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 163.9
+        }
+      ],
+      "history": [60.8, 72.8, 99.6, 112.0, 131.0, 160.0, 184.0, 177.0, 171.0, 194.0, 385.3],
+      "color": "#ff9f1c",
+      "bio": "Jeff Bezos founded Amazon in 1994 out of a Seattle garage and built it into a global cloud (AWS), logistics, and retail powerhouse. Holding roughly 9% of Amazon alongside sole ownership of aerospace firm Blue Origin, The Washington Post, and substantial post-sale liquidity via Bezos Expeditions, he remains one of the world's top wealth holders.",
+      "wealthComposition": [
+        { "name": "Amazon Common Stock", "value": 58, "color": "#ff9f1c" },
+        { "name": "Blue Origin & Private Capital", "value": 42, "color": "#2ec4b6" }
+      ],
+      "careerTimeline": [
+        { "year": "1994", "event": "Founded Amazon.com as an online bookstore." },
+        { "year": "1997", "event": "Took Amazon public on NASDAQ." },
+        { "year": "2000", "event": "Founded private aerospace company Blue Origin." },
+        { "year": "2021", "event": "Transitioned from Amazon CEO to Executive Chair." }
+      ],
+      "philanthropy": "Bezos committed $10 billion to the Bezos Earth Fund for climate mitigation and launched the $2 billion Bezos Day One Fund for homeless families and preschools.",
+      "faqs": [
+        { "q": "How much of Amazon does Jeff Bezos still own?", "a": "Per recent SEC Form 4 filings, Jeff Bezos holds approximately 910 million Amazon shares, representing close to 9% of total shares outstanding after multi-year 10b5-1 sales." },
+        { "q": "What are Jeff Bezos's major non-Amazon assets?", "a": "His primary private holdings include Blue Origin, Bezos Expeditions venture investments, The Washington Post, and proceeds reinvested from historical Amazon share sales." }
+      ]
+    },
+    {
+      "id": "larry-page",
+      "name": "Larry Page",
+      "country": "US",
+      "countryName": "United States",
+      "age": 53,
+      "industries": ["Technology", "Artificial Intelligence", "Cloud"],
+      "primarySector": "Technology & AI",
+      "source": "Google / Alphabet",
+      "baselineNetWorthUsd": 246.8,
+      "baselineDailyChange": 1.1,
+      "publicHoldings": [
+        {
+          "companyName": "Alphabet Inc. (Class A, B & C Shares)",
+          "ticker": "GOOGL",
+          "exchange": "NASDAQ",
+          "shares": 768000000,
+          "currency": "USD",
+          "fallbackPrice": 313.80,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Schedule 13G / Proxy Statement"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Private Investments & Liquid Cash",
+          "ticker": "PRIVATE-LP",
+          "exchange": "Estimated Dividends & Private Stakes",
+          "shares": 1,
+          "priceUsd": 5800000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 5.8
+        }
+      ],
+      "history": [37.2, 40.7, 44.6, 48.8, 53.4, 58.9, 67.5, 91.5, 123.0, 198.0, 246.8],
+      "color": "#8ac926",
+      "bio": "Larry Page co-founded Google with Sergey Brin at Stanford University in 1998 and served as Alphabet CEO until 2019. Page retains super-voting Class B shares alongside Class A and Class C Alphabet stock, capturing massive equity gains from Search, YouTube, Google Cloud AI infrastructure, and Waymo autonomous mobility.",
+      "wealthComposition": [
+        { "name": "Alphabet Equity (Class B & C)", "value": 97, "color": "#8ac926" },
+        { "name": "Liquid Reserves & Private Stakes", "value": 3, "color": "#1982c4" }
+      ],
+      "careerTimeline": [
+        { "year": "1998", "event": "Co-founded Google with Sergey Brin." },
+        { "year": "2004", "event": "Completed Google's dual-class IPO." },
+        { "year": "2015", "event": "Restructured Google under holding company Alphabet Inc." }
+      ],
+      "philanthropy": "The Carl Victor Page Memorial Foundation supports public health research, clean technology, and pandemic preparedness.",
+      "faqs": [
+        { "q": "Why does Larry Page hold voting control at Alphabet?", "a": "Together with Sergey Brin, Page owns Alphabet's Class B shares carrying 10 votes per share, giving the co-founders majority voting control over company governance." }
+      ]
+    },
+    {
+      "id": "sergey-brin",
+      "name": "Sergey Brin",
+      "country": "US",
+      "countryName": "United States",
+      "age": 53,
+      "industries": ["Technology", "Artificial Intelligence", "Cloud"],
+      "primarySector": "Technology & AI",
+      "source": "Google / Alphabet",
+      "baselineNetWorthUsd": 227.2,
+      "baselineDailyChange": 1.0,
+      "publicHoldings": [
+        {
+          "companyName": "Alphabet Inc. (Class A, B & C Shares)",
+          "ticker": "GOOGL",
+          "exchange": "NASDAQ",
+          "shares": 706000000,
+          "currency": "USD",
+          "fallbackPrice": 313.74,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Schedule 13G / Proxy Statement"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Private Tech & LTA Research Holdings",
+          "ticker": "PRIVATE-SB",
+          "exchange": "Private Ventures & Cash",
+          "shares": 1,
+          "priceUsd": 5700000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 5.7
+        }
+      ],
+      "history": [36.4, 39.8, 43.5, 47.6, 52.1, 57.5, 65.9, 89.0, 118.0, 189.0, 227.2],
+      "color": "#1982c4",
+      "bio": "Sergey Brin co-founded Google in 1998 and remains an active board member and technical contributor to Alphabet's generative AI and research initiatives. Nearly all of his net worth is tied to Alphabet equity alongside private humanitarian and aerospace research efforts.",
+      "wealthComposition": [
+        { "name": "Alphabet Equity", "value": 97, "color": "#1982c4" },
+        { "name": "Private Holdings & Reserves", "value": 3, "color": "#8ac926" }
+      ],
+      "careerTimeline": [
+        { "year": "1998", "event": "Co-founded Google Inc." },
+        { "year": "2015", "event": "Co-architected Alphabet Inc. corporate structure." },
+        { "year": "2023–2026", "event": "Returned to hands-on AI research across Alphabet." }
+      ],
+      "philanthropy": "Sergey Brin has donated over $1.5 billion toward Parkinson's disease research via Aligning Science Across Parkinson's (ASAP) and climate science.",
+      "faqs": [
+        { "q": "Where does Sergey Brin's wealth primarily originate?", "a": "Over 97% of Brin's modeled wealth comes from his Class B and Class C shareholdings in Alphabet Inc." }
+      ]
+    },
+    {
+      "id": "michael-dell",
+      "name": "Michael Dell",
+      "country": "US",
+      "countryName": "United States",
+      "age": 61,
+      "industries": ["Technology", "Semiconductors", "Enterprise Hardware"],
+      "primarySector": "Technology & Hardware",
+      "source": "Dell Technologies, Broadcom",
+      "baselineNetWorthUsd": 197.0,
+      "baselineDailyChange": -10.18,
+      "publicHoldings": [
+        {
+          "companyName": "Dell Technologies Inc. (Class C & B)",
+          "ticker": "DELL",
+          "exchange": "NYSE",
+          "shares": 333000000,
+          "currency": "USD",
+          "fallbackPrice": 128.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Schedule 13D / Form 4"
+        },
+        {
+          "companyName": "Broadcom Inc. (Common Stock)",
+          "ticker": "AVGO",
+          "exchange": "NASDAQ",
+          "shares": 60000000,
+          "currency": "USD",
+          "fallbackPrice": 399.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "VMware-Broadcom Merger Consideration Disclosures"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "DFO Management (Private Equity, Real Estate & Liquid Assets)",
+          "ticker": "PRIVATE-DFO",
+          "exchange": "Family Office Holdings Estimate",
+          "shares": 1,
+          "priceUsd": 80030000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 80.03
+        }
+      ],
+      "history": [19.8, 22.4, 27.6, 31.0, 32.3, 45.1, 55.1, 50.1, 91.0, 138.0, 197.0],
+      "color": "#3a86ff",
+      "bio": "Michael Dell founded Dell from his University of Texas dorm room in 1984 with $1,000. Following Dell Technologies' 2018 public relisting, the VMware spin-off, and the Broadcom acquisition of VMware, Dell's wealth has expanded dramatically alongside enterprise AI server demand and DFO Management family office investments.",
+      "wealthComposition": [
+        { "name": "Broadcom Inc. Shares", "value": 60, "color": "#3a86ff" },
+        { "name": "Dell Technologies Equity", "value": 28, "color": "#4cc9f0" },
+        { "name": "DFO Management Private Assets", "value": 12, "color": "#E5B869" }
+      ],
+      "careerTimeline": [
+        { "year": "1984", "event": "Founded PC's Limited (later Dell Computer) in Austin, Texas." },
+        { "year": "2013", "event": "Led $24.9 billion leveraged buyout to take Dell private." },
+        { "year": "2018", "event": "Returned Dell Technologies to the NYSE." },
+        { "year": "2023–2026", "event": "Broadcom/VMware stock appreciation and AI server demand lifted holdings." }
+      ],
+      "philanthropy": "The Michael & Susan Dell Foundation has committed over $2.5 billion to urban education, family economic stability, and childhood health initiatives across the US and India.",
+      "faqs": [
+        { "q": "Why does Broadcom account for such a large share of Michael Dell's fortune?", "a": "When Broadcom acquired VMware in 2023, Dell's large post-spinoff VMware stake converted substantially into Broadcom shares and cash, amplifying his semiconductor and infrastructure exposure." },
+        { "q": "What is DFO Management?", "a": "DFO Management (formerly MSD Capital) is the private investment firm managing Michael Dell's diversified public, private, credit, and hospitality real estate assets." }
+      ]
+    },
+    {
+      "id": "mark-zuckerberg",
+      "name": "Mark Zuckerberg",
+      "country": "US",
+      "countryName": "United States",
+      "age": 42,
+      "industries": ["Technology", "Social Media", "Artificial Intelligence"],
+      "primarySector": "Technology & AI",
+      "source": "Meta Platforms",
+      "baselineNetWorthUsd": 214.3,
+      "baselineDailyChange": -0.3,
+      "publicHoldings": [
+        {
+          "companyName": "Meta Platforms, Inc. (Class A & B Stock)",
+          "ticker": "META",
+          "exchange": "NASDAQ",
+          "shares": 345000000,
+          "currency": "USD",
+          "fallbackPrice": 611.01,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Schedule 13D / Proxy Statement"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Real Estate, Cash & Private Holdings",
+          "ticker": "PRIVATE-MZ",
+          "exchange": "Dividends & Tangible Holdings",
+          "shares": 1,
+          "priceUsd": 3500000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 3.5
+        }
+      ],
+      "history": [44.6, 56.0, 71.0, 62.3, 55.5, 69.6, 97.0, 85.0, 64.0, 105.0, 214.3],
+      "color": "#577590",
+      "bio": "Mark Zuckerberg co-founded Facebook in 2004 and serves as Chairman and CEO of Meta Platforms. Owning roughly 13% of Meta's stock—and controlling majority voting rights through Class B shares—his wealth reflects global advertising strength across Facebook, Instagram, WhatsApp, and AI wearable ecosystems.",
+      "wealthComposition": [
+        { "name": "Meta Platforms Equity", "value": 98, "color": "#577590" },
+        { "name": "Real Estate & Liquid Reserves", "value": 2, "color": "#43aa8b" }
+      ],
+      "careerTimeline": [
+        { "year": "2004", "event": "Launched Facebook from Harvard University." },
+        { "year": "2012", "event": "Led Meta's (Facebook) initial public offering." },
+        { "year": "2021–2026", "event": "Rebranded to Meta and scaled AI infrastructure & smart glasses." }
+      ],
+      "philanthropy": "The Chan Zuckerberg Initiative (CZI) funds biomedical research, disease eradication science, and educational technology.",
+      "faqs": [
+        { "q": "How much of Meta Platforms does Mark Zuckerberg own?", "a": "Zuckerberg owns approximately 345 million shares (~13% economic stake) while controlling ~61% of total voting power through super-voting Class B shares." }
+      ]
+    },
+    {
+      "id": "larry-ellison",
+      "name": "Larry Ellison",
+      "country": "US",
+      "countryName": "United States",
+      "age": 82,
+      "industries": ["Technology", "Enterprise Software", "Cloud"],
+      "primarySector": "Technology & AI",
+      "source": "Oracle",
+      "baselineNetWorthUsd": 167.7,
+      "baselineDailyChange": 0.7,
+      "publicHoldings": [
+        {
+          "companyName": "Oracle Corporation (Common Stock)",
+          "ticker": "ORCL",
+          "exchange": "NYSE",
+          "shares": 1145000000,
+          "currency": "USD",
+          "fallbackPrice": 135.55,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Form 4 Beneficial Ownership"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Oracle Vested Stock Options",
+          "ticker": "ORCL-OPT",
+          "exchange": "SEC Filing Option Spread",
+          "shares": 50000000,
+          "priceUsd": 135.55,
+          "exerciseOptionPriceUsd": 45.55,
+          "isOption": true,
+          "valueBillions": 4.5
+        },
+        {
+          "companyName": "Lanai Real Estate, Sailing & Liquid Proceeds",
+          "ticker": "PRIVATE-LE",
+          "exchange": "Real Estate & Private Equity",
+          "shares": 1,
+          "priceUsd": 8000000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 8.0
+        }
+      ],
+      "history": [49.3, 49.3, 58.4, 60.3, 62.5, 65.1, 72.6, 93.0, 117.0, 192.0, 167.7],
+      "color": "#3a86ff",
+      "bio": "Larry Ellison co-founded Oracle Corporation in 1977 and remains its Executive Chairman and Chief Technology Officer. His roughly 42% stake in Oracle—powered by Oracle Cloud Infrastructure's AI data center expansion—anchors his fortune alongside residential real estate and Hawaiian island holdings.",
+      "wealthComposition": [
+        { "name": "Oracle Equity & Options", "value": 95, "color": "#3a86ff" },
+        { "name": "Real Estate & Liquid Investments", "value": 5, "color": "#8338ec" }
+      ],
+      "careerTimeline": [
+        { "year": "1977", "event": "Co-founded Software Development Laboratories (Oracle)." },
+        { "year": "1986", "event": "Took Oracle public on NASDAQ." },
+        { "year": "2014", "event": "Transitioned from CEO to Executive Chairman & CTO." }
+      ],
+      "philanthropy": "Ellison has backed medical aging research, cancer treatment institutes, and the Ellison Institute of Technology.",
+      "faqs": [
+        { "q": "How does Oracle's stock price affect Larry Ellison's rank?", "a": "Because Ellison holds over 1.1 billion Oracle shares, each $1 change in ORCL shifts his estimated net worth by more than $1.1 billion." }
+      ]
+    },
+    {
+      "id": "warren-buffett",
+      "name": "Warren Buffett",
+      "country": "US",
+      "countryName": "United States",
+      "age": 96,
+      "industries": ["Finance", "Insurance", "Diversified Investments"],
+      "primarySector": "Finance & Investment",
+      "source": "Berkshire Hathaway",
+      "baselineNetWorthUsd": 167.6,
+      "baselineDailyChange": 0.3,
+      "publicHoldings": [
+        {
+          "companyName": "Berkshire Hathaway Inc. (Class A Equivalent)",
+          "ticker": "BRK-A",
+          "exchange": "NYSE",
+          "shares": 207963,
+          "currency": "USD",
+          "fallbackPrice": 798700.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Form 4 / Schedule 13G"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Personal Cash & Outside Holdings",
+          "ticker": "PRIVATE-WB",
+          "exchange": "Liquid Estimates",
+          "shares": 1,
+          "priceUsd": 1500000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 1.5
+        }
+      ],
+      "history": [60.8, 75.6, 84.0, 82.5, 87.0, 80.8, 96.0, 109.0, 118.0, 121.0, 167.6],
+      "color": "#ff595e",
+      "bio": "Warren Buffett transformed Berkshire Hathaway into a trillion-dollar conglomerate spanning GEICO, BNSF Railway, Berkshire Energy, and major equity stakes in Apple, American Express, and Coca-Cola. Even after donating more than $55 billion of Berkshire shares to philanthropy, his Class A stake places him firmly among the world's top ten richest individuals.",
+      "wealthComposition": [
+        { "name": "Berkshire Hathaway Stock", "value": 99, "color": "#ff595e" },
+        { "name": "Personal Reserves", "value": 1, "color": "#ffca3a" }
+      ],
+      "careerTimeline": [
+        { "year": "1965", "event": "Took control of textile firm Berkshire Hathaway." },
+        { "year": "2006", "event": "Pledged 85% of Berkshire shares to philanthropy." },
+        { "year": "2010", "event": "Co-founded The Giving Pledge with Bill and Melinda Gates." }
+      ],
+      "philanthropy": "Buffett has donated over $55 billion in Berkshire shares primarily to the Gates Foundation and family foundations—among the largest philanthropic totals in modern history.",
+      "faqs": [
+        { "q": "How high would Warren Buffett's net worth be without donations?", "a": "Analysts estimate that if Buffett had retained all gifted Berkshire shares rather than donating them since 2006, his fortune would exceed $350 billion." }
+      ]
+    },
+    {
+      "id": "steve-ballmer",
+      "name": "Steve Ballmer",
+      "country": "US",
+      "countryName": "United States",
+      "age": 70,
+      "industries": ["Technology", "Enterprise Cloud", "Sports"],
+      "primarySector": "Technology & Sports",
+      "source": "Microsoft, LA Clippers",
+      "baselineNetWorthUsd": 162.0,
+      "baselineDailyChange": 0.5,
+      "publicHoldings": [
+        {
+          "companyName": "Microsoft Corporation (Common Stock)",
+          "ticker": "MSFT",
+          "exchange": "NASDAQ",
+          "shares": 333000000,
+          "currency": "USD",
+          "fallbackPrice": 460.96,
+          "exerciseOptionPrice": null,
+          "filingNote": "Historical Officer Ownership & Dividend Retention"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "LA Clippers NBA Franchise & Intuit Dome",
+          "ticker": "PRIVATE-LAC",
+          "exchange": "Sports Valuation Benchmark",
+          "shares": 1,
+          "priceUsd": 8500000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 8.5
+        }
+      ],
+      "history": [25.3, 27.7, 30.3, 33.2, 36.3, 41.2, 52.7, 80.0, 107.0, 138.0, 162.0],
+      "color": "#f15bb5",
+      "bio": "Steve Ballmer joined Microsoft in 1980 as employee #30 and led the company as CEO from 2000 to 2014. By retaining roughly 4% of Microsoft shares through the cloud and AI software boom—while acquiring the Los Angeles Clippers and opening the Intuit Dome—Ballmer became one of the wealthiest former executives in corporate history.",
+      "wealthComposition": [
+        { "name": "Microsoft Stock", "value": 95, "color": "#f15bb5" },
+        { "name": "LA Clippers & Intuit Dome", "value": 5, "color": "#fee440" }
+      ],
+      "careerTimeline": [
+        { "year": "1980", "event": "Joined Microsoft as its first business manager." },
+        { "year": "2000", "event": "Succeeded Bill Gates as CEO of Microsoft." },
+        { "year": "2014", "event": "Purchased the Los Angeles Clippers for $2 billion." }
+      ],
+      "philanthropy": "Ballmer Group co-founded with Connie Ballmer directs billions toward economic mobility, early childhood initiatives, and civic data transparency (USAFacts).",
+      "faqs": [
+        { "q": "Why is Steve Ballmer richer than many tech founders?", "a": "Ballmer received an early equity-style compensation arrangement at Microsoft and retained over 330 million MSFT shares as Microsoft crossed multi-trillion-dollar market capitalization." }
+      ]
+    },
+    {
+      "id": "amancio-ortega",
+      "name": "Amancio Ortega",
+      "country": "ES",
+      "countryName": "Spain",
+      "age": 90,
+      "industries": ["Retail & Apparel", "Commercial Real Estate"],
+      "primarySector": "Retail & Real Estate",
+      "source": "Inditex / Zara, Pontegadea",
+      "baselineNetWorthUsd": 151.9,
+      "baselineDailyChange": 0.4,
+      "publicHoldings": [
+        {
+          "companyName": "Industria de Diseño Textil (Inditex / Zara)",
+          "ticker": "ITX.MC",
+          "exchange": "BME Madrid",
+          "shares": 1848000000,
+          "currency": "EUR",
+          "fallbackPrice": 66.33,
+          "exerciseOptionPrice": null,
+          "filingNote": "CNMV Substantial Shareholder Registry (~59.29%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Pontegadea Commercial Real Estate Portfolio",
+          "ticker": "PRIVATE-PONT",
+          "exchange": "Audited Real Estate Valuation",
+          "shares": 1,
+          "priceUsd": 19500000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 19.5
+        }
+      ],
+      "history": [67.0, 71.0, 77.0, 83.0, 70.0, 62.7, 55.1, 77.0, 65.0, 78.0, 151.9],
+      "color": "#4cc9f0",
+      "bio": "Amancio Ortega co-founded Inditex, the Spanish parent company behind Zara, Massimo Dutti, and Pull&Bear, revolutionizing global fast-fashion supply chains. Holding 59.3% of Inditex, Ortega funnels annual dividends into Pontegadea, one of Europe's largest commercial real estate landlords.",
+      "wealthComposition": [
+        { "name": "Inditex (Zara) Equity", "value": 87, "color": "#4cc9f0" },
+        { "name": "Pontegadea Real Estate", "value": 13, "color": "#4361ee" }
+      ],
+      "careerTimeline": [
+        { "year": "1975", "event": "Opened the first Zara store in A Coruña, Spain." },
+        { "year": "2001", "event": "Inditex completed its IPO on Bolsa de Madrid." },
+        { "year": "2011–2026", "event": "Expanded Pontegadea prime office and logistics portfolio across Europe and North America." }
+      ],
+      "philanthropy": "The Amancio Ortega Foundation funds nationwide oncology radiotherapy equipment upgrades and educational scholarships in Spain.",
+      "faqs": [
+        { "q": "How does Pontegadea generate value for Amancio Ortega?", "a": "Inditex dividends fund Pontegadea's prime commercial buildings in Madrid, London, New York, and Toronto—often leased directly to global tech and luxury firms." }
+      ]
+    },
+    {
+      "id": "bernard-arnault",
+      "name": "Bernard Arnault",
+      "country": "FR",
+      "countryName": "France",
+      "age": 77,
+      "industries": ["Luxury Goods", "Retail & Fashion"],
+      "primarySector": "Luxury & Retail",
+      "source": "LVMH Moët Hennessy Louis Vuitton",
+      "baselineNetWorthUsd": 145.6,
+      "baselineDailyChange": -0.2,
+      "publicHoldings": [
+        {
+          "companyName": "LVMH Moët Hennessy Louis Vuitton SE",
+          "ticker": "MC.PA",
+          "exchange": "Euronext Paris",
+          "shares": 241000000,
+          "currency": "EUR",
+          "fallbackPrice": 538.64,
+          "exerciseOptionPrice": null,
+          "filingNote": "AMF / LVMH Annual Family Holding Disclosure (~48.2%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Christian Dior SE Cash Reserves, Real Estate & Art",
+          "ticker": "PRIVATE-AGACHE",
+          "exchange": "Private Family Holding Estimates",
+          "shares": 1,
+          "priceUsd": 5400000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 5.4
+        }
+      ],
+      "history": [39.5, 41.5, 76.0, 91.9, 106.0, 152.0, 180.0, 150.0, 211.0, 192.0, 145.6],
+      "color": "#6a4c93",
+      "bio": "Bernard Arnault is Chairman and CEO of LVMH Moët Hennessy Louis Vuitton, commanding 75 luxury houses including Louis Vuitton, Christian Dior, Tiffany & Co., and Dom Pérignon. His wealth mirrors European luxury demand through Financière Agache's 48% LVMH equity stake.",
+      "wealthComposition": [
+        { "name": "LVMH Family Holding", "value": 96, "color": "#6a4c93" },
+        { "name": "Private Assets & Real Estate", "value": 4, "color": "#E5B869" }
+      ],
+      "careerTimeline": [
+        { "year": "1984", "event": "Acquired Financière Agache and Christian Dior." },
+        { "year": "1989", "event": "Secured controlling stake in LVMH." },
+        { "year": "2021", "event": "Completed $15.8 billion acquisition of Tiffany & Co." }
+      ],
+      "philanthropy": "LVMH and the Arnault family funded the Fondation Louis Vuitton arts museum in Paris and major cultural heritage restorations including Notre-Dame.",
+      "faqs": [
+        { "q": "Why does Bernard Arnault's net worth move with European markets?", "a": "LVMH trades in Euros on Euronext Paris, meaning both luxury sector share performance and EUR/USD exchange shifts directly move his USD valuation." }
+      ]
+    },
+    {
+      "id": "mukesh-ambani",
+      "name": "Mukesh Ambani",
+      "country": "IN",
+      "countryName": "India",
+      "age": 69,
+      "industries": ["Energy & Petrochemicals", "Telecommunications", "Retail"],
+      "primarySector": "Conglomerate & Telecom",
+      "source": "Reliance Industries (Jio, Retail, Oil)",
+      "baselineNetWorthUsd": 86.8,
+      "baselineDailyChange": -0.34,
+      "publicHoldings": [
+        {
+          "companyName": "Reliance Industries Limited (Promoter Stake)",
+          "ticker": "RELIANCE.NS",
+          "exchange": "NSE India",
+          "shares": 5560000000,
+          "currency": "INR",
+          "fallbackPrice": 1368.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "BSE/NSE Quarterly Promoter Shareholding (~50.3%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Private Real Estate (Antilia), Family Office & Outside Stakes",
+          "ticker": "PRIVATE-RIL",
+          "exchange": "Private Property & Reserve Estimates",
+          "shares": 1,
+          "priceUsd": 4500000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 4.5
+        }
+      ],
+      "history": [20.6, 22.9, 38.0, 41.2, 50.4, 64.2, 88.7, 84.5, 90.7, 91.8, 86.8],
+      "color": "#ff9933",
+      "bio": "Mukesh Ambani is Chairman and Managing Director of Reliance Industries Limited, India's largest private conglomerate across refining, petrochemicals, Reliance Jio digital telecom, and Reliance Retail. His ~50.3% NSE-listed promoter holding plus private family office assets place him at #2 in India as of late November 2026.",
+      "wealthComposition": [
+        { "name": "Reliance Industries (O2C, Jio, Retail)", "value": 95, "color": "#ff9933" },
+        { "name": "Private Property & Family Reserves", "value": 5, "color": "#4ade80" }
+      ],
+      "careerTimeline": [
+        { "year": "2002", "event": "Assumed leadership of Reliance Industries." },
+        { "year": "2016", "event": "Launched Reliance Jio 4G across India." },
+        { "year": "2020–2026", "event": "Scaled Jio Platforms and Jamnagar green energy giga-complex." }
+      ],
+      "philanthropy": "Reliance Foundation, led with Nita Ambani, operates healthcare hospitals, schools, Dhirubhai Ambani institutions, and rural transformation grants across India.",
+      "faqs": [
+        { "q": "How much is Mukesh Ambani's net worth in Indian Rupees (₹ Crores)?", "a": "At the live USD/INR reference exchange rate shown on this page, Mukesh Ambani's net worth equals roughly ₹8.03 Lakh Crores (over ₹8,03,000 Crores), driven by his ~50.3% promoter shareholding in Reliance Industries." },
+        { "q": "What are the main growth engines inside Reliance Industries?", "a": "Digital services (Jio), organized omnichannel retail (Reliance Retail), Jamnagar oil-to-chemicals, and new solar/green hydrogen investments." }
+      ]
+    },
+    {
+      "id": "gautam-adani",
+      "name": "Gautam Adani",
+      "country": "IN",
+      "countryName": "India",
+      "age": 64,
+      "industries": ["Infrastructure & Ports", "Renewable Energy", "Power"],
+      "primarySector": "Infrastructure & Energy",
+      "source": "Adani Group (Ports, Power, Green Energy)",
+      "baselineNetWorthUsd": 112.7,
+      "baselineDailyChange": 0.9,
+      "publicHoldings": [
+        {
+          "companyName": "Adani Enterprises Limited",
+          "ticker": "ADANIENT.NS",
+          "exchange": "NSE India",
+          "shares": 1480000000,
+          "currency": "INR",
+          "fallbackPrice": 2360.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Promoter Holding (~74.7%)"
+        },
+        {
+          "companyName": "Adani Ports & Special Economic Zone",
+          "ticker": "ADANIPORTS.NS",
+          "exchange": "NSE India",
+          "shares": 1520000000,
+          "currency": "INR",
+          "fallbackPrice": 1445.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Promoter Holding (~65.9%)"
+        },
+        {
+          "companyName": "Adani Green Energy Limited",
+          "ticker": "ADANIGREEN.NS",
+          "exchange": "NSE India",
+          "shares": 1550000000,
+          "currency": "INR",
+          "fallbackPrice": 1030.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Promoter Holding (~60.9%)"
+        },
+        {
+          "companyName": "Adani Power & Group Infrastructure Stakes",
+          "ticker": "ADANIPOWER.NS",
+          "exchange": "NSE India",
+          "shares": 6650000000,
+          "currency": "INR",
+          "fallbackPrice": 143.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Promoter Disclosure Composite"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Private Real Estate & Unlisted Port Assets",
+          "ticker": "PRIVATE-ADANI",
+          "exchange": "Private Holdings",
+          "shares": 1,
+          "priceUsd": 22000000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 22.0
+        }
+      ],
+      "history": [5.5, 7.1, 9.2, 11.8, 15.1, 25.2, 90.0, 150.0, 60.8, 68.3, 112.7],
+      "color": "#14B8A6",
+      "bio": "Gautam Adani founded the Ahmedabad-based Adani Group, India's largest private developer of ports, airports, power transmission networks, and renewable solar parks at Khavda. Rebounding infrastructure market capitalizations put him back at #1 in India (~$112.7B / ₹10.42 Lakh Cr) in November 2026.",
+      "wealthComposition": [
+        { "name": "Adani Enterprises & Green Energy", "value": 54, "color": "#14B8A6" },
+        { "name": "Adani Ports & Power", "value": 26, "color": "#E5B869" },
+        { "name": "Unlisted Group & Airport Assets", "value": 20, "color": "#60A5FA" }
+      ],
+      "careerTimeline": [
+        { "year": "1988", "event": "Founded Adani Exports commodities trading house." },
+        { "year": "1995", "event": "Secured concession to build Mundra Port in Gujarat." },
+        { "year": "2020–2026", "event": "Expanded national airport operations and Khavda renewable parks to regain #1 India wealth rank." }
+      ],
+      "philanthropy": "The Adani Foundation supports community healthcare, primary schools (Adani Vidya Mandirs), and skill development programs across Indian industrial corridors.",
+      "faqs": [
+        { "q": "Which listed companies make up Gautam Adani's net worth?", "a": "Promoter trust shareholdings across Adani Enterprises, Adani Ports & SEZ, Adani Green Energy, Adani Power, Adani Energy Solutions, and Ambuja Cements drive his ~$112.7B valuation." }
+      ]
+    },
+    {
+      "id": "savitri-jindal",
+      "name": "Savitri Jindal & family",
+      "country": "IN",
+      "countryName": "India",
+      "age": 76,
+      "industries": ["Steel & Metals", "Power & Infrastructure"],
+      "primarySector": "Steel & Manufacturing",
+      "source": "O.P. Jindal Group (Steel, Power)",
+      "baselineNetWorthUsd": 41.2,
+      "baselineDailyChange": 0.5,
+      "publicHoldings": [
+        {
+          "companyName": "JSW Steel Limited (Family Promoter Holdings)",
+          "ticker": "JSWSTEEL.NS",
+          "exchange": "NSE India",
+          "shares": 1095000000,
+          "currency": "INR",
+          "fallbackPrice": 1710.00,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Family Promoter Disclosed Stake"
+        },
+        {
+          "companyName": "Jindal Steel & Power + JSW Energy Stakes",
+          "ticker": "JINDALSTEL.NS",
+          "exchange": "NSE India",
+          "shares": 620000000,
+          "currency": "INR",
+          "fallbackPrice": 3020.47,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE O.P. Jindal Group Composite Filings"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Private Industrial Assets & Holdings",
+          "ticker": "PRIVATE-JINDAL",
+          "exchange": "Private Ventures",
+          "shares": 1,
+          "priceUsd": 1400000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 1.4
+        }
+      ],
+      "history": [5.8, 6.3, 6.9, 7.5, 8.2, 9.0, 10.5, 18.0, 25.0, 32.0, 41.2],
+      "color": "#4cc9f0",
+      "bio": "Savitri Jindal is Chairperson Emeritus of the O.P. Jindal Group and India's wealthiest woman. Following the 2005 division of group companies among her four sons—including JSW Steel, Jindal Steel & Power, JSW Energy, and Jindal Stainless—her consolidated family equity stake tracks India's domestic infrastructure boom.",
+      "wealthComposition": [
+        { "name": "JSW Steel & JSW Group", "value": 52, "color": "#4cc9f0" },
+        { "name": "Jindal Steel & Power / Group Stakes", "value": 48, "color": "#4361ee" }
+      ],
+      "careerTimeline": [
+        { "year": "2005", "event": "Became Chairperson Emeritus of the O.P. Jindal Group." },
+        { "year": "2023–2026", "event": "Named India's richest woman amid JSW Steel & Energy capacity expansion." }
+      ],
+      "philanthropy": "The O.P. Jindal Foundation backs O.P. Jindal Global University, hospitals, and women's empowerment initiatives in Haryana and Odisha.",
+      "faqs": [
+        { "q": "Why is Savitri Jindal listed as '& family'?", "a": "Her valuation consolidates family holdings across O.P. Jindal Group enterprises run by her four sons, as reported in public BSE/NSE promoter disclosures." }
+      ]
+    },
+    {
+      "id": "shiv-nadar",
+      "name": "Shiv Nadar",
+      "country": "IN",
+      "countryName": "India",
+      "age": 81,
+      "industries": ["IT Services", "Enterprise Technology"],
+      "primarySector": "Technology & AI",
+      "source": "HCL Technologies",
+      "baselineNetWorthUsd": 30.8,
+      "baselineDailyChange": 0.3,
+      "publicHoldings": [
+        {
+          "companyName": "HCL Technologies Limited (Promoter Stake)",
+          "ticker": "HCLTECH.NS",
+          "exchange": "NSE India",
+          "shares": 1650000000,
+          "currency": "INR",
+          "fallbackPrice": 1340.07,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Quarterly Shareholding (~60.8%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "HCL Healthcare, Cash Dividends & Private Assets",
+          "ticker": "PRIVATE-HCL",
+          "exchange": "Cumulative Dividends & Holdings",
+          "shares": 1,
+          "priceUsd": 7300000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 7.3
+        }
+      ],
+      "history": [14.8, 16.2, 17.7, 19.3, 21.1, 23.1, 25.3, 28.5, 31.5, 34.9, 30.8],
+      "color": "#6a4c93",
+      "bio": "Shiv Nadar co-founded HCL in a Delhi garage in 1976, helping pioneer India's hardware and global IT engineering industry. Holding more than 60% of HCL Technologies alongside substantial dividend reserves and private healthcare investments, he is also one of India's leading educational philanthropists.",
+      "wealthComposition": [
+        { "name": "HCL Technologies Stock", "value": 76, "color": "#6a4c93" },
+        { "name": "Cash Reserves & Private Holdings", "value": 24, "color": "#1982c4" }
+      ],
+      "careerTimeline": [
+        { "year": "1976", "event": "Co-founded Hindustan Computers Limited (HCL)." },
+        { "year": "1999", "event": "Listed HCL Technologies on Indian stock exchanges." },
+        { "year": "2021", "event": "Transitioned Board Chairmanship to daughter Roshni Nadar Malhotra." }
+      ],
+      "philanthropy": "The Shiv Nadar Foundation has invested over $1.2 billion into Shiv Nadar University, SSN College of Engineering, and VidyaGyan rural leadership schools.",
+      "faqs": [
+        { "q": "Who leads HCL Technologies day-to-day today?", "a": "Shiv Nadar handed Chairmanship of HCL Technologies to his daughter Roshni Nadar Malhotra while retaining deep family governance and promoter ownership." }
+      ]
+    },
+    {
+      "id": "lakshmi-mittal",
+      "name": "Lakshmi Mittal",
+      "country": "IN",
+      "countryName": "India",
+      "age": 76,
+      "industries": ["Steel & Metals", "Mining & Manufacturing"],
+      "primarySector": "Steel & Manufacturing",
+      "source": "ArcelorMittal Steel",
+      "baselineNetWorthUsd": 30.6,
+      "baselineDailyChange": 0.4,
+      "publicHoldings": [
+        {
+          "companyName": "ArcelorMittal S.A. (Common Stock)",
+          "ticker": "MT",
+          "exchange": "NYSE / Euronext",
+          "shares": 334000000,
+          "currency": "USD",
+          "fallbackPrice": 85.03,
+          "exerciseOptionPrice": null,
+          "filingNote": "SEC Schedule 13D / AFM Family Trust (~39%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Aperam Stake, Real Estate & Family Office Reserves",
+          "ticker": "PRIVATE-LM",
+          "exchange": "Property & Private Reserves",
+          "shares": 1,
+          "priceUsd": 2200000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 2.2
+        }
+      ],
+      "history": [8.4, 16.5, 18.5, 13.6, 10.3, 14.9, 17.9, 16.4, 16.4, 21.8, 30.6],
+      "color": "#38bdf8",
+      "bio": "Lakshmi Mittal serves as Executive Chairman of ArcelorMittal, one of the world's largest integrated steel and mining manufacturers. Starting from steel rolling operations in Indonesia in the 1970s before merging Mittal Steel with Arcelor in 2006, he oversees global steel production across Europe, the Americas, and India (AM/NS India).",
+      "wealthComposition": [
+        { "name": "ArcelorMittal Equity", "value": 93, "color": "#38bdf8" },
+        { "name": "Aperam, Real Estate & Liquid Reserves", "value": 7, "color": "#4361ee" }
+      ],
+      "careerTimeline": [
+        { "year": "1976", "event": "Founded Ispat Indo steel operations in Indonesia." },
+        { "year": "2006", "event": "Completed landmark $33 billion merger with European steelmaker Arcelor." },
+        { "year": "2019–2026", "event": "Expanded joint venture ArcelorMittal Nippon Steel India (AM/NS India)." }
+      ],
+      "philanthropy": "The Lakshmi & Usha Mittal Foundation supports pediatric research at Great Ormond Street Hospital and academic chairs at Harvard University and IIT Delhi.",
+      "faqs": [
+        { "q": "Where is Lakshmi Mittal's wealth concentrated?", "a": "Over 90% of his estimated wealth stems from the Mittal family trust holding ~39% of ArcelorMittal alongside Aperam stainless steel and prime London real estate." }
+      ]
+    },
+    {
+      "id": "dilip-shanghvi",
+      "name": "Dilip Shanghvi",
+      "country": "IN",
+      "countryName": "India",
+      "age": 71,
+      "industries": ["Healthcare", "Pharmaceuticals"],
+      "primarySector": "Pharmaceuticals & Healthcare",
+      "source": "Sun Pharmaceutical Industries",
+      "baselineNetWorthUsd": 27.0,
+      "baselineDailyChange": 0.2,
+      "publicHoldings": [
+        {
+          "companyName": "Sun Pharmaceutical Industries Limited",
+          "ticker": "SUNPHARMA.NS",
+          "exchange": "NSE India",
+          "shares": 1306000000,
+          "currency": "INR",
+          "fallbackPrice": 1887.58,
+          "exerciseOptionPrice": null,
+          "filingNote": "NSE Quarterly Promoter Holding (~54.48%)"
+        }
+      ],
+      "privateAndOptionHoldings": [
+        {
+          "companyName": "Sun Pharma Advanced Research & Private Investments",
+          "ticker": "PRIVATE-DS",
+          "exchange": "Dividends & Outside Holdings",
+          "shares": 1,
+          "priceUsd": 800000000,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 0.8
+        }
+      ],
+      "history": [18.4, 20.1, 22.0, 16.3, 12.5, 15.8, 18.5, 21.8, 23.5, 24.2, 27.0],
+      "color": "#ffca3a",
+      "bio": "Dilip Shanghvi founded Sun Pharmaceutical Industries in 1983 in Vapi, Gujarat, with just ₹10,000 borrowed from his father. Through disciplined acquisitions including Caraco, Taro, and Ranbaxy Laboratories, he turned Sun Pharma into India's largest pharmaceutical company and a global specialty generics leader.",
+      "wealthComposition": [
+        { "name": "Sun Pharma Promoter Stake", "value": 97, "color": "#ffca3a" },
+        { "name": "Private Holdings & Cash", "value": 3, "color": "#4ade80" }
+      ],
+      "careerTimeline": [
+        { "year": "1983", "event": "Founded Sun Pharma with five psychiatric medications." },
+        { "year": "1994", "event": "Listed Sun Pharmaceutical Industries in India." },
+        { "year": "2014", "event": "Acquired Ranbaxy Laboratories in a landmark $4 billion deal." }
+      ],
+      "philanthropy": "Shanghvi supports the Shantilal Shanghvi Foundation and serves on advisory boards for IIT Bombay and medical research institutions.",
+      "faqs": [
+        { "q": "What percentage of Sun Pharma does Dilip Shanghvi's family own?", "a": "Promoter disclosures filed with BSE and NSE show Dilip Shanghvi and family entities hold roughly 54.5% of Sun Pharmaceutical Industries." }
+      ]
+    }
+  ]
+}

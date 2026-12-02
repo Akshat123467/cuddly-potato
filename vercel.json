@@ -1,11 +1,62 @@
 {
-  "framework": null,
-  "installCommand": "true",
-  "buildCommand": "node vercel-unpack.mjs",
-  "outputDirectory": "_site",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": false,
   "trailingSlash": false,
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "public/live-site/data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/advisor",
+      "destination": "/_advisor.html"
+    }
+  ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "billionairewatch.in"
+        }
+      ],
+      "destination": "https://www.billionairewatch.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/profiles",
+      "destination": "/profiles.html",
+      "permanent": true
+    },
+    {
+      "source": "/profiles/",
+      "destination": "/profiles.html",
+      "permanent": true
+    },
+    {
+      "source": "/advisor.html",
+      "destination": "/advisor",
+      "permanent": true
+    },
+    {
+      "source": "/personal-financial-advisor",
+      "destination": "/advisor",
+      "permanent": true
+    },
+    {
+      "source": "/my-wealth-plan",
+      "destination": "/advisor",
+      "permanent": true
+    },
     {
       "source": "/wealth-blueprint",
       "destination": "/tools/wealth-blueprint.html",
@@ -84,7 +135,7 @@
     {
       "source": "/data/billionaires.json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" },
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=3600" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     }

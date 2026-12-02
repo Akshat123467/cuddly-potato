@@ -1,0 +1,63 @@
+# BillionaireWatch.in - Production Apache & LiteSpeed Configuration
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Custom 404 Error Document
+ErrorDocument 404 /404.html
+
+# Canonical Host & HTTPS Enforcement (apex non-www -> www 301)
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_HOST} ^billionairewatch\.in$ [NC]
+    RewriteRule ^(.*)$ https://www.billionairewatch.in/$1 [L,R=301]
+
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://www.billionairewatch.in/$1 [L,R=301]
+</IfModule>
+
+# Redirect legacy -net-worth URLs -> /profiles/<slug>.html
+RewriteRule ^([a-z0-9-]+)-net-worth(\.html)?$ /profiles/$1.html [L,R=301]
+
+# Strip trailing slash from non-directories to prevent duplicate paths
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+# If an exact file exists, serve it
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Clean URL rewriting: append .html internally if the .html file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# Specific directory mappings for clean URLs
+RewriteCond %{DOCUMENT_ROOT}/insights/$1.html -f
+RewriteRule ^insights/([^/]+)/?$ insights/$1.html [L]
+
+RewriteCond %{DOCUMENT_ROOT}/profiles/$1.html -f
+RewriteRule ^profiles/([^/]+)/?$ profiles/$1.html [L]
+
+RewriteCond %{DOCUMENT_ROOT}/tools/$1.html -f
+RewriteRule ^tools/([^/]+)/?$ tools/$1.html [L]
+
+# Cache Control for static assets and data
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType application/json "access plus 15 minutes"
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
