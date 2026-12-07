@@ -124,7 +124,8 @@ self.onmessage = function (e) {
       const list = Array.isArray(msg.rates) ? msg.rates : [];
       for (let i = 0; i < list.length; i++) {
         const r = list[i];
-        const perSec = Math.max(10, Number(r.perSecUsd) || 10);
+        const isLegacy = Boolean(r.isLegacyEstate) || Number(r.perSecUsd) === 0;
+        const perSec = isLegacy ? 0 : Math.max(10, Number(r.perSecUsd) || 10);
         ratesMap.set(r.id, {
           baseUsdB: Number(r.baseUsdB) || 0,
           perSecUsd: perSec

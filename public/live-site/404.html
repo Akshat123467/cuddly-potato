@@ -39,30 +39,37 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
     <script>
-        // Intelligent URL Resolver for Clean URLs without server rewrite support
+        // Intelligent URL Resolver for legacy .html aliases -> clean extensionless URLs
         (function() {
             var rawPath = window.location.pathname;
-            var cleanPath = rawPath.replace(/\/+$/, ''); // Remove trailing slash
+            var cleanPath = rawPath.replace(/\/+$/, '');
             
-            // Map common extensionless routes to existing static files
-            var staticRoutes = {
-                '/about': '/about.html',
-                '/contact': '/contact.html',
-                '/terms': '/terms.html',
-                '/privacy': '/privacy-policy.html',
-                '/privacy-policy': '/privacy-policy.html',
-                '/disclaimer': '/disclaimer.html',
-                '/analysis': '/analysis.html',
-                '/articles': '/articles.html',
-                '/insights': '/insights/index.html',
-                '/spend-elon-money': '/spend-elon-money.html',
-                '/spend-elon': '/spend-elon-money.html',
-                '/tools/wealth-blueprint': '/tools/wealth-blueprint.html',
-                '/wealth-blueprint': '/tools/wealth-blueprint.html',
-                '/wealth-blueprint.html': '/tools/wealth-blueprint.html'
+            var aliasRoutes = {
+                '/about.html': '/about',
+                '/contact.html': '/contact',
+                '/terms.html': '/terms',
+                '/privacy': '/privacy-policy',
+                '/privacy.html': '/privacy-policy',
+                '/privacy-policy.html': '/privacy-policy',
+                '/disclaimer.html': '/disclaimer',
+                '/analysis.html': '/analysis',
+                '/articles.html': '/articles',
+                '/insights/index.html': '/insights',
+                '/profiles.html': '/profiles',
+                '/spend-elon-money.html': '/spend-elon-money',
+                '/spend-elon': '/spend-elon-money',
+                '/tools/wealth-blueprint.html': '/tools/wealth-blueprint',
+                '/wealth-blueprint': '/tools/wealth-blueprint',
+                '/wealth-blueprint.html': '/tools/wealth-blueprint'
             };
             
             var validInsights = [
+                'warren-buffett-legacy',
+                'adani-vs-ambani-india-rich-list-2026',
+                'ai-hardware-selloff-jensen-huang-dell-2026',
+                'spacex-spcx-ipo-elon-musk-trillionaire-math',
+                'walton-heirs-buffett-beat-big-tech-2026',
+                'private-vs-public-billionaires-bytedance-redbull-2026',
                 'billionaire-investment-strategy-2026',
                 'billionaire-philanthropy-2026',
                 'billionaire-wealth-strategies',
@@ -73,30 +80,26 @@
             
             var validProfiles = ["elon-musk","jeff-bezos","larry-page","mark-zuckerberg","sergey-brin","michael-dell","warren-buffett","rob-walton","jim-walton","steve-ballmer","alice-walton","amancio-ortega","larry-ellison","jensen-huang","carlos-slim","bill-gates","bernard-arnault","gautam-adani","francoise-bettencourt-meyers","michael-bloomberg","mukesh-ambani","thomas-peterffy","zhong-shanshan","charles-koch","julia-koch","zhang-yiming","jeff-yass","mark-mateschitz","ken-griffin","lukas-walton","tadashi-yanai","ma-huateng","john-mars","jacqueline-mars","dieter-schwarz","macKenzie-scott","rafaela-aponte-diamant","gianluigi-aponte","giovanni-ferrero","klaus-michael-kuehne","li-ka-shing","savitri-jindal","abigail-johnson","phil-knight","gerard-wertheimer","alain-wertheimer","stephen-schwarzman","colin-huang","robin-zeng","dan-gilbert","william-ding","miriam-adelson","lakshmi-mittal","sunil-mittal","jack-ma","cyrus-poonawalla","shiv-nadar","dilip-shanghvi","kumar-birla","radhakishan-damani","sanjiv-bajaj","shapoor-mistry","kushal-pal-singh","uday-kotak","murali-divi"];
             
-            // Check direct root aliases
-            if (staticRoutes[cleanPath]) {
-                window.location.replace(staticRoutes[cleanPath]);
+            if (aliasRoutes[rawPath] || aliasRoutes[cleanPath]) {
+                window.location.replace(aliasRoutes[rawPath] || aliasRoutes[cleanPath]);
                 return;
             }
             
-            // Check /:slug-net-worth(.html) SEO aliases
             var netWorthSlugMatch = cleanPath.match(/^\/([a-z0-9-]+)-net-worth(\.html)?$/);
             if (netWorthSlugMatch && validProfiles.indexOf(netWorthSlugMatch[1]) !== -1) {
-                window.location.replace('/profiles/' + netWorthSlugMatch[1] + '.html');
+                window.location.replace('/billionaire/' + netWorthSlugMatch[1]);
                 return;
             }
             
-            // Check /insights/:slug
-            var insightMatch = cleanPath.match(/^\/insights\/([^/.]+)/);
-            if (insightMatch && validInsights.indexOf(insightMatch[1]) !== -1) {
-                window.location.replace('/insights/' + insightMatch[1] + '.html');
+            var insightHtmlMatch = cleanPath.match(/^\/insights\/([^/.]+)\.html$/);
+            if (insightHtmlMatch && validInsights.indexOf(insightHtmlMatch[1]) !== -1) {
+                window.location.replace('/insights/' + insightHtmlMatch[1]);
                 return;
             }
             
-            // Check /profiles/:slug
-            var profileMatch = cleanPath.match(/^\/profiles\/([^/.]+)/);
-            if (profileMatch && validProfiles.indexOf(profileMatch[1]) !== -1) {
-                window.location.replace('/profiles/' + profileMatch[1] + '.html');
+            var profileLegacyMatch = cleanPath.match(/^\/profiles\/([^/.]+)(\.html)?$/);
+            if (profileLegacyMatch && validProfiles.indexOf(profileLegacyMatch[1]) !== -1) {
+                window.location.replace('/billionaire/' + profileLegacyMatch[1]);
                 return;
             }
         })();
@@ -303,39 +306,44 @@
         </p>
 
         <div class="nav-grid">
-            <a href="/index.html#global" class="nav-card">
+            <a href="/#global" class="nav-card">
                 <h3><i class="fas fa-globe"></i> World's Top 10 Billionaires</h3>
                 <p>Real-time tracked rankings, daily changes, and net worth analysis updated continuously.</p>
             </a>
 
-            <a href="/index.html#india" class="nav-card" style="border-top: 3px solid #ff9933;">
+            <a href="/#india" class="nav-card" style="border-top: 3px solid #ff9933;">
                 <h3><i class="fas fa-flag"></i> Top Indian Billionaires (₹ Cr)</h3>
-                <p>Mukesh Ambani, Gautam Adani, Savitri Jindal and top wealth titans calculated in INR Crores.</p>
+                <p>Gautam Adani, Mukesh Ambani, Savitri Jindal and India's Top 15 wealth titans calculated in INR Crores.</p>
             </a>
 
-            <a href="/spend-elon-money.html" class="nav-card" style="border-top: 3px solid #4ade80;">
+            <a href="/insights/warren-buffett-legacy" class="nav-card" style="border-top: 3px solid #f9c74f;">
+                <h3><i class="fas fa-landmark"></i> Warren Buffett Legacy (1930–2026)</h3>
+                <p>Tribute, $157.5B charitable trust archive, and updated Top 10 rankings after his passing.</p>
+            </a>
+
+            <a href="/spend-elon-money" class="nav-card" style="border-top: 3px solid #4ade80;">
                 <h3><i class="fas fa-gamepad"></i> Spend Elon's $1T Game</h3>
                 <p>Interactive simulator: spend Elon Musk's historic wealth on jets, rockets, and sports franchises.</p>
             </a>
 
-            <a href="/tools/wealth-blueprint.html" class="nav-card" style="border-top: 3px solid #facc15;">
+            <a href="/tools/wealth-blueprint" class="nav-card" style="border-top: 3px solid #facc15;">
                 <h3><i class="fas fa-calculator"></i> Wealth Blueprint Simulator</h3>
                 <p>Interactive compounding simulator with USD/INR toggle, crossover timeline, and inflation analysis.</p>
             </a>
 
-            <a href="/insights/billionaire-wealth-strategies.html" class="nav-card">
+            <a href="/insights/billionaire-wealth-strategies" class="nav-card">
                 <h3><i class="fas fa-book-open"></i> 7 Wealth Strategies</h3>
                 <p>Timeless investment and asset protection lessons from the world's richest individuals.</p>
             </a>
 
-            <a href="/insights/first-trillionaire-race.html" class="nav-card">
+            <a href="/insights/first-trillionaire-race" class="nav-card">
                 <h3><i class="fas fa-rocket"></i> Trillionaire Race Analysis</h3>
                 <p>Comprehensive mathematical breakdown of tech valuations and the race to a 13-figure fortune.</p>
             </a>
 
-            <a href="/insights/mukesh-ambani-family-office.html" class="nav-card">
+            <a href="/insights/mukesh-ambani-family-office" class="nav-card">
                 <h3><i class="fas fa-building"></i> Ambani Family Office</h3>
-                <p>Inside look at how India's richest tycoon manages $90B+ through strategic global allocation.</p>
+                <p>Inside look at how India's conglomerates manage global capital allocation.</p>
             </a>
         </div>
 
@@ -345,7 +353,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Billionaire Watch &bull; Independent Wealth Estimates (SEC EDGAR &amp; BSE/NSE Disclosures) &bull; <a href="/about.html" style="color:var(--accent);">About Us</a> &bull; <a href="/contact.html" style="color:var(--accent);">Contact</a> &bull; <a href="mailto:coder96xd@gmail.com" style="color:var(--accent);">coder96xd@gmail.com</a> &bull; <strong>Made by Akshat Kumar</strong></p>
+        <p>&copy; 2026 Billionaire Watch &bull; Independent Wealth Estimates (SEC EDGAR &amp; BSE/NSE Disclosures) &bull; <a href="/about" style="color:var(--accent);">About Us</a> &bull; <a href="/contact" style="color:var(--accent);">Contact</a> &bull; <a href="mailto:coder96xd@gmail.com" style="color:var(--accent);">coder96xd@gmail.com</a> &bull; <strong>Made by Akshat Kumar</strong></p>
     </footer>
     <script src="/assets/js/theme-toggle.js" defer></script>
     <script src="/assets/js/consent-banner.js" defer></script>

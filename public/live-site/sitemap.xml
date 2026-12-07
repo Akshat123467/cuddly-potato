@@ -2,530 +2,590 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.billionairewatch.in/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/profiles</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.99</priority>
+    <priority>0.96</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/tools/wealth-blueprint</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.96</priority>
   </url>
   <url>
     <loc>https://www.billionairewatch.in/advisor</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
+    <priority>0.94</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/tools/wealth-blueprint.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.98</priority>
-  </url>
-  <url>
-    <loc>https://www.billionairewatch.in/spend-elon-money.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/spend-elon-money</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/articles.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/articles</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/analysis.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/analysis</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/about.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/about</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/contact.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/contact</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/privacy-policy.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/privacy-policy</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/terms.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/terms</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/disclaimer.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/disclaimer</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/elon-musk.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/elon-musk</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jeff-bezos.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jeff-bezos</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/larry-page.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/larry-page</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/mark-zuckerberg.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/mark-zuckerberg</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/sergey-brin.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/sergey-brin</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/michael-dell.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/michael-dell</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/warren-buffett.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/rob-walton</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/rob-walton.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jim-walton</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jim-walton.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/steve-ballmer</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/steve-ballmer.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/alice-walton</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/alice-walton.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/larry-ellison</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/larry-ellison.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/amancio-ortega</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/amancio-ortega.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jensen-huang</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jensen-huang.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/carlos-slim</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/carlos-slim.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/bill-gates</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/bill-gates.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/bernard-arnault</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/bernard-arnault.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://www.billionairewatch.in/profiles/gautam-adani.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/gautam-adani</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/francoise-bettencourt-meyers.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/francoise-bettencourt-meyers</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/michael-bloomberg.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/michael-bloomberg</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/mukesh-ambani.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/mukesh-ambani</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/thomas-peterffy.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/thomas-peterffy</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/zhong-shanshan.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/zhong-shanshan</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/charles-koch.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/charles-koch</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/julia-koch.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/julia-koch</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/zhang-yiming.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/zhang-yiming</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jeff-yass.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jeff-yass</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/mark-mateschitz.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/mark-mateschitz</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/ken-griffin.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/ken-griffin</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/lukas-walton.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/lukas-walton</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/tadashi-yanai.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/tadashi-yanai</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/ma-huateng.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/ma-huateng</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/john-mars.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/john-mars</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jacqueline-mars.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jacqueline-mars</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/macKenzie-scott.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/macKenzie-scott</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/dieter-schwarz.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/dieter-schwarz</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/rafaela-aponte-diamant.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/rafaela-aponte-diamant</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/gianluigi-aponte.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/gianluigi-aponte</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/giovanni-ferrero.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/giovanni-ferrero</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/klaus-michael-kuehne.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/klaus-michael-kuehne</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/li-ka-shing.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/li-ka-shing</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/savitri-jindal.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/savitri-jindal</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/abigail-johnson.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/abigail-johnson</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/phil-knight.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/phil-knight</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/robin-zeng.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/robin-zeng</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/stephen-schwarzman.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/stephen-schwarzman</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/gerard-wertheimer.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/gerard-wertheimer</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/alain-wertheimer.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/alain-wertheimer</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/colin-huang.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/colin-huang</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/dan-gilbert.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/dan-gilbert</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/william-ding.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/william-ding</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/miriam-adelson.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/miriam-adelson</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/lakshmi-mittal.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/lakshmi-mittal</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/jack-ma.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/jack-ma</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/sunil-mittal.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/sunil-mittal</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/cyrus-poonawalla.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/cyrus-poonawalla</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/shiv-nadar.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/shiv-nadar</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/dilip-shanghvi.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/dilip-shanghvi</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/kumar-birla.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/kumar-birla</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/radhakishan-damani.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/radhakishan-damani</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/sanjiv-bajaj.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/sanjiv-bajaj</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/shapoor-mistry.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/shapoor-mistry</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/kushal-pal-singh.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/kushal-pal-singh</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/uday-kotak.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/uday-kotak</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/profiles/murali-divi.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/murali-divi</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/adani-vs-ambani-india-rich-list-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/billionaire/warren-buffett</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/insights/warren-buffett-legacy</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/insights/adani-vs-ambani-india-rich-list-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/ai-hardware-selloff-jensen-huang-dell-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/ai-hardware-selloff-jensen-huang-dell-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/spacex-spcx-ipo-elon-musk-trillionaire-math.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/spacex-spcx-ipo-elon-musk-trillionaire-math</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/walton-heirs-buffett-beat-big-tech-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/walton-heirs-buffett-beat-big-tech-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/private-vs-public-billionaires-bytedance-redbull-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/private-vs-public-billionaires-bytedance-redbull-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/billionaire-investment-strategy-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/billionaire-investment-strategy-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/california-wealth-tax-explained.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/california-wealth-tax-explained</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/first-trillionaire-race.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/first-trillionaire-race</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/billionaire-wealth-strategies.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/billionaire-wealth-strategies</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/billionaire-philanthropy-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/billionaire-philanthropy-2026</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.billionairewatch.in/insights/mukesh-ambani-family-office.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.billionairewatch.in/insights/mukesh-ambani-family-office</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/elon-musk-vs-jeff-bezos</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/gautam-adani-vs-mukesh-ambani</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/rob-walton-vs-jim-walton</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/elon-musk-vs-mark-zuckerberg</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/larry-page-vs-sergey-brin</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/bernard-arnault-vs-jeff-bezos</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/shiv-nadar-vs-gautam-adani</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://www.billionairewatch.in/compare/warren-buffett-vs-bill-gates</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.86</priority>
   </url>
 </urlset>

@@ -11,9 +11,9 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'bw_networth_data_v6';
+  const STORAGE_KEY = 'bw_networth_data_v8';
   const FX_STORAGE_KEY = 'bw_forex_rate_v2';
-  const DEFAULT_USD_TO_INR_RATE = 94.29;
+  const DEFAULT_USD_TO_INR_RATE = 92.99;
 
   // Authoritative Baseline Snapshot (SEC EDGAR Form 4 / 13D & BSE/NSE Promoter Disclosures)
   const MASTER_BILLIONAIRES = [
@@ -22,20 +22,19 @@
       name: "Elon Musk",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 891.4,
-      publicEquityUsd: 154.4,
-      vestedOptionsUsd: 46.0,
-      privateAssetsUsd: 691.0,
-      dailyChange: 8.93,
-      source: "Tesla, SpaceX, xAI",
+      netWorthUsd: 860.7,
+      publicEquityUsd: 794.99,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 65.68,
+      dailyChange: 5.74,
+      source: "Tesla, SpaceX (SPCX), xAI",
       age: 55,
       hasDedicatedProfile: true,
-      image: "images/avatars/elon-musk.jpg",
-      bio: "World's richest individual leading electric mobility with Tesla, orbital launch & Starlink with SpaceX, and frontier intelligence with xAI. Valuation reflects common equity, vested SpaceX performance options, and private holdings.",
+      image: "/images/avatars/elon-musk.jpg",
+      bio: "World's richest individual leading electric mobility with Tesla, orbital launch & Starlink with SpaceX, and frontier intelligence with xAI.",
       disclosures: [
-        { companyName: "SpaceX (Common Stock)", ticker: "PRIVATE-SPACEX", shares: 4766400000, priceUsd: 139.94, exerciseOptionPriceUsd: null, isOption: false, valueBillions: 667.0 },
-        { companyName: "Tesla, Inc. (Common Stock)", ticker: "TSLA", shares: 395620000, priceUsd: 390.16, exerciseOptionPriceUsd: null, isOption: false, valueBillions: 154.36 },
-        { companyName: "SpaceX (Vested Options)", ticker: "PRIVATE-SPACEX-OPT", shares: 350000000, priceUsd: 139.94, exerciseOptionPriceUsd: 8.40, isOption: true, valueBillions: 46.0 }
+        { companyName: "SpaceX (SPCX Common Stock)", ticker: "SPCX", shares: 4766400000, priceUsd: 139.94, exerciseOptionPriceUsd: null, isOption: false, valueBillions: 667.0 },
+        { companyName: "Tesla, Inc. (Common Stock)", ticker: "TSLA", shares: 395620000, priceUsd: 390.16, exerciseOptionPriceUsd: null, isOption: false, valueBillions: 154.36 }
       ]
     },
     {
@@ -43,47 +42,31 @@
       name: "Jeff Bezos",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 406.6,
-      publicEquityUsd: 242.7,
+      netWorthUsd: 373.5,
+      publicEquityUsd: 230.94,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 163.9,
-      dailyChange: 2.84,
+      privateAssetsUsd: 142.56,
+      dailyChange: 0.73,
       source: "Amazon, Blue Origin",
       age: 62,
       hasDedicatedProfile: true,
-      image: "images/avatars/jeff-bezos.jpg",
+      image: "/images/avatars/jeff-bezos.jpg",
       bio: "Founder of Amazon and aerospace pioneer Blue Origin, holding extensive public Amazon equity alongside private aerospace, media, and capital ventures."
-    },
-    {
-      id: "michael-dell",
-      name: "Michael Dell",
-      country: "US",
-      countryName: "United States",
-      netWorthUsd: 364.3,
-      publicEquityUsd: 337.5,
-      vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 26.8,
-      dailyChange: 13.62,
-      source: "Dell Technologies, Broadcom",
-      age: 61,
-      hasDedicatedProfile: true,
-      image: "images/avatars/michael-dell.jpg",
-      bio: "Chairman and CEO of Dell Technologies, whose fortune surged alongside AI server infrastructure demand and strategic Broadcom equity stakes."
     },
     {
       id: "larry-page",
       name: "Larry Page",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 233.0,
-      publicEquityUsd: 227.2,
+      netWorthUsd: 228.4,
+      publicEquityUsd: 213.37,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 5.8,
-      dailyChange: 3.86,
+      privateAssetsUsd: 15.07,
+      dailyChange: -1.47,
       source: "Google / Alphabet",
       age: 53,
       hasDedicatedProfile: true,
-      image: "images/avatars/larry-page.jpg",
+      image: "/images/avatars/larry-page.jpg",
       bio: "Co-founder of Google and Alphabet controlling shareholder, capitalizing on breakthroughs in generative AI, cloud computing, and Waymo."
     },
     {
@@ -91,15 +74,15 @@
       name: "Mark Zuckerberg",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 224.9,
-      publicEquityUsd: 221.4,
+      netWorthUsd: 218.6,
+      publicEquityUsd: 216.05,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 3.5,
-      dailyChange: 5.17,
+      privateAssetsUsd: 2.5,
+      dailyChange: 6.64,
       source: "Meta Platforms",
       age: 42,
       hasDedicatedProfile: true,
-      image: "images/avatars/mark-zuckerberg.jpg",
+      image: "/images/avatars/mark-zuckerberg.jpg",
       bio: "Co-founder and CEO of Meta Platforms, driving global social networks, open-source Llama AI intelligence, and wearable computing."
     },
     {
@@ -107,47 +90,64 @@
       name: "Sergey Brin",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 214.5,
-      publicEquityUsd: 208.8,
+      netWorthUsd: 211.4,
+      publicEquityUsd: 201.0,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 5.7,
-      dailyChange: 3.86,
+      privateAssetsUsd: 10.36,
+      dailyChange: -1.47,
       source: "Google / Alphabet",
       age: 53,
       hasDedicatedProfile: true,
-      image: "images/avatars/sergey-brin.jpg",
+      image: "/images/avatars/sergey-brin.jpg",
       bio: "Google co-founder actively contributing to next-generation AI foundation models and quantum computing ventures."
     },
     {
-      id: "warren-buffett",
-      name: "Warren Buffett",
+      id: "michael-dell",
+      name: "Michael Dell",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 186.5,
-      publicEquityUsd: 185.0,
+      netWorthUsd: 204.3,
+      publicEquityUsd: 124.29,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 1.5,
-      dailyChange: 3.87,
-      source: "Berkshire Hathaway",
-      age: 96,
+      privateAssetsUsd: 80.03,
+      dailyChange: 6.87,
+      source: "Dell Technologies, Broadcom",
+      age: 61,
       hasDedicatedProfile: true,
-      image: "images/avatars/warren-buffett.jpg",
-      bio: "The 'Oracle of Omaha' and leader of Berkshire Hathaway, renowned for disciplined capital allocation and compounding value."
+      image: "/images/avatars/michael-dell.jpg",
+      bio: "Chairman and CEO of Dell Technologies, whose fortune surged alongside AI server infrastructure demand and strategic Broadcom equity stakes."
+    },
+    {
+      id: "warren-buffett",
+      name: "Warren Buffett (Estate · 1930–2026)",
+      country: "US",
+      countryName: "United States",
+      netWorthUsd: 157.5,
+      publicEquityUsd: 0.0,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 157.5,
+      dailyChange: 0.0,
+      source: "Berkshire Hathaway Charitable Estate (~99.5% Donated)",
+      age: 96,
+      isLegacyEstate: true,
+      hasDedicatedProfile: true,
+      image: "/images/avatars/warren-buffett.jpg",
+      bio: "Warren Buffett (1930–2026) donated $60B+ in life and directed ~99.5% of his final $157.5B Berkshire Hathaway estate directly into charitable family trusts."
     },
     {
       id: "steve-ballmer",
       name: "Steve Ballmer",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 183.0,
-      publicEquityUsd: 174.5,
+      netWorthUsd: 154.5,
+      publicEquityUsd: 146.87,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 8.5,
-      dailyChange: -1.27,
+      privateAssetsUsd: 7.6,
+      dailyChange: -0.66,
       source: "Microsoft, LA Clippers",
       age: 70,
       hasDedicatedProfile: true,
-      image: "images/avatars/steve-ballmer.jpg",
+      image: "/images/avatars/steve-ballmer.jpg",
       bio: "Former Microsoft CEO and owner of the NBA's Los Angeles Clippers and Intuit Dome arena."
     },
     {
@@ -155,15 +155,15 @@
       name: "Larry Ellison",
       country: "US",
       countryName: "United States",
-      netWorthUsd: 156.0,
-      publicEquityUsd: 143.5,
-      vestedOptionsUsd: 4.5,
-      privateAssetsUsd: 8.0,
-      dailyChange: 7.97,
+      netWorthUsd: 146.4,
+      publicEquityUsd: 140.99,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 5.44,
+      dailyChange: -1.38,
       source: "Oracle",
       age: 82,
       hasDedicatedProfile: true,
-      image: "images/avatars/larry-ellison.jpg",
+      image: "/images/avatars/larry-ellison.jpg",
       bio: "Co-founder and CTO of Oracle Corporation, expanding enterprise AI cloud database infrastructure worldwide."
     },
     {
@@ -171,15 +171,15 @@
       name: "Amancio Ortega",
       country: "ES",
       countryName: "Spain",
-      netWorthUsd: 154.8,
-      publicEquityUsd: 135.3,
+      netWorthUsd: 145.8,
+      publicEquityUsd: 118.41,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 19.5,
-      dailyChange: 0.4,
+      privateAssetsUsd: 27.38,
+      dailyChange: 0.03,
       source: "Inditex / Zara, Pontegadea",
       age: 90,
       hasDedicatedProfile: true,
-      image: "images/avatars/amancio-ortega.jpg",
+      image: "/images/avatars/amancio-ortega.jpg",
       bio: "Fast fashion pioneer and founder of Inditex (Zara), backed by a global commercial real estate portfolio via Pontegadea."
     },
     {
@@ -187,48 +187,48 @@
       name: "Bernard Arnault",
       country: "FR",
       countryName: "France",
-      netWorthUsd: 148.7,
-      publicEquityUsd: 143.3,
+      netWorthUsd: 145.0,
+      publicEquityUsd: 139.6,
       vestedOptionsUsd: 0.0,
       privateAssetsUsd: 5.4,
       dailyChange: -0.2,
       source: "LVMH Moët Hennessy Louis Vuitton",
       age: 77,
       hasDedicatedProfile: true,
-      image: "images/avatars/bernard-arnault.jpg",
+      image: "/images/avatars/bernard-arnault.jpg",
       bio: "Chairman and CEO of LVMH Moët Hennessy Louis Vuitton, overseeing 75 prestigious luxury Maisons."
-    },
-    {
-      id: "mukesh-ambani",
-      name: "Mukesh Ambani",
-      country: "IN",
-      countryName: "India",
-      netWorthUsd: 92.7,
-      publicEquityUsd: 88.2,
-      vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 4.5,
-      dailyChange: 0.6,
-      source: "Reliance Industries (Jio, Retail, Oil)",
-      age: 69,
-      hasDedicatedProfile: true,
-      image: "images/avatars/mukesh-ambani.jpg",
-      bio: "Chairman and MD of Reliance Industries, leading India's energy transition, Jio telecommunications, and digital retail ecosystem."
     },
     {
       id: "gautam-adani",
       name: "Gautam Adani",
       country: "IN",
       countryName: "India",
-      netWorthUsd: 83.4,
-      publicEquityUsd: 81.0,
+      netWorthUsd: 111.3,
+      publicEquityUsd: 73.04,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 2.4,
-      dailyChange: 0.9,
+      privateAssetsUsd: 38.28,
+      dailyChange: -1.31,
       source: "Adani Group (Ports, Power, Green Energy)",
       age: 64,
       hasDedicatedProfile: true,
-      image: "images/avatars/gautam-adani.jpg",
+      image: "/images/avatars/gautam-adani.jpg",
       bio: "Founder and Chairman of Adani Group, operating India's largest private ports, airports, transmission lines, and Khavda renewable parks."
+    },
+    {
+      id: "mukesh-ambani",
+      name: "Mukesh Ambani",
+      country: "IN",
+      countryName: "India",
+      netWorthUsd: 85.6,
+      publicEquityUsd: 82.22,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 3.36,
+      dailyChange: -0.97,
+      source: "Reliance Industries (Jio, Retail, Oil)",
+      age: 69,
+      hasDedicatedProfile: true,
+      image: "/images/avatars/mukesh-ambani.jpg",
+      bio: "Chairman and MD of Reliance Industries, leading India's energy transition, Jio telecommunications, and digital retail ecosystem."
     },
     {
       id: "savitri-jindal",
@@ -243,7 +243,7 @@
       source: "O.P. Jindal Group (Steel, Power)",
       age: 76,
       hasDedicatedProfile: true,
-      image: "images/avatars/savitri-jindal.jpg",
+      image: "/images/avatars/savitri-jindal.jpg",
       bio: "Chairperson Emeritus of the O.P. Jindal Group and India's wealthiest woman across steel, power, and infrastructure."
     },
     {
@@ -259,7 +259,7 @@
       source: "HCL Technologies",
       age: 81,
       hasDedicatedProfile: true,
-      image: "images/avatars/shiv-nadar.jpg",
+      image: "/images/avatars/shiv-nadar.jpg",
       bio: "Founder of HCL Enterprise and pioneer of Indian IT engineering services with substantial liquid reserves."
     },
     {
@@ -275,7 +275,7 @@
       source: "Sun Pharmaceutical Industries",
       age: 71,
       hasDedicatedProfile: true,
-      image: "images/avatars/dilip-shanghvi.jpg",
+      image: "/images/avatars/dilip-shanghvi.jpg",
       bio: "Founder of Sun Pharmaceutical Industries, India's largest specialty generic pharmaceutical leader."
     },
     {
@@ -291,7 +291,7 @@
       source: "ArcelorMittal Steel",
       age: 76,
       hasDedicatedProfile: true,
-      image: "images/avatars/lakshmi-mittal.jpg",
+      image: "/images/avatars/lakshmi-mittal.jpg",
       bio: "Executive Chairman of ArcelorMittal, the world's leading integrated steel and mining enterprise."
     }
   ];
@@ -331,21 +331,28 @@
       };
     });
 
-    // Strict numerical descending sort by netWorth (1-based index -> zero off-by-one)
-    master.sort((a, b) => Number(b.netWorth) - Number(a.netWorth));
+    // Strict numerical descending sort among active entries, placing Legacy Estates at the end
+    master.sort((a, b) => {
+      const aLeg = Boolean(a.isLegacyEstate || a.id === 'warren-buffett');
+      const bLeg = Boolean(b.isLegacyEstate || b.id === 'warren-buffett');
+      if (aLeg !== bLeg) return aLeg ? 1 : -1;
+      return Number(b.netWorth) - Number(a.netWorth);
+    });
     master.forEach((b, idx) => {
       b.globalRank = idx + 1;
     });
 
+    const activeMaster = master.filter(b => !b.isLegacyEstate && b.id !== 'warren-buffett');
+
     // Clone subsets so regional countryRank NEVER mutates globalRank on shared references
-    const globalTop10 = master.slice(0, 10).map(b => ({ ...b }));
-    const indiaTop5 = master
+    const globalTop10 = activeMaster.slice(0, 10).map(b => ({ ...b }));
+    const indiaTop5 = activeMaster
       .filter(b => b.country === 'IN')
       .sort((a, b) => Number(b.netWorth) - Number(a.netWorth))
       .slice(0, 5)
       .map((b, idx) => ({ ...b, countryRank: idx + 1 }));
 
-    const usaTop5 = master
+    const usaTop5 = activeMaster
       .filter(b => b.country === 'US')
       .sort((a, b) => Number(b.netWorth) - Number(a.netWorth))
       .slice(0, 5)
@@ -371,7 +378,7 @@
 
     async init() {
       // Clear legacy stale caches & enforce strict USD global / INR India default
-      ['bw_networth_data_v1', 'bw_networth_data_v2', 'bw_networth_data_v3', 'bw_networth_data_v4', 'bw_currency_pref_v2'].forEach(k => {
+      ['bw_networth_data_v1', 'bw_networth_data_v2', 'bw_networth_data_v3', 'bw_networth_data_v4', 'bw_networth_data_v5', 'bw_networth_data_v6', 'bw_currency_pref_v2'].forEach(k => {
         try { localStorage.removeItem(k); } catch (e) {}
       });
 
@@ -476,8 +483,8 @@
 
       this.isFetchingLive = true;
       const pathname = window.location.pathname || '';
-      const isSubPage = pathname.includes('/profiles/') || pathname.includes('/insights/') || pathname.includes('/tools/');
-      const staticJsonUrl = isSubPage ? '../data/billionaires.json' : 'data/billionaires.json';
+      const basePrefix = pathname === '/live-site' || pathname.startsWith('/live-site/') ? '/live-site' : '';
+      const staticJsonUrl = `${basePrefix}/data/billionaires.json`;
 
       const hostname = window.location.hostname || '';
       const isApiCapableHost =
@@ -836,7 +843,9 @@
 
         const barWidth = Math.min(100, Math.max(8, (person.netWorthUsd / maxVal) * 100));
         const hasDedicated = person.hasDedicatedProfile !== false;
-        const profileUrl = `profiles/${person.id}.html`;
+        const p = window.location.pathname || '';
+        const bp = p === '/live-site' || p.startsWith('/live-site/') ? '/live-site' : '';
+        const profileUrl = `${bp}/billionaire/${person.id}`;
 
         const rankLineText = isIndiaGrid
           ? `Rank #${regionalRank} in India &bull; Global #${globalRank}`
@@ -904,7 +913,7 @@
         card.dataset.billionaireId = person.id;
         if (isIndiaGrid) card.style.borderTop = '3px solid #ff9933';
 
-        const avatarSrc = `images/avatars/${person.id}.jpg`;
+        const avatarSrc = `${bp}/images/avatars/${person.id}.jpg`;
 
         card.innerHTML = `
           <div class="rank-badge" style="${rankBadgeStyle}" title="Global Rank #${globalRank}">${rankBadgeText}</div>
@@ -994,15 +1003,17 @@
     updateRichestPeopleText() {
       const listEl = document.querySelector('#richest-people ul');
       if (listEl && this.data && Array.isArray(this.data.global)) {
+        const p = window.location.pathname || '';
+        const bp = p === '/live-site' || p.startsWith('/live-site/') ? '/live-site' : '';
         listEl.innerHTML = this.data.global.slice(0, 10).map(b =>
-          `<li><a href="profiles/${b.id}.html" style="font-weight:700;">#${b.globalRank} ${b.name}</a> &ndash; $${Number(b.netWorthUsd).toFixed(1)} billion USD &bull; ${b.source || ''}</li>`
+          `<li><a href="${bp}/billionaire/${b.id}" style="font-weight:700;">#${b.globalRank} ${b.name}</a> &ndash; $${Number(b.netWorthUsd).toFixed(1)} billion USD &bull; ${b.source || ''}</li>`
         ).join('');
       }
     },
 
     updateProfilePageDOM() {
       const currentPath = window.location.pathname;
-      const profileMatch = currentPath.match(/\/profiles\/([^/.]+)/);
+      const profileMatch = currentPath.match(/\/(?:profiles|billionaire)\/([^/.]+)/);
       if (!profileMatch || !this.data || !this.data.all) return;
 
       const profileId = profileMatch[1];

@@ -71,6 +71,9 @@ interface BillionaireConfigEntry {
   bio: string;
   baselineNetWorthUsd?: number;
   baselineDailyChange?: number;
+  isLegacyEstate?: boolean;
+  status?: string;
+  passedAway?: string;
   publicHoldings?: PublicHoldingConfig[];
   privateAndOptionHoldings?: DisclosureItem[];
 }
@@ -91,6 +94,7 @@ interface NormalizedBillionaire {
   industry: string;
   netWorth: number;
   netWorthUsd: number;
+  netWorthUSD: number;
   publicEquityUsd: number;
   vestedOptionsUsd: number;
   privateAssetsUsd: number;
@@ -112,6 +116,9 @@ interface NormalizedBillionaire {
   indiaRank?: number | null;
   profileUrl: string;
   hasDedicatedProfile: boolean;
+  isLegacyEstate?: boolean;
+  status?: string;
+  passedAway?: string;
   disclosures: DisclosureItem[];
   philanthropy?: string;
   careerTimeline?: Array<{ year: string; event: string }>;
@@ -123,9 +130,13 @@ interface NormalizedBillionaire {
 
 interface LivePayload {
   all: NormalizedBillionaire[];
+  billionaires: NormalizedBillionaire[];
   global: NormalizedBillionaire[];
   india: NormalizedBillionaire[];
   usa: NormalizedBillionaire[];
+  usdToInr: number;
+  eurToUsd: number;
+  lastUpdated: string;
   meta: Record<string, unknown>;
 }
 
@@ -260,26 +271,34 @@ async function fetchPublicTickerQuote(ticker: string) {
 }
 
 function buildSplitsFromList(allNormalized: NormalizedBillionaire[], meta: Record<string, unknown>): LivePayload {
-  allNormalized.sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd));
+  const rankSort = (a: NormalizedBillionaire, b: NormalizedBillionaire) =>
+    Number(Boolean(a.isLegacyEstate)) - Number(Boolean(b.isLegacyEstate)) ||
+    Number(b.netWorthUsd) - Number(a.netWorthUsd);
+
+  allNormalized.sort(rankSort);
   allNormalized.forEach((b, idx) => {
     b.globalRank = idx + 1;
   });
 
-  const globalTop50 = allNormalized.slice(0, 50).map((b) => ({ ...b }));
+  const globalTop50 = allNormalized.filter((b) => !b.isLegacyEstate).slice(0, 50).map((b) => ({ ...b }));
   const indiaList = allNormalized
     .filter((b) => b.country === 'IN')
-    .sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd))
+    .sort(rankSort)
     .map((b, idx) => ({ ...b, countryRank: idx + 1, indiaRank: idx + 1 }));
   const usaList = allNormalized
     .filter((b) => b.country === 'US')
-    .sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd))
+    .sort(rankSort)
     .map((b, idx) => ({ ...b, countryRank: idx + 1 }));
 
   return {
     all: allNormalized,
+    billionaires: allNormalized,
     global: globalTop50,
     india: indiaList,
     usa: usaList,
+    usdToInr: Number(meta.exchangeRateUsdInr || cachedFx.usdInr),
+    eurToUsd: Number(meta.eurToUsd || cachedFx.usdPerEur),
+    lastUpdated: String(meta.lastUpdated || new Date().toISOString()),
     meta,
   };
 }
@@ -301,10 +320,13 @@ function readDiskFallbackPayload(): LivePayload | null {
     const fxEurToUsd = Number(raw.eurToUsd || cachedFx.usdPerEur);
 
     const normalized: NormalizedBillionaire[] = rows.map((r) => {
-      const worthUsd = Number(r.netWorthUsd || 0);
+      const worthUsd = parseFloat(Number(r.netWorthUsd ?? r.netWorthUSD ?? 0).toFixed(1));
       const id = String(r.id || '');
-      const pct = Number(r.dailyChangePct ?? r.dailyChange ?? 0);
-      const dailyUsd = Number(r.dailyChangeUsd ?? parseFloat(((worthUsd * pct) / 100).toFixed(2)));
+      const isLegacy = Boolean(r.isLegacyEstate || r.status === 'legacy-estate');
+      const pct = isLegacy ? 0 : Number(r.dailyChangePct ?? r.dailyChange ?? 0);
+      const dailyUsd = isLegacy
+        ? 0
+        : Number(r.dailyChangeUsd ?? parseFloat(((worthUsd * pct) / 100).toFixed(2)));
       return {
         id,
         name: String(r.name || ''),
@@ -313,6 +335,7 @@ function readDiskFallbackPayload(): LivePayload | null {
         industry: String(r.industry || 'Diversified'),
         netWorth: worthUsd,
         netWorthUsd: worthUsd,
+        netWorthUSD: worthUsd,
         publicEquityUsd: Number(r.publicEquityUsd || 0),
         vestedOptionsUsd: Number(r.vestedOptionsUsd || 0),
         privateAssetsUsd: Number(r.privateAssetsUsd || 0),
@@ -320,8 +343,8 @@ function readDiskFallbackPayload(): LivePayload | null {
         dailyChange: pct,
         dailyChangePct: pct,
         dailyChangeUsd: dailyUsd,
-        perSecondUsd: typeof r.perSecondUsd === 'number' ? r.perSecondUsd : undefined,
-        perSecondInr: typeof r.perSecondInr === 'number' ? r.perSecondInr : undefined,
+        perSecondUsd: isLegacy ? 0 : typeof r.perSecondUsd === 'number' ? r.perSecondUsd : undefined,
+        perSecondInr: isLegacy ? 0 : typeof r.perSecondInr === 'number' ? r.perSecondInr : undefined,
         primaryTicker: typeof r.primaryTicker === 'string' ? r.primaryTicker : undefined,
         verification:
           r.verification && typeof r.verification === 'object'
@@ -339,8 +362,11 @@ function readDiskFallbackPayload(): LivePayload | null {
         globalRank: Number(r.globalRank || 0),
         countryRank: Number(r.countryRank || 0),
         indiaRank: typeof r.indiaRank === 'number' ? r.indiaRank : null,
-        profileUrl: `profiles/${id}.html`,
+        profileUrl: `billionaire/${id}`,
         hasDedicatedProfile: true,
+        isLegacyEstate: isLegacy,
+        status: typeof r.status === 'string' ? r.status : isLegacy ? 'legacy-estate' : 'active',
+        passedAway: typeof r.passedAway === 'string' ? r.passedAway : undefined,
         disclosures: Array.isArray(r.disclosures) ? (r.disclosures as DisclosureItem[]) : [],
         philanthropy: typeof r.philanthropy === 'string' ? r.philanthropy : undefined,
         careerTimeline: Array.isArray(r.careerTimeline)
@@ -392,19 +418,24 @@ async function fetchLiveBillionaireIndex(force = false): Promise<LivePayload> {
     }
   }
 
-  if (!fs.existsSync(HOLDINGS_CONFIG_PATH)) {
-    const fallback = readDiskFallbackPayload();
-    if (fallback) return fallback;
-    throw new Error('Holdings configuration not found.');
+  const disk = readDiskFallbackPayload();
+  if (!disk || !disk.all.length) {
+    throw new Error('Billionaires dataset not found.');
   }
 
-  const config = JSON.parse(fs.readFileSync(HOLDINGS_CONFIG_PATH, 'utf8')) as HoldingsConfigFile;
   const fx = await fetchLiveFxRate(force);
-
   const uniqueTickers = new Set<string>();
-  for (const cfg of config.billionaires) {
-    for (const h of cfg.publicHoldings || []) {
-      uniqueTickers.add(h.ticker);
+  for (const b of disk.all) {
+    if (b.isLegacyEstate) continue;
+    for (const d of b.disclosures || []) {
+      if (
+        !d.isOption &&
+        Number(d.shares) > 100 &&
+        d.ticker &&
+        !/^(PRIVATE|ESTATE)/i.test(d.ticker)
+      ) {
+        uniqueTickers.add(d.ticker);
+      }
     }
   }
 
@@ -418,131 +449,91 @@ async function fetchLiveBillionaireIndex(force = false): Promise<LivePayload> {
         quotes.set(ticker, quote);
         liveQuotesResolved++;
       } catch {
-        // Fallback prices apply per holding
+        // Keep exact baseline value from billionaires.json
       }
     })
   );
 
-  // Merge rich bios/timelines/history from disk snapshot if present
-  const diskMap = new Map<string, NormalizedBillionaire>();
-  const disk = readDiskFallbackPayload();
-  if (disk) {
-    for (const row of disk.all) diskMap.set(row.id, row);
-  }
+  const normalized: NormalizedBillionaire[] = disk.all.map((b) => {
+    if (b.isLegacyEstate) {
+      return {
+        ...b,
+        netWorth: b.netWorthUsd,
+        netWorthUSD: b.netWorthUsd,
+        netWorthInrCrore: Math.round(b.netWorthUsd * fx.usdInr * 100),
+        dailyChange: 0,
+        dailyChangePct: 0,
+        dailyChangeUsd: 0,
+        perSecondUsd: 0,
+        perSecondInr: 0,
+      };
+    }
 
-  const normalized: NormalizedBillionaire[] = config.billionaires.map((cfg) => {
     let publicEquityB = 0;
     let vestedOptionsB = 0;
     let privateAssetsB = 0;
     let weightedChangeSum = 0;
     let weightedChangeWeight = 0;
-    const disclosures: DisclosureItem[] = [];
 
-    for (const h of cfg.publicHoldings || []) {
-      const liveQuote = quotes.get(h.ticker);
-      const hasLive = Boolean(liveQuote && liveQuote.priceLocal > 0);
-      const rawPriceLocal = hasLive ? liveQuote!.priceLocal : Number(h.fallbackPrice || 0);
-      let priceUsd = rawPriceLocal;
+    const updatedDisclosures = (b.disclosures || []).map((d) => {
+      const ticker = String(d.ticker || '');
+      const liveQuote =
+        !d.isOption && Number(d.shares) > 100 && ticker && !/^(PRIVATE|ESTATE)/i.test(ticker)
+          ? quotes.get(ticker)
+          : undefined;
 
-      if (h.currency === 'INR') {
-        priceUsd = rawPriceLocal / fx.usdInr;
-      } else if (h.currency === 'EUR') {
-        priceUsd = rawPriceLocal * fx.usdPerEur;
+      let valB = Number(d.valueBillions || 0);
+      let priceUsd = Number(d.priceUsd || 0);
+
+      if (liveQuote && liveQuote.priceLocal > 0) {
+        if (/\.NS$|\.BO$/i.test(ticker)) {
+          priceUsd = liveQuote.priceLocal / fx.usdInr;
+        } else if (/\.(PA|DE|MC|MI)$/i.test(ticker)) {
+          priceUsd = liveQuote.priceLocal * fx.usdPerEur;
+        } else {
+          priceUsd = liveQuote.priceLocal;
+        }
+        valB = (Number(d.shares) * priceUsd) / 1e9;
+        weightedChangeSum += valB * liveQuote.dailyChangePct;
+        weightedChangeWeight += valB;
+      } else {
+        weightedChangeSum += valB * Number(b.dailyChangePct || 0);
+        weightedChangeWeight += valB;
       }
 
-      const pctChange = hasLive ? liveQuote!.dailyChangePct : Number(cfg.baselineDailyChange || 0);
-      const isOpt = h.exerciseOptionPrice !== null && h.exerciseOptionPrice !== undefined;
-      const spread = isOpt ? Math.max(0, priceUsd - Number(h.exerciseOptionPrice)) : priceUsd;
-      const valB = (Number(h.shares) * spread) / 1e9;
-
-      if (isOpt) vestedOptionsB += valB;
+      if (d.isOption) vestedOptionsB += valB;
+      else if (!d.ticker || /^(PRIVATE|ESTATE)/i.test(ticker) || Number(d.shares) <= 100) privateAssetsB += valB;
       else publicEquityB += valB;
 
-      weightedChangeSum += valB * pctChange;
-      weightedChangeWeight += valB;
-
-      disclosures.push({
-        companyName: h.companyName,
-        ticker: h.ticker,
-        exchange: h.exchange,
-        shares: h.shares,
+      return {
+        ...d,
         priceUsd: parseFloat(priceUsd.toFixed(2)),
-        exerciseOptionPriceUsd: isOpt ? Number(h.exerciseOptionPrice) : null,
-        isOption: isOpt,
         valueBillions: parseFloat(valB.toFixed(2)),
-      });
-    }
+      };
+    });
 
-    for (const p of cfg.privateAndOptionHoldings || []) {
-      const valB = Number(p.valueBillions || 0);
-      if (p.isOption) vestedOptionsB += valB;
-      else privateAssetsB += valB;
-      disclosures.push({ ...p });
-    }
-
-    disclosures.sort((a, b) => Number(b.valueBillions) - Number(a.valueBillions));
-
-    const totalB = parseFloat((publicEquityB + vestedOptionsB + privateAssetsB).toFixed(1));
-    const finalWorthB = totalB > 0 ? totalB : Number(cfg.baselineNetWorthUsd || 0);
-    const inrCrore = Math.round(finalWorthB * fx.usdInr * 100);
+    const computedTotal = parseFloat((publicEquityB + vestedOptionsB + privateAssetsB).toFixed(1));
+    const finalWorthB = liveQuotesResolved > 0 && computedTotal > 0 ? computedTotal : b.netWorthUsd;
     const dailyPct =
-      weightedChangeWeight > 0
+      liveQuotesResolved > 0 && weightedChangeWeight > 0
         ? parseFloat((weightedChangeSum / weightedChangeWeight).toFixed(2))
-        : Number(cfg.baselineDailyChange || 0);
-    const prevDisk = diskMap.get(cfg.id);
+        : b.dailyChangePct;
 
     return {
-      id: cfg.id,
-      name: cfg.name,
-      country: cfg.country,
-      countryName: cfg.countryName,
-      industry: cfg.industries?.[0] || prevDisk?.industry || 'Diversified',
+      ...b,
       netWorth: finalWorthB,
       netWorthUsd: finalWorthB,
-      publicEquityUsd: parseFloat(publicEquityB.toFixed(1)),
-      vestedOptionsUsd: parseFloat(vestedOptionsB.toFixed(1)),
-      privateAssetsUsd: parseFloat(privateAssetsB.toFixed(1)),
-      netWorthInrCrore: inrCrore,
+      netWorthUSD: finalWorthB,
+      publicEquityUsd: parseFloat((liveQuotesResolved > 0 ? publicEquityB : b.publicEquityUsd).toFixed(1)),
+      vestedOptionsUsd: parseFloat((liveQuotesResolved > 0 ? vestedOptionsB : b.vestedOptionsUsd).toFixed(1)),
+      privateAssetsUsd: parseFloat((liveQuotesResolved > 0 ? privateAssetsB : b.privateAssetsUsd).toFixed(1)),
+      netWorthInrCrore: Math.round(finalWorthB * fx.usdInr * 100),
       dailyChange: dailyPct,
       dailyChangePct: dailyPct,
       dailyChangeUsd: parseFloat(((finalWorthB * dailyPct) / 100).toFixed(2)),
-      perSecondUsd: prevDisk?.perSecondUsd,
-      perSecondInr: prevDisk?.perSecondInr,
-      primaryTicker:
-        prevDisk?.primaryTicker || cfg.publicHoldings?.[0]?.ticker || undefined,
-      verification: prevDisk?.verification,
-      source: cfg.source,
-      industries: cfg.industries || prevDisk?.industries || [],
-      age: cfg.age,
-      image: `images/avatars/${cfg.id}.jpg`,
-      bio: cfg.bio,
-      globalRank: 0,
-      countryRank: 0,
-      profileUrl: `profiles/${cfg.id}.html`,
-      hasDedicatedProfile: true,
-      disclosures,
-      philanthropy: prevDisk?.philanthropy,
-      careerTimeline: prevDisk?.careerTimeline,
-      historicalYears: prevDisk?.historicalYears,
-      historicalValues: prevDisk?.historicalValues,
-      methodology:
-        'Public SEC Form 4 / Schedule 13D & BSE/NSE promoter shareholding filings × public market quotes + tender-round private equity estimates.',
-      sourceAttribution: 'SEC EDGAR, BSE/NSE Disclosures & Open Market/FX APIs',
+      disclosures: updatedDisclosures,
     };
   });
-
-  // Keep additional tracked billionaires from enriched disk snapshot so full leaderboard stays intact
-  const configuredIds = new Set(normalized.map((b) => b.id));
-  if (disk) {
-    for (const extra of disk.all) {
-      if (!configuredIds.has(extra.id)) {
-        normalized.push({
-          ...extra,
-          netWorthInrCrore: Math.round(extra.netWorthUsd * fx.usdInr * 100),
-        });
-      }
-    }
-  }
 
   const payload = buildSplitsFromList(normalized, {
     lastUpdated: new Date().toISOString(),
@@ -806,9 +797,20 @@ async function createApp() {
       res.redirect(301, `https://www.billionairewatch.in${req.originalUrl}`);
       return;
     }
-    const legacyRootMatch = req.path.match(/^\/([a-z0-9-]+)-net-worth(\.html)?$/);
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    const legacyRootMatch = req.path.match(/^\/([a-z0-9-]+)-net-worth(\.html)?\/?$/);
     if (legacyRootMatch) {
-      res.redirect(301, `/profiles/${legacyRootMatch[1]}.html`);
+      res.redirect(301, `/billionaire/${legacyRootMatch[1]}${qs}`);
+      return;
+    }
+    const legacyProfileMatch = req.path.match(/^\/profiles\/([a-z0-9-]+)(\.html)?\/?$/);
+    if (legacyProfileMatch) {
+      res.redirect(301, `/billionaire/${legacyProfileMatch[1]}${qs}`);
+      return;
+    }
+    const legacyBillionaireHtml = req.path.match(/^\/billionaire\/([a-z0-9-]+)\.html\/?$/);
+    if (legacyBillionaireHtml) {
+      res.redirect(301, `/billionaire/${legacyBillionaireHtml[1]}${qs}`);
       return;
     }
     next();
@@ -1211,29 +1213,156 @@ Current User Question: ${prompt}`;
     }
   };
 
-  // Canonical 301 redirects (prevents duplicate URLs in Google Search Console)
-  app.get('/index.html', (_req: Request, res: Response) => {
-    res.redirect(301, '/');
+  // Canonical 301 redirects from .html extensions & aliases to clean URLs
+  app.get('/index.html', (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/${qs}`);
   });
-  app.get(['/profiles', '/profiles/'], (_req: Request, res: Response) => {
-    res.redirect(301, '/profiles.html');
+  app.get(['/profiles.html', /^\/profiles\/$/], (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/profiles${qs}`);
   });
   app.get(['/advisor.html', '/personal-financial-advisor', '/my-wealth-plan'], (req: Request, res: Response) => {
     const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
     res.redirect(301, `/advisor${qs}`);
   });
-  app.get(['/wealth-blueprint', '/wealth-blueprint.html', '/tools/wealth-blueprint'], (req: Request, res: Response) => {
+  app.get(['/wealth-blueprint', '/wealth-blueprint.html', '/tools/wealth-blueprint.html'], (req: Request, res: Response) => {
     const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    res.redirect(301, `/tools/wealth-blueprint.html${qs}`);
+    res.redirect(301, `/tools/wealth-blueprint${qs}`);
+  });
+  app.get(['/spend-elon-money.html', '/spend-elon'], (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/spend-elon-money${qs}`);
+  });
+  app.get('/privacy', (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/privacy-policy${qs}`);
+  });
+  app.get(
+    ['/about.html', '/analysis.html', '/articles.html', '/contact.html', '/disclaimer.html', '/privacy-policy.html', '/terms.html'],
+    (req: Request, res: Response) => {
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      res.redirect(301, `${req.path.replace(/\.html$/i, '')}${qs}`);
+    }
+  );
+  app.get(['/insights/index.html', '/insights/index', /^\/insights\/$/], (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/insights${qs}`);
+  });
+  app.get('/insights/:slug.html', (req: Request, res: Response) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    const slug = String(req.params.slug || '').replace(/[^a-z0-9-]/gi, '');
+    res.redirect(301, slug === 'index' ? `/insights${qs}` : `/insights/${slug}${qs}`);
   });
 
-  // Serve exact original BillionaireWatch homepage, All 65 Profiles directory & root static assets
+  // Clean Extensionless Routes (200 OK)
   app.get('/', (req: Request, res: Response, next: NextFunction) => {
     sendStaticFile(req, res, path.join(LIVE_SITE_DIR, 'index.html'), next);
   });
-  app.get('/profiles.html', (req: Request, res: Response, next: NextFunction) => {
-    sendStaticFile(req, res, path.join(LIVE_SITE_DIR, 'profiles.html'), next);
+  app.get(
+    ['/profiles', '/about', '/analysis', '/articles', '/contact', '/disclaimer', '/privacy-policy', '/terms', '/spend-elon-money'],
+    (req: Request, res: Response, next: NextFunction) => {
+      const slug = req.path.replace(/^\/+|\/+$/g, '');
+      sendStaticFile(req, res, path.join(LIVE_SITE_DIR, `${slug}.html`), next);
+    }
+  );
+  app.get('/tools/wealth-blueprint', (req: Request, res: Response, next: NextFunction) => {
+    sendStaticFile(req, res, path.join(LIVE_SITE_DIR, 'tools', 'wealth-blueprint.html'), next);
   });
+  app.get('/insights', (req: Request, res: Response, next: NextFunction) => {
+    sendStaticFile(req, res, path.join(LIVE_SITE_DIR, 'insights', 'index.html'), next);
+  });
+  app.get('/insights/:slug', (req: Request, res: Response, next: NextFunction) => {
+    const slug = String(req.params.slug || '').toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      next();
+      return;
+    }
+    const candidate = path.join(LIVE_SITE_DIR, 'insights', `${slug}.html`);
+    if (fs.existsSync(candidate)) {
+      sendStaticFile(req, res, candidate, next);
+      return;
+    }
+    next();
+  });
+  app.get('/billionaire/:slug', (req: Request, res: Response, next: NextFunction) => {
+    const slug = String(req.params.slug || '').toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      next();
+      return;
+    }
+    const candidate = path.join(LIVE_SITE_DIR, 'profiles', `${slug}.html`);
+    if (fs.existsSync(candidate)) {
+      sendStaticFile(req, res, candidate, next);
+      return;
+    }
+    next();
+  });
+  app.get('/compare/:pair', (req: Request, res: Response, next: NextFunction) => {
+    const pair = String(req.params.pair || '').toLowerCase();
+    const m = pair.match(/^([a-z0-9-]+)-vs-([a-z0-9-]+)$/);
+    if (!m) {
+      next();
+      return;
+    }
+    const preRendered = path.join(LIVE_SITE_DIR, 'compare', `${pair}.html`);
+    if (fs.existsSync(preRendered)) {
+      sendStaticFile(req, res, preRendered, next);
+      return;
+    }
+    const indexPath = path.join(LIVE_SITE_DIR, 'index.html');
+    if (!fs.existsSync(indexPath)) {
+      next();
+      return;
+    }
+    const [, slugA, slugB] = m;
+    const prettySlug = (s: string) =>
+      s
+        .split('-')
+        .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+        .join(' ');
+    let nameA = prettySlug(slugA);
+    let nameB = prettySlug(slugB);
+    let summaryDesc = `Compare ${nameA} vs ${nameB} live net worth, public equity holdings, per-second wealth velocity, and asset allocation on BillionaireWatch.`;
+
+    try {
+      const disk = readDiskFallbackPayload();
+      const map = new Map((disk?.all || []).map((b) => [b.id, b]));
+      const a = map.get(slugA);
+      const b = map.get(slugB);
+      if (a) nameA = a.name.replace(/\s*\(Estate.*?\)/, '');
+      if (b) nameB = b.name.replace(/\s*\(Estate.*?\)/, '');
+      if (a && b) {
+        const gap = Math.abs(a.netWorthUsd - b.netWorthUsd).toFixed(1);
+        summaryDesc = `Side-by-side live wealth comparison: ${nameA} ($${a.netWorthUsd.toFixed(1)}B) vs ${nameB} ($${b.netWorthUsd.toFixed(1)}B) — $${gap}B gap, stock holdings, and INR ₹ Cr conversion.`;
+      }
+    } catch {
+      // fallback pretty names
+    }
+
+    const pageTitle = `${nameA} vs ${nameB} Live Wealth | BillionaireWatch`;
+    const canonicalUrl = `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}`;
+    let html = fs.readFileSync(indexPath, 'utf8');
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${pageTitle}</title>`)
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${summaryDesc}" />`)
+      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${pageTitle}" />`)
+      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${summaryDesc}" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`)
+      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${pageTitle}" />`)
+      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${summaryDesc}" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+
+    if (isPreviewHost(req)) {
+      html = injectPreviewDownloadBar(html, req);
+      res.setHeader('Cache-Control', 'no-store');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=300');
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.status(200).send(html);
+  });
+
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.method !== 'GET' || !/\.(html|json|js|css|xml)$/i.test(req.path)) {
       next();

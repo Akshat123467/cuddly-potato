@@ -11,8 +11,8 @@
   'use strict';
 
   const BOT_TITLE = "BillionaireWatch AI";
-  const STORAGE_SESSION_KEY = 'bw_chat_history_v3';
-  const DEFAULT_FX_RATE = 94.29;
+  const STORAGE_SESSION_KEY = 'bw_chat_history_v4';
+  const DEFAULT_FX_RATE = 92.99;
 
   function getSiteBasePrefix() {
     const p = window.location.pathname || '';
@@ -25,54 +25,40 @@
       id: "elon-musk",
       name: "Elon Musk",
       country: "United States 🇺🇸",
-      company: "Tesla (TSLA), SpaceX, xAI, Neuralink, X",
-      netWorthUsd: 891.4,
-      publicEquityUsd: 154.4,
-      vestedOptionsUsd: 46.0,
-      privateAssetsUsd: 691.0,
+      company: "Tesla (TSLA), SpaceX (SPCX), xAI",
+      netWorthUsd: 860.7,
+      publicEquityUsd: 794.99,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 65.68,
       globalRank: 1,
       hasDedicatedProfile: true,
-      keyAssets: "SpaceX common stock & vested performance options (~4.77B sh + 350M options), Tesla equity (~395.6M sh), xAI & Neuralink private holdings.",
-      methodologyNote: "Real-time valuation combines public Tesla shares, SpaceX common equity + in-the-money vested options (Market minus Strike), and private xAI/Neuralink stakes."
+      keyAssets: "SpaceX public equity (SPCX), Tesla common stock (~395.6M sh), xAI & Neuralink private holdings.",
+      methodologyNote: "Real-time valuation combines public SpaceX & Tesla equity with private xAI and Neuralink stakes."
     },
     {
       id: "jeff-bezos",
       name: "Jeff Bezos",
       country: "United States 🇺🇸",
       company: "Amazon (AMZN), Blue Origin, Bezos Expeditions",
-      netWorthUsd: 406.6,
-      publicEquityUsd: 242.7,
+      netWorthUsd: 373.5,
+      publicEquityUsd: 230.94,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 163.9,
+      privateAssetsUsd: 142.56,
       globalRank: 2,
       hasDedicatedProfile: true,
       keyAssets: "Amazon.com common shares, Blue Origin aerospace valuation, Bezos Expeditions.",
       methodologyNote: "Reflects daily NASDAQ AMZN close plus private aerospace and venture valuations."
     },
     {
-      id: "michael-dell",
-      name: "Michael Dell",
-      country: "United States 🇺🇸",
-      company: "Dell Technologies (DELL), Broadcom",
-      netWorthUsd: 364.3,
-      publicEquityUsd: 337.5,
-      vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 26.8,
-      globalRank: 3,
-      hasDedicatedProfile: true,
-      keyAssets: "Dell Technologies controlling stake, Broadcom shares, DFO Management private investments.",
-      methodologyNote: "Tracks NYSE DELL and NASDAQ AVGO share prices plus DFO Management family office valuations."
-    },
-    {
       id: "larry-page",
       name: "Larry Page",
       country: "United States 🇺🇸",
       company: "Alphabet / Google (GOOGL)",
-      netWorthUsd: 233.0,
-      publicEquityUsd: 227.2,
+      netWorthUsd: 228.4,
+      publicEquityUsd: 213.37,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 5.8,
-      globalRank: 4,
+      privateAssetsUsd: 15.07,
+      globalRank: 3,
       hasDedicatedProfile: true,
       keyAssets: "Alphabet Class A, B & C common shares, Waymo & AI ventures.",
       methodologyNote: "Verified against SEC Form 4 insider filings and NASDAQ daily prices."
@@ -82,11 +68,11 @@
       name: "Mark Zuckerberg",
       country: "United States 🇺🇸",
       company: "Meta Platforms (META)",
-      netWorthUsd: 224.9,
-      publicEquityUsd: 221.4,
+      netWorthUsd: 218.6,
+      publicEquityUsd: 216.05,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 3.5,
-      globalRank: 5,
+      privateAssetsUsd: 2.5,
+      globalRank: 4,
       hasDedicatedProfile: true,
       keyAssets: "Meta Platforms Class A & B voting equity, Chan Zuckerberg Initiative.",
       methodologyNote: "Calculated daily from META share price and SEC proxy disclosures."
@@ -96,39 +82,54 @@
       name: "Sergey Brin",
       country: "United States 🇺🇸",
       company: "Alphabet / Google (GOOGL)",
-      netWorthUsd: 214.5,
-      publicEquityUsd: 208.8,
+      netWorthUsd: 211.4,
+      publicEquityUsd: 201.0,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 5.7,
-      globalRank: 6,
+      privateAssetsUsd: 10.36,
+      globalRank: 5,
       hasDedicatedProfile: true,
       keyAssets: "Alphabet Class A, B & C shares, LTA aerospace research.",
       methodologyNote: "Tracked daily via NASDAQ trading volume and SEC beneficial ownership filings."
     },
     {
-      id: "warren-buffett",
-      name: "Warren Buffett",
+      id: "michael-dell",
+      name: "Michael Dell",
       country: "United States 🇺🇸",
-      company: "Berkshire Hathaway (BRK.A / BRK.B)",
-      netWorthUsd: 186.5,
-      publicEquityUsd: 185.0,
+      company: "Dell Technologies (DELL), Broadcom",
+      netWorthUsd: 204.3,
+      publicEquityUsd: 124.29,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 1.5,
-      globalRank: 7,
+      privateAssetsUsd: 80.03,
+      globalRank: 6,
       hasDedicatedProfile: true,
-      keyAssets: "Berkshire Hathaway Class A shares after $55B+ in cumulative charitable donations.",
-      methodologyNote: "Verified quarterly via Berkshire SEC 13F & Form 4 share conversion disclosures."
+      keyAssets: "Dell Technologies controlling stake, Broadcom shares, DFO Management private investments.",
+      methodologyNote: "Tracks NYSE DELL and NASDAQ AVGO share prices plus DFO Management family office valuations."
+    },
+    {
+      id: "warren-buffett",
+      name: "Warren Buffett (Estate · 1930–2026)",
+      country: "United States 🇺🇸",
+      company: "Berkshire Hathaway Charitable Estate (~99.5% Donated)",
+      netWorthUsd: 157.5,
+      publicEquityUsd: 0.0,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 157.5,
+      globalRank: 65,
+      isLegacyEstate: true,
+      hasDedicatedProfile: true,
+      keyAssets: "Berkshire Hathaway charitable estate share pool; ~$60B+ donated in lifetime + ~99.5% of final $157.5B estate pledged to charity.",
+      methodologyNote: "Passed away Dec 1, 2026 at age 96; tracked as Legacy Estate (#65) with $0/sec velocity pending charitable trust distribution."
     },
     {
       id: "steve-ballmer",
       name: "Steve Ballmer",
       country: "United States 🇺🇸",
       company: "Microsoft (MSFT), LA Clippers",
-      netWorthUsd: 183.0,
-      publicEquityUsd: 174.5,
+      netWorthUsd: 154.5,
+      publicEquityUsd: 146.87,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 8.5,
-      globalRank: 8,
+      privateAssetsUsd: 7.6,
+      globalRank: 9,
       hasDedicatedProfile: true,
       keyAssets: "Microsoft common stock (~333M shares), LA Clippers NBA franchise, Intuit Dome.",
       methodologyNote: "Combines MSFT market equity with sports franchise valuations."
@@ -138,25 +139,25 @@
       name: "Larry Ellison",
       country: "United States 🇺🇸",
       company: "Oracle Corporation (ORCL)",
-      netWorthUsd: 156.0,
-      publicEquityUsd: 143.5,
-      vestedOptionsUsd: 4.5,
-      privateAssetsUsd: 8.0,
-      globalRank: 9,
+      netWorthUsd: 146.4,
+      publicEquityUsd: 140.99,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 5.44,
+      globalRank: 11,
       hasDedicatedProfile: true,
-      keyAssets: "Oracle Corporation common equity (~42%), vested Oracle executive options, Lanai estate.",
-      methodologyNote: "Reflects NYSE ORCL close, in-the-money vested options, and pledged/unpledged collateral disclosures."
+      keyAssets: "Oracle Corporation common equity (~42%), Lanai estate.",
+      methodologyNote: "Reflects NYSE ORCL close and SEC Form 4 beneficial ownership filings."
     },
     {
       id: "amancio-ortega",
       name: "Amancio Ortega",
       country: "Spain 🇪🇸",
       company: "Inditex / Zara, Pontegadea",
-      netWorthUsd: 154.8,
-      publicEquityUsd: 135.3,
+      netWorthUsd: 145.8,
+      publicEquityUsd: 118.41,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 19.5,
-      globalRank: 10,
+      privateAssetsUsd: 27.38,
+      globalRank: 12,
       hasDedicatedProfile: true,
       keyAssets: "Inditex (~59% stake) and Pontegadea commercial real estate.",
       methodologyNote: "BME Madrid closing price converted daily to USD."
@@ -166,44 +167,44 @@
       name: "Bernard Arnault",
       country: "France 🇫🇷",
       company: "LVMH Moët Hennessy Louis Vuitton",
-      netWorthUsd: 148.7,
-      publicEquityUsd: 143.3,
+      netWorthUsd: 145.0,
+      publicEquityUsd: 139.6,
       vestedOptionsUsd: 0.0,
       privateAssetsUsd: 5.4,
-      globalRank: 11,
+      globalRank: 13,
       hasDedicatedProfile: true,
       keyAssets: "LVMH controlling family stake (~48%), Christian Dior SE.",
       methodologyNote: "Euronext Paris closing price converted daily to USD."
-    },
-    {
-      id: "mukesh-ambani",
-      name: "Mukesh Ambani",
-      country: "India 🇮🇳",
-      company: "Reliance Industries, Jio Platforms, Reliance Retail",
-      netWorthUsd: 92.7,
-      publicEquityUsd: 88.2,
-      vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 4.5,
-      globalRank: 12,
-      indiaRank: 1,
-      hasDedicatedProfile: true,
-      keyAssets: "Reliance Industries (~50% promoter stake), Jio Platforms, Reliance Retail, Jamnagar Green Energy.",
-      methodologyNote: "Tracked daily across BSE/NSE closing equity valuation plus unlisted subsidiary estimates."
     },
     {
       id: "gautam-adani",
       name: "Gautam Adani",
       country: "India 🇮🇳",
       company: "Adani Enterprises, Adani Ports, Adani Green",
-      netWorthUsd: 83.4,
-      publicEquityUsd: 81.0,
+      netWorthUsd: 111.3,
+      publicEquityUsd: 73.04,
       vestedOptionsUsd: 0.0,
-      privateAssetsUsd: 2.4,
-      globalRank: 13,
-      indiaRank: 2,
+      privateAssetsUsd: 38.28,
+      globalRank: 17,
+      indiaRank: 1,
       hasDedicatedProfile: true,
       keyAssets: "Listed Adani Group entities (Ports, Enterprises, Green Energy, Transmission, Power).",
       methodologyNote: "Derived from daily NSE/BSE market capitalization of promoter holdings."
+    },
+    {
+      id: "mukesh-ambani",
+      name: "Mukesh Ambani",
+      country: "India 🇮🇳",
+      company: "Reliance Industries, Jio Platforms, Reliance Retail",
+      netWorthUsd: 85.6,
+      publicEquityUsd: 82.22,
+      vestedOptionsUsd: 0.0,
+      privateAssetsUsd: 3.36,
+      globalRank: 20,
+      indiaRank: 2,
+      hasDedicatedProfile: true,
+      keyAssets: "Reliance Industries (~50% promoter stake), Jio Platforms, Reliance Retail, Jamnagar Green Energy.",
+      methodologyNote: "Tracked daily across BSE/NSE closing equity valuation plus unlisted subsidiary estimates."
     },
     {
       id: "savitri-jindal",
@@ -288,14 +289,23 @@
     return (window.BillionaireWatchData && window.BillionaireWatchData.getFxRate()) || DEFAULT_FX_RATE;
   }
 
+  function sortPoolWithLegacyLast(list) {
+    return [...list].sort((a, b) => {
+      const aLeg = Boolean(a.isLegacyEstate || a.id === 'warren-buffett');
+      const bLeg = Boolean(b.isLegacyEstate || b.id === 'warren-buffett');
+      if (aLeg !== bLeg) return aLeg ? 1 : -1;
+      return Number(b.netWorth ?? b.netWorthUsd ?? 0) - Number(a.netWorth ?? a.netWorthUsd ?? 0);
+    });
+  }
+
   function getLiveAllPool() {
     if (window.BillionaireWatchData && typeof window.BillionaireWatchData.getAll === 'function') {
       const pool = window.BillionaireWatchData.getAll();
       if (Array.isArray(pool) && pool.length > 0) {
-        return [...pool].sort((a, b) => Number(b.netWorth ?? b.netWorthUsd ?? 0) - Number(a.netWorth ?? a.netWorthUsd ?? 0));
+        return sortPoolWithLegacyLast(pool);
       }
     }
-    return [...DUAL_INDEX_DATABASE].sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd));
+    return sortPoolWithLegacyLast(DUAL_INDEX_DATABASE);
   }
 
   function injectStyles() {
@@ -950,14 +960,14 @@
       removeTypingIndicator();
       appendMessage(answer, 'bot', [
         { title: 'SEC EDGAR Company Filings', url: 'https://www.sec.gov/edgar/searchedgar/companysearch' },
-        { title: 'BillionaireWatch Methodology', url: `${basePrefix}/about.html#methodology` }
+        { title: 'BillionaireWatch Methodology', url: `${basePrefix}/about#methodology` }
       ]);
     } catch (err) {
       removeTypingIndicator();
       const pool = getLiveAllPool();
       const top = pool[0];
       const rate = getActiveFxRate();
-      const worth = Number(top?.netWorth ?? top?.netWorthUsd ?? 891.4);
+      const worth = Number(top?.netWorth ?? top?.netWorthUsd ?? 860.7);
       const inrCr = Math.round(worth * rate * 100);
       appendMessage(`✓ **Disclosures Snapshot:** #1 **${top?.name || 'Elon Musk'}** holds **$${worth.toFixed(1)}B USD** (≈ ${formatLakhCr(inrCr)}) at **1 USD = ₹${rate.toFixed(2)}**.`, 'bot');
     }
@@ -987,7 +997,7 @@
       return `🎮 **Spend Elon Musk's $1 Trillion Simulator:**\n\n` +
         `• **Starting Balance:** **$1,000,000,000,000 USD** (≈ **₹${(1000 * rate / 10).toFixed(2)} Lakh Crore** at live ₹${rate}/$ FX rate).\n` +
         `• **Items Included:** Big Macs, Artisan Coffee, iPhone 16 Pro Max, SpaceX Falcon 9 launches, NBA teams, and Mars City Alpha.\n\n` +
-        `👉 **[Open Spend Elon's $1T Game](${basePrefix}/spend-elon-money.html)**`;
+        `👉 **[Open Spend Elon's $1T Game](${basePrefix}/spend-elon-money)**`;
     }
 
     // 3. Tax Minimization / Buy Borrow Die
@@ -1018,7 +1028,7 @@
 
     // 5. Global Top 10 Live Summary
     if (q.includes('top 10') || q.includes('rankings') || q.includes('who is the richest') || q.includes('who is richest') || q.includes('richest person')) {
-      const topList = pool.slice(0, 10);
+      const topList = pool.filter(b => !b.isLegacyEstate && b.id !== 'warren-buffett').slice(0, 10);
       let res = `👑 **Global Top 10 Billionaires (Strictly Sorted Descending by Net Worth):**\n\n`;
       topList.forEach((b, idx) => {
         const worth = Number(b.netWorth ?? b.netWorthUsd ?? 0);
@@ -1063,7 +1073,7 @@
       }
 
       const profileNote = matchedPerson.hasDedicatedProfile
-        ? `\n\n👉 Full timeline & breakdown on their **[Profile Page](${basePrefix}/profiles/${matchedPerson.id}.html)**.`
+        ? `\n\n👉 Full timeline & breakdown on their **[Profile Page](${basePrefix}/billionaire/${matchedPerson.id})**.`
         : '';
 
       return `🔍 **${matchedPerson.name} Live Net Worth & Disclosures Breakdown:**\n\n` +
@@ -1078,7 +1088,7 @@
 
     // 7. General Search Guidance with current #1 summary
     const leader = pool[0];
-    const leaderWorth = Number(leader?.netWorth ?? leader?.netWorthUsd ?? 891.4);
+    const leaderWorth = Number(leader?.netWorth ?? leader?.netWorthUsd ?? 860.7);
     const leaderInr = Math.round(leaderWorth * rate * 100);
 
     return `💡 **BillionaireWatch Live Search Results for "${query}":**\n\n` +

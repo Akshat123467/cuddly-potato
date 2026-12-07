@@ -422,32 +422,34 @@
     },
     {
       "id": "warren-buffett",
-      "name": "Warren Buffett",
+      "name": "Warren Buffett (Estate · 1930–2026)",
       "country": "US",
       "countryName": "United States",
       "age": 96,
+      "isLegacyEstate": true,
+      "status": "legacy-estate",
+      "passedAway": "2026-12-01",
       "industries": ["Finance", "Insurance", "Diversified Investments"],
       "primarySector": "Finance & Investment",
-      "source": "Berkshire Hathaway",
-      "baselineNetWorthUsd": 167.6,
-      "baselineDailyChange": 0.3,
-      "publicHoldings": [
-        {
-          "companyName": "Berkshire Hathaway Inc. (Class A Equivalent)",
-          "ticker": "BRK-A",
-          "exchange": "NYSE",
-          "shares": 207963,
-          "currency": "USD",
-          "fallbackPrice": 798700.00,
-          "exerciseOptionPrice": null,
-          "filingNote": "SEC Form 4 / Schedule 13G"
-        }
-      ],
+      "source": "Donated ~99.5% to Charity · Berkshire Charitable Trusts",
+      "baselineNetWorthUsd": 157.5,
+      "baselineDailyChange": 0.0,
+      "publicHoldings": [],
       "privateAndOptionHoldings": [
         {
-          "companyName": "Personal Cash & Outside Holdings",
+          "companyName": "Berkshire Hathaway Estate Class A Share Pool (Transitioning to Charitable Trusts)",
+          "ticker": "BRK-A",
+          "exchange": "NYSE / Estate Settlement Valuation",
+          "shares": 197000,
+          "priceUsd": 791878.17,
+          "exerciseOptionPriceUsd": null,
+          "isOption": false,
+          "valueBillions": 156.0
+        },
+        {
+          "companyName": "Personal Cash & Estate Reserves",
           "ticker": "PRIVATE-WB",
-          "exchange": "Liquid Estimates",
+          "exchange": "Settled Estate Valuation",
           "shares": 1,
           "priceUsd": 1500000000,
           "exerciseOptionPriceUsd": null,
@@ -455,21 +457,27 @@
           "valueBillions": 1.5
         }
       ],
-      "history": [60.8, 75.6, 84.0, 82.5, 87.0, 80.8, 96.0, 109.0, 118.0, 121.0, 167.6],
+      "history": [60.8, 75.6, 84.0, 82.5, 87.0, 80.8, 96.0, 109.0, 118.0, 121.0, 157.5],
       "color": "#ff595e",
-      "bio": "Warren Buffett transformed Berkshire Hathaway into a trillion-dollar conglomerate spanning GEICO, BNSF Railway, Berkshire Energy, and major equity stakes in Apple, American Express, and Coca-Cola. Even after donating more than $55 billion of Berkshire shares to philanthropy, his Class A stake places him firmly among the world's top ten richest individuals.",
+      "bio": "Warren Buffett (1930–2026), the Oracle of Omaha, compounded Berkshire Hathaway over six decades from a struggling textile mill into a trillion-dollar American powerhouse—while living in the same modest Omaha home he bought in 1958. After donating more than $60 billion during his lifetime and co-founding The Giving Pledge, Buffett passed away on December 1, 2026 at age 96 and kept his final promise: directing ~99.5% of his remaining $157.5B Berkshire estate into charitable trusts so virtually all of his lifetime wealth goes back to humanity.",
       "wealthComposition": [
-        { "name": "Berkshire Hathaway Stock", "value": 99, "color": "#ff595e" },
-        { "name": "Personal Reserves", "value": 1, "color": "#ffca3a" }
+        { "name": "Charitable Trust Pledge (99.5%)", "value": 99, "color": "#ff595e" },
+        { "name": "Estate Transition Reserve", "value": 1, "color": "#ffca3a" }
       ],
       "careerTimeline": [
-        { "year": "1965", "event": "Took control of textile firm Berkshire Hathaway." },
-        { "year": "2006", "event": "Pledged 85% of Berkshire shares to philanthropy." },
-        { "year": "2010", "event": "Co-founded The Giving Pledge with Bill and Melinda Gates." }
+        { "year": "1965", "event": "Took control of Berkshire Hathaway and turned it into one of history's greatest compounding engines." },
+        { "year": "2006", "event": "Made the historic pledge to give away over 99% of his Berkshire shares to philanthropy." },
+        { "year": "2010", "event": "Co-founded The Giving Pledge with Bill Gates to inspire billionaires worldwide to donate most of their wealth." },
+        { "year": "2025–2026", "event": "Handed Berkshire CEO reins to Greg Abel (Dec 2025); Howard Buffett named Board Chair (Sep 2026)." },
+        { "year": "Dec 1, 2026", "event": "Passed away peacefully at age 96; final $157.5B estate transferred to charitable trusts (~99.5% given away) and archived at Estate #65." }
       ],
-      "philanthropy": "Buffett has donated over $55 billion in Berkshire shares primarily to the Gates Foundation and family foundations—among the largest philanthropic totals in modern history.",
+      "philanthropy": "At the end of his life, Warren Buffett gave away virtually everything he earned: more than $60 billion donated during his lifetime plus ~99.5% of his remaining $157.5B Berkshire Hathaway estate directed into charitable family trusts overseen by Susie, Howard, and Peter Buffett.",
       "faqs": [
-        { "q": "How high would Warren Buffett's net worth be without donations?", "a": "Analysts estimate that if Buffett had retained all gifted Berkshire shares rather than donating them since 2006, his fortune would exceed $350 billion." }
+        { "q": "Did Warren Buffett donate all his money at the end?", "a": "Virtually all of it. Across $60+ billion given during his lifetime and his December 1, 2026 estate plan directing ~99.5% of his remaining $157.5B Berkshire Hathaway shares to charitable trusts overseen by his children, Warren Buffett fulfilled his pledge to give away essentially his entire fortune." },
+        { "q": "What was Warren Buffett's net worth when he passed away in 2026?", "a": "At the time of his passing on December 1, 2026 at age 96, Warren Buffett's remaining Berkshire Hathaway estate and cash reserves stood at $157.5 billion USD (after having already donated over $60 billion during his lifetime)." },
+        { "q": "What is Warren Buffett's settled estate net worth in Indian Rupees (INR Crores)?", "a": "At the current benchmark USD/INR exchange rate, Warren Buffett's $157.5B settled estate equals approximately ₹14.65 Lakh Crores (₹14,64,593 Crores), archived in BillionaireWatch's Legacy Estate #65 slot." },
+        { "q": "How much did Warren Buffett leave to his children personally?", "a": "True to his long-standing philosophy of leaving his children enough to do anything but not enough to do nothing, personal inheritances represent roughly ~0.5% of his estate, while Susie, Howard, and Peter Buffett serve as trustees directing the remaining ~99.5% into charitable grants over about 10 years." },
+        { "q": "Who succeeded Warren Buffett at Berkshire Hathaway?", "a": "Greg Abel assumed the CEO role at the end of 2025, while Howard Buffett became non-executive Chairman in September 2026 as part of the company's long-planned succession." }
       ]
     },
     {

@@ -70,4 +70,19 @@ function copyRecursive(srcDir, destDir, isRoot = false) {
 }
 
 copyRecursive(LIVE_SITE, DIST, true);
-console.log('Prepared dist/ for both Vercel static+serverless and Express production.');
+
+// 4. Flatten dist/profiles/*.html into dist/billionaire/*.html and remove dist/profiles/
+//    to avoid cleanUrls collision between dist/profiles.html and dist/profiles/.
+const distProfilesDir = path.join(DIST, 'profiles');
+const distBillionaireDir = path.join(DIST, 'billionaire');
+if (fs.existsSync(distProfilesDir)) {
+  if (!fs.existsSync(distBillionaireDir)) fs.mkdirSync(distBillionaireDir, { recursive: true });
+  for (const entry of fs.readdirSync(distProfilesDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith('.html')) {
+      fs.copyFileSync(path.join(distProfilesDir, entry.name), path.join(distBillionaireDir, entry.name));
+    }
+  }
+  fs.rmSync(distProfilesDir, { recursive: true, force: true });
+}
+
+console.log('Prepared dist/ for both Vercel static+serverless (/billionaire/[slug]) and Express production.');

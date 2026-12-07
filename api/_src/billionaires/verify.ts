@@ -1,4 +1,4 @@
-import { verifyBillionaireHoldings } from '../_lib/wealthService';
+import { verifyBillionaireHoldings } from '../../_lib/wealthService';
 
 interface VercelReq {
   method?: string;

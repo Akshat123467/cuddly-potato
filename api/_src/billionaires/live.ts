@@ -2,7 +2,7 @@ import {
   cachedLiveIndex,
   fetchLiveBillionaireIndex,
   readDiskFallbackPayload,
-} from '../_lib/liveService';
+} from '../../_lib/liveService';
 
 interface VercelReq {
   method?: string;

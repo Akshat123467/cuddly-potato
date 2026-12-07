@@ -4,38 +4,45 @@
 https://billionairewatch.in/*                    https://www.billionairewatch.in/:splat            301!
 http://billionairewatch.in/*                     https://www.billionairewatch.in/:splat            301!
 
-# 2. Root net-worth slug redirects -> dedicated profile pages
-/:slug-net-worth.html                            /profiles/:slug.html                              301
-/:slug-net-worth                                 /profiles/:slug.html                              301
+# 2. Legacy .html and /profiles/:slug -> Clean Extensionless 301 Redirects
+/index.html                                      /                                                 301!
+/about.html                                      /about                                            301!
+/analysis.html                                   /analysis                                         301!
+/articles.html                                   /articles                                         301!
+/contact.html                                    /contact                                          301!
+/disclaimer.html                                 /disclaimer                                       301!
+/privacy-policy.html                             /privacy-policy                                   301!
+/privacy.html                                    /privacy-policy                                   301!
+/terms.html                                      /terms                                            301!
+/profiles.html                                   /profiles                                         301!
+/spend-elon-money.html                           /spend-elon-money                                 301!
+/tools/wealth-blueprint.html                     /tools/wealth-blueprint                           301!
+/insights/index.html                             /insights                                         301!
+/insights/:slug.html                             /insights/:slug                                   301!
+/profiles/:slug.html                             /billionaire/:slug                                301!
+/profiles/:slug                                  /billionaire/:slug                                301!
+/billionaire/:slug.html                          /billionaire/:slug                                301!
+/:slug-net-worth.html                            /billionaire/:slug                                301!
+/:slug-net-worth                                 /billionaire/:slug                                301!
 
-# 3. Direct clean URL mappings for insight articles
-/insights/billionaire-investment-strategy-2026   /insights/billionaire-investment-strategy-2026.html   200
-/insights/billionaire-philanthropy-2026          /insights/billionaire-philanthropy-2026.html          200
-/insights/billionaire-wealth-strategies          /insights/billionaire-wealth-strategies.html          200
-/insights/california-wealth-tax-explained        /insights/california-wealth-tax-explained.html        200
-/insights/first-trillionaire-race                /insights/first-trillionaire-race.html                200
-/insights/mukesh-ambani-family-office            /insights/mukesh-ambani-family-office.html            200
+# 3. Clean Extensionless Routing Rewrites (200)
+/billionaire/:slug                               /billionaire/:slug.html                           200
+/insights/:slug                                  /insights/:slug.html                              200
+/compare/:pair                                   /index.html                                       200
+/compare                                         /index.html                                       200
+/insights                                        /insights/index.html                              200
+/about                                           /about.html                                       200
+/contact                                         /contact.html                                     200
+/privacy                                         /privacy-policy.html                              200
+/privacy-policy                                  /privacy-policy.html                              200
+/terms                                           /terms.html                                       200
+/disclaimer                                      /disclaimer.html                                  200
+/articles                                        /articles.html                                    200
+/analysis                                        /analysis.html                                    200
+/profiles                                        /profiles.html                                    200
+/spend-elon-money                                /spend-elon-money.html                            200
+/spend-elon                                      /spend-elon-money                                 301!
+/tools/wealth-blueprint                          /tools/wealth-blueprint.html                      200
 
-# 4. Catch-all for insights and profiles
-/insights/:slug                                  /insights/:slug.html                                  200
-/profiles/:slug                                  /profiles/:slug.html                                  200
-
-# 5. Clean URLs for core pages
-/about                                           /about.html                                           200
-/contact                                         /contact.html                                         200
-/privacy                                         /privacy-policy.html                                  200
-/privacy-policy                                  /privacy-policy.html                                  200
-/terms                                           /terms.html                                           200
-/disclaimer                                      /disclaimer.html                                      200
-/articles                                        /articles.html                                        200
-/insights                                        /insights/index.html                                  200
-/analysis                                        /analysis.html                                        200
-/spend-elon-money                                /spend-elon-money.html                                200
-/spend-elon                                      /spend-elon-money.html                                200
-
-# 6. API endpoints
-/api/chat                                        /.netlify/functions/chat                              200
-/api/update-networth                             /.netlify/functions/update-networth                   200
-
-# 7. 404 fallback
-/*                                               /404.html                                             404
+# 4. 404 fallback
+/*                                               /404.html                                         404

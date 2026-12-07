@@ -12,7 +12,7 @@
       const rate = Number(window.BillionaireWatchData.getFxRate());
       if (rate > 75 && rate < 120) return rate;
     }
-    return 92.54;
+    return 92.99;
   }
 
   const ITEMS = [
@@ -379,7 +379,7 @@
                 font-family: inherit;
                 font-size: 0.9rem;
               ">📋 Copy &amp; Share My Receipt Challenge</button>
-              <a id="btnProfileShareX" href="https://twitter.com/intent/tweet?text=Can%20you%20spend%20Elon%20Musk%27s%20%241%20Trillion%3F&url=https%3A%2F%2Fwww.billionairewatch.in%2Fspend-elon-money.html" target="_blank" rel="noopener noreferrer" style="
+              <a id="btnProfileShareX" href="https://twitter.com/intent/tweet?text=Can%20you%20spend%20Elon%20Musk%27s%20%241%20Trillion%3F&url=https%3A%2F%2Fwww.billionairewatch.in%2Fspend-elon-money" target="_blank" rel="noopener noreferrer" style="
                 flex: 1;
                 background: #0f172a;
                 color: #ffffff;
@@ -497,8 +497,8 @@
             .map(i => `${this.inventory[i.id].toLocaleString()}x ${i.name}`)
             .join(', ');
           const msg = this.totalSpent > 0
-            ? `I spent ${formatMoney(this.totalSpent)} (${this.pctSpent}%) of Elon Musk's $1 Trillion (${topItems}) and still have ${formatMoney(this.balance)} left! Play here: https://www.billionairewatch.in/spend-elon-money.html`
-            : `Can you spend Elon Musk's $1 Trillion fortune? Play here: https://www.billionairewatch.in/spend-elon-money.html`;
+            ? `I spent ${formatMoney(this.totalSpent)} (${this.pctSpent}%) of Elon Musk's $1 Trillion (${topItems}) and still have ${formatMoney(this.balance)} left! Play here: https://www.billionairewatch.in/spend-elon-money`
+            : `Can you spend Elon Musk's $1 Trillion fortune? Play here: https://www.billionairewatch.in/spend-elon-money`;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(msg).catch(() => {});
           }

@@ -67,11 +67,9 @@
   }
 
   function getPrivacyHref() {
-    const path = window.location.pathname || '';
-    if (path.includes('/profiles/') || path.includes('/insights/') || path.includes('/tools/')) {
-      return '../privacy-policy.html';
-    }
-    return 'privacy-policy.html';
+    const p = window.location.pathname || '';
+    const basePrefix = p === '/live-site' || p.startsWith('/live-site/') ? '/live-site' : '';
+    return `${basePrefix}/privacy-policy`;
   }
 
   function showConsentBanner(forceManage) {

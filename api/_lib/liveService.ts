@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 export interface DisclosureItem {
   companyName: string;
@@ -36,6 +37,9 @@ export interface BillionaireConfigEntry {
   bio: string;
   baselineNetWorthUsd?: number;
   baselineDailyChange?: number;
+  isLegacyEstate?: boolean;
+  status?: string;
+  passedAway?: string;
   publicHoldings?: PublicHoldingConfig[];
   privateAndOptionHoldings?: DisclosureItem[];
 }
@@ -56,6 +60,7 @@ export interface NormalizedBillionaire {
   industry: string;
   netWorth: number;
   netWorthUsd: number;
+  netWorthUSD: number;
   publicEquityUsd: number;
   vestedOptionsUsd: number;
   privateAssetsUsd: number;
@@ -77,6 +82,9 @@ export interface NormalizedBillionaire {
   indiaRank?: number | null;
   profileUrl: string;
   hasDedicatedProfile: boolean;
+  isLegacyEstate?: boolean;
+  status?: string;
+  passedAway?: string;
   disclosures: DisclosureItem[];
   philanthropy?: string;
   careerTimeline?: Array<{ year: string; event: string }>;
@@ -88,17 +96,25 @@ export interface NormalizedBillionaire {
 
 export interface LivePayload {
   all: NormalizedBillionaire[];
+  billionaires: NormalizedBillionaire[];
   global: NormalizedBillionaire[];
   india: NormalizedBillionaire[];
   usa: NormalizedBillionaire[];
+  usdToInr: number;
+  eurToUsd: number;
+  lastUpdated: string;
   meta: Record<string, unknown>;
 }
 
 function resolveDataFile(filename: string): string {
+  const moduleDir = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
     path.resolve(process.cwd(), 'public', 'live-site', 'data', filename),
     path.resolve(process.cwd(), 'dist', 'data', filename),
     path.resolve(process.cwd(), 'data', filename),
+    path.resolve(moduleDir, '..', '..', 'public', 'live-site', 'data', filename),
+    path.resolve(moduleDir, '..', 'public', 'live-site', 'data', filename),
+    path.resolve(moduleDir, '..', '..', 'dist', 'data', filename),
   ];
   for (const p of candidates) {
     if (fs.existsSync(p)) return p;
@@ -221,26 +237,34 @@ async function fetchPublicTickerQuote(ticker: string) {
 }
 
 function buildSplitsFromList(allNormalized: NormalizedBillionaire[], meta: Record<string, unknown>): LivePayload {
-  allNormalized.sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd));
+  const rankSort = (a: NormalizedBillionaire, b: NormalizedBillionaire) =>
+    Number(Boolean(a.isLegacyEstate)) - Number(Boolean(b.isLegacyEstate)) ||
+    Number(b.netWorthUsd) - Number(a.netWorthUsd);
+
+  allNormalized.sort(rankSort);
   allNormalized.forEach((b, idx) => {
     b.globalRank = idx + 1;
   });
 
-  const globalTop50 = allNormalized.slice(0, 50).map((b) => ({ ...b }));
+  const globalTop50 = allNormalized.filter((b) => !b.isLegacyEstate).slice(0, 50).map((b) => ({ ...b }));
   const indiaList = allNormalized
     .filter((b) => b.country === 'IN')
-    .sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd))
+    .sort(rankSort)
     .map((b, idx) => ({ ...b, countryRank: idx + 1, indiaRank: idx + 1 }));
   const usaList = allNormalized
     .filter((b) => b.country === 'US')
-    .sort((a, b) => Number(b.netWorthUsd) - Number(a.netWorthUsd))
+    .sort(rankSort)
     .map((b, idx) => ({ ...b, countryRank: idx + 1 }));
 
   return {
     all: allNormalized,
+    billionaires: allNormalized,
     global: globalTop50,
     india: indiaList,
     usa: usaList,
+    usdToInr: Number(meta.exchangeRateUsdInr || cachedFx.usdInr),
+    eurToUsd: Number(meta.eurToUsd || cachedFx.usdPerEur),
+    lastUpdated: String(meta.lastUpdated || new Date().toISOString()),
     meta,
   };
 }
@@ -263,10 +287,13 @@ export function readDiskFallbackPayload(): LivePayload | null {
     const fxEurToUsd = Number(raw.eurToUsd || cachedFx.usdPerEur);
 
     const normalized: NormalizedBillionaire[] = rows.map((r) => {
-      const worthUsd = Number(r.netWorthUsd || 0);
+      const worthUsd = parseFloat(Number(r.netWorthUsd ?? r.netWorthUSD ?? 0).toFixed(1));
       const id = String(r.id || '');
-      const pct = Number(r.dailyChangePct ?? r.dailyChange ?? 0);
-      const dailyUsd = Number(r.dailyChangeUsd ?? parseFloat(((worthUsd * pct) / 100).toFixed(2)));
+      const isLegacy = Boolean(r.isLegacyEstate || r.status === 'legacy-estate');
+      const pct = isLegacy ? 0 : Number(r.dailyChangePct ?? r.dailyChange ?? 0);
+      const dailyUsd = isLegacy
+        ? 0
+        : Number(r.dailyChangeUsd ?? parseFloat(((worthUsd * pct) / 100).toFixed(2)));
       return {
         id,
         name: String(r.name || ''),
@@ -275,6 +302,7 @@ export function readDiskFallbackPayload(): LivePayload | null {
         industry: String(r.industry || 'Diversified'),
         netWorth: worthUsd,
         netWorthUsd: worthUsd,
+        netWorthUSD: worthUsd,
         publicEquityUsd: Number(r.publicEquityUsd || 0),
         vestedOptionsUsd: Number(r.vestedOptionsUsd || 0),
         privateAssetsUsd: Number(r.privateAssetsUsd || 0),
@@ -282,8 +310,8 @@ export function readDiskFallbackPayload(): LivePayload | null {
         dailyChange: pct,
         dailyChangePct: pct,
         dailyChangeUsd: dailyUsd,
-        perSecondUsd: typeof r.perSecondUsd === 'number' ? r.perSecondUsd : undefined,
-        perSecondInr: typeof r.perSecondInr === 'number' ? r.perSecondInr : undefined,
+        perSecondUsd: isLegacy ? 0 : typeof r.perSecondUsd === 'number' ? r.perSecondUsd : undefined,
+        perSecondInr: isLegacy ? 0 : typeof r.perSecondInr === 'number' ? r.perSecondInr : undefined,
         primaryTicker: typeof r.primaryTicker === 'string' ? r.primaryTicker : undefined,
         verification:
           r.verification && typeof r.verification === 'object'
@@ -301,8 +329,11 @@ export function readDiskFallbackPayload(): LivePayload | null {
         globalRank: Number(r.globalRank || 0),
         countryRank: Number(r.countryRank || 0),
         indiaRank: typeof r.indiaRank === 'number' ? r.indiaRank : null,
-        profileUrl: `profiles/${id}.html`,
+        profileUrl: `billionaire/${id}`,
         hasDedicatedProfile: true,
+        isLegacyEstate: isLegacy,
+        status: typeof r.status === 'string' ? r.status : isLegacy ? 'legacy-estate' : 'active',
+        passedAway: typeof r.passedAway === 'string' ? r.passedAway : undefined,
         disclosures: Array.isArray(r.disclosures) ? (r.disclosures as DisclosureItem[]) : [],
         philanthropy: typeof r.philanthropy === 'string' ? r.philanthropy : undefined,
         careerTimeline: Array.isArray(r.careerTimeline)
@@ -355,20 +386,24 @@ export async function fetchLiveBillionaireIndex(force = false): Promise<LivePayl
     }
   }
 
-  const configPath = resolveDataFile('holdings-config.json');
-  if (!fs.existsSync(configPath)) {
-    const fallback = readDiskFallbackPayload();
-    if (fallback) return fallback;
-    throw new Error('Holdings configuration not found.');
+  const disk = readDiskFallbackPayload();
+  if (!disk || !disk.all.length) {
+    throw new Error('Billionaires dataset not found.');
   }
 
-  const config = JSON.parse(fs.readFileSync(configPath, 'utf8')) as HoldingsConfigFile;
   const fx = await fetchLiveFxRate(force);
-
   const uniqueTickers = new Set<string>();
-  for (const cfg of config.billionaires) {
-    for (const h of cfg.publicHoldings || []) {
-      uniqueTickers.add(h.ticker);
+  for (const b of disk.all) {
+    if (b.isLegacyEstate) continue;
+    for (const d of b.disclosures || []) {
+      if (
+        !d.isOption &&
+        Number(d.shares) > 100 &&
+        d.ticker &&
+        !/^(PRIVATE|ESTATE)/i.test(d.ticker)
+      ) {
+        uniqueTickers.add(d.ticker);
+      }
     }
   }
 
@@ -382,129 +417,91 @@ export async function fetchLiveBillionaireIndex(force = false): Promise<LivePayl
         quotes.set(ticker, quote);
         liveQuotesResolved++;
       } catch {
-        // Fallback prices apply per holding
+        // Keep exact baseline value from billionaires.json
       }
     })
   );
 
-  const diskMap = new Map<string, NormalizedBillionaire>();
-  const disk = readDiskFallbackPayload();
-  if (disk) {
-    for (const row of disk.all) diskMap.set(row.id, row);
-  }
+  const normalized: NormalizedBillionaire[] = disk.all.map((b) => {
+    if (b.isLegacyEstate) {
+      return {
+        ...b,
+        netWorth: b.netWorthUsd,
+        netWorthUSD: b.netWorthUsd,
+        netWorthInrCrore: Math.round(b.netWorthUsd * fx.usdInr * 100),
+        dailyChange: 0,
+        dailyChangePct: 0,
+        dailyChangeUsd: 0,
+        perSecondUsd: 0,
+        perSecondInr: 0,
+      };
+    }
 
-  const normalized: NormalizedBillionaire[] = config.billionaires.map((cfg) => {
     let publicEquityB = 0;
     let vestedOptionsB = 0;
     let privateAssetsB = 0;
     let weightedChangeSum = 0;
     let weightedChangeWeight = 0;
-    const disclosures: DisclosureItem[] = [];
 
-    for (const h of cfg.publicHoldings || []) {
-      const liveQuote = quotes.get(h.ticker);
-      const hasLive = Boolean(liveQuote && liveQuote.priceLocal > 0);
-      const rawPriceLocal = hasLive ? liveQuote!.priceLocal : Number(h.fallbackPrice || 0);
-      let priceUsd = rawPriceLocal;
+    const updatedDisclosures = (b.disclosures || []).map((d) => {
+      const ticker = String(d.ticker || '');
+      const liveQuote =
+        !d.isOption && Number(d.shares) > 100 && ticker && !/^(PRIVATE|ESTATE)/i.test(ticker)
+          ? quotes.get(ticker)
+          : undefined;
 
-      if (h.currency === 'INR') {
-        priceUsd = rawPriceLocal / fx.usdInr;
-      } else if (h.currency === 'EUR') {
-        priceUsd = rawPriceLocal * fx.usdPerEur;
+      let valB = Number(d.valueBillions || 0);
+      let priceUsd = Number(d.priceUsd || 0);
+
+      if (liveQuote && liveQuote.priceLocal > 0) {
+        if (/\.NS$|\.BO$/i.test(ticker)) {
+          priceUsd = liveQuote.priceLocal / fx.usdInr;
+        } else if (/\.(PA|DE|MC|MI)$/i.test(ticker)) {
+          priceUsd = liveQuote.priceLocal * fx.usdPerEur;
+        } else {
+          priceUsd = liveQuote.priceLocal;
+        }
+        valB = (Number(d.shares) * priceUsd) / 1e9;
+        weightedChangeSum += valB * liveQuote.dailyChangePct;
+        weightedChangeWeight += valB;
+      } else {
+        weightedChangeSum += valB * Number(b.dailyChangePct || 0);
+        weightedChangeWeight += valB;
       }
 
-      const pctChange = hasLive ? liveQuote!.dailyChangePct : Number(cfg.baselineDailyChange || 0);
-      const isOpt = h.exerciseOptionPrice !== null && h.exerciseOptionPrice !== undefined;
-      const spread = isOpt ? Math.max(0, priceUsd - Number(h.exerciseOptionPrice)) : priceUsd;
-      const valB = (Number(h.shares) * spread) / 1e9;
-
-      if (isOpt) vestedOptionsB += valB;
+      if (d.isOption) vestedOptionsB += valB;
+      else if (!d.ticker || /^(PRIVATE|ESTATE)/i.test(ticker) || Number(d.shares) <= 100) privateAssetsB += valB;
       else publicEquityB += valB;
 
-      weightedChangeSum += valB * pctChange;
-      weightedChangeWeight += valB;
-
-      disclosures.push({
-        companyName: h.companyName,
-        ticker: h.ticker,
-        exchange: h.exchange,
-        shares: h.shares,
+      return {
+        ...d,
         priceUsd: parseFloat(priceUsd.toFixed(2)),
-        exerciseOptionPriceUsd: isOpt ? Number(h.exerciseOptionPrice) : null,
-        isOption: isOpt,
         valueBillions: parseFloat(valB.toFixed(2)),
-      });
-    }
+      };
+    });
 
-    for (const p of cfg.privateAndOptionHoldings || []) {
-      const valB = Number(p.valueBillions || 0);
-      if (p.isOption) vestedOptionsB += valB;
-      else privateAssetsB += valB;
-      disclosures.push({ ...p });
-    }
-
-    disclosures.sort((a, b) => Number(b.valueBillions) - Number(a.valueBillions));
-
-    const totalB = parseFloat((publicEquityB + vestedOptionsB + privateAssetsB).toFixed(1));
-    const finalWorthB = totalB > 0 ? totalB : Number(cfg.baselineNetWorthUsd || 0);
-    const inrCrore = Math.round(finalWorthB * fx.usdInr * 100);
+    const computedTotal = parseFloat((publicEquityB + vestedOptionsB + privateAssetsB).toFixed(1));
+    const finalWorthB = liveQuotesResolved > 0 && computedTotal > 0 ? computedTotal : b.netWorthUsd;
     const dailyPct =
-      weightedChangeWeight > 0
+      liveQuotesResolved > 0 && weightedChangeWeight > 0
         ? parseFloat((weightedChangeSum / weightedChangeWeight).toFixed(2))
-        : Number(cfg.baselineDailyChange || 0);
-    const prevDisk = diskMap.get(cfg.id);
+        : b.dailyChangePct;
 
     return {
-      id: cfg.id,
-      name: cfg.name,
-      country: cfg.country,
-      countryName: cfg.countryName,
-      industry: cfg.industries?.[0] || prevDisk?.industry || 'Diversified',
+      ...b,
       netWorth: finalWorthB,
       netWorthUsd: finalWorthB,
-      publicEquityUsd: parseFloat(publicEquityB.toFixed(1)),
-      vestedOptionsUsd: parseFloat(vestedOptionsB.toFixed(1)),
-      privateAssetsUsd: parseFloat(privateAssetsB.toFixed(1)),
-      netWorthInrCrore: inrCrore,
+      netWorthUSD: finalWorthB,
+      publicEquityUsd: parseFloat((liveQuotesResolved > 0 ? publicEquityB : b.publicEquityUsd).toFixed(1)),
+      vestedOptionsUsd: parseFloat((liveQuotesResolved > 0 ? vestedOptionsB : b.vestedOptionsUsd).toFixed(1)),
+      privateAssetsUsd: parseFloat((liveQuotesResolved > 0 ? privateAssetsB : b.privateAssetsUsd).toFixed(1)),
+      netWorthInrCrore: Math.round(finalWorthB * fx.usdInr * 100),
       dailyChange: dailyPct,
       dailyChangePct: dailyPct,
       dailyChangeUsd: parseFloat(((finalWorthB * dailyPct) / 100).toFixed(2)),
-      perSecondUsd: prevDisk?.perSecondUsd,
-      perSecondInr: prevDisk?.perSecondInr,
-      primaryTicker:
-        prevDisk?.primaryTicker || cfg.publicHoldings?.[0]?.ticker || undefined,
-      verification: prevDisk?.verification,
-      source: cfg.source,
-      industries: cfg.industries || prevDisk?.industries || [],
-      age: cfg.age,
-      image: `images/avatars/${cfg.id}.jpg`,
-      bio: cfg.bio,
-      globalRank: 0,
-      countryRank: 0,
-      profileUrl: `profiles/${cfg.id}.html`,
-      hasDedicatedProfile: true,
-      disclosures,
-      philanthropy: prevDisk?.philanthropy,
-      careerTimeline: prevDisk?.careerTimeline,
-      historicalYears: prevDisk?.historicalYears,
-      historicalValues: prevDisk?.historicalValues,
-      methodology:
-        'Public SEC Form 4 / Schedule 13D & BSE/NSE promoter shareholding filings × public market quotes + tender-round private equity estimates.',
-      sourceAttribution: 'SEC EDGAR, BSE/NSE Disclosures & Open Market/FX APIs',
+      disclosures: updatedDisclosures,
     };
   });
-
-  const configuredIds = new Set(normalized.map((b) => b.id));
-  if (disk) {
-    for (const extra of disk.all) {
-      if (!configuredIds.has(extra.id)) {
-        normalized.push({
-          ...extra,
-          netWorthInrCrore: Math.round(extra.netWorthUsd * fx.usdInr * 100),
-        });
-      }
-    }
-  }
 
   const payload = buildSplitsFromList(normalized, {
     lastUpdated: new Date().toISOString(),
