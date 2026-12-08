@@ -11,10 +11,6 @@
   },
   "rewrites": [
     {
-      "source": "/advisor",
-      "destination": "/_advisor.html"
-    },
-    {
       "source": "/compare/:pair",
       "destination": "/index.html"
     }

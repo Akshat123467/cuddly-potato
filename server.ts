@@ -1414,8 +1414,13 @@ Current User Question: ${prompt}`;
     app.use(express.static(distPath, { index: false }));
 
     app.get(advisorRoutes, (req: Request, res: Response) => {
-      const advisorHtml = path.join(distPath, '_advisor.html');
-      const htmlPath = fs.existsSync(advisorHtml) ? advisorHtml : path.join(distPath, 'index.html');
+      const advisorHtml = path.join(distPath, 'advisor.html');
+      const legacyAdvisorHtml = path.join(distPath, '_advisor.html');
+      const htmlPath = fs.existsSync(advisorHtml)
+        ? advisorHtml
+        : fs.existsSync(legacyAdvisorHtml)
+          ? legacyAdvisorHtml
+          : path.join(distPath, 'index.html');
       try {
         let html = fs.readFileSync(htmlPath, 'utf8');
         html = html

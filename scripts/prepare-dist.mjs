@@ -13,9 +13,9 @@ if (!fs.existsSync(DIST)) {
   process.exit(1);
 }
 
-// 1. Preserve built React SPA (/advisor) as dist/_advisor.html
+// 1. Preserve built React SPA (/advisor) as dist/advisor.html so Vercel cleanUrls serves /advisor natively
 const builtSpaIndex = path.join(DIST, 'index.html');
-const advisorOut = path.join(DIST, '_advisor.html');
+const advisorOut = path.join(DIST, 'advisor.html');
 if (fs.existsSync(builtSpaIndex)) {
   let html = fs.readFileSync(builtSpaIndex, 'utf8');
   const title = 'Personal Financial Advisor &amp; ₹ INR Wealth Plan (Free)';
