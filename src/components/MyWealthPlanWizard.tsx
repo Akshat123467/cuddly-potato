@@ -71,7 +71,7 @@ export function buildBlueprintUrlFromInput(
     invest: String(invest),
     years: String(years),
   });
-  return `/tools/wealth-blueprint.html?${params.toString()}`;
+  return `/tools/wealth-blueprint?${params.toString()}`;
 }
 
 export const MyWealthPlanWizard: React.FC<MyWealthPlanWizardProps> = ({

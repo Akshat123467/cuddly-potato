@@ -37,14 +37,14 @@ export const Footer: React.FC<FooterProps> = ({ onSelectAdvisorTab, blueprintHre
               My Wealth Plan
             </button>
             <a href={blueprintHref} className="hover:text-gold">Wealth Calculator</a>
-            <a href="/spend-elon-money.html" className="hover:text-gold">Spend $1T Game</a>
-            <a href="/articles.html" className="hover:text-gold">Stories</a>
-            <a href="/analysis.html" className="hover:text-gold">Wealth Trends</a>
-            <a href="/about.html" className="hover:text-gold">How It Works</a>
-            <a href="/contact.html" className="hover:text-gold">Contact</a>
-            <a href="/privacy-policy.html" className="hover:text-gold">Privacy</a>
-            <a href="/terms.html" className="hover:text-gold">Terms</a>
-            <a href="/disclaimer.html" className="hover:text-gold">Disclaimer</a>
+            <a href="/spend-elon-money" className="hover:text-gold">Spend $1T Game</a>
+            <a href="/articles" className="hover:text-gold">Stories</a>
+            <a href="/analysis" className="hover:text-gold">Wealth Trends</a>
+            <a href="/about" className="hover:text-gold">How It Works</a>
+            <a href="/contact" className="hover:text-gold">Contact</a>
+            <a href="/privacy-policy" className="hover:text-gold">Privacy</a>
+            <a href="/terms" className="hover:text-gold">Terms</a>
+            <a href="/disclaimer" className="hover:text-gold">Disclaimer</a>
           </div>
         </div>
 

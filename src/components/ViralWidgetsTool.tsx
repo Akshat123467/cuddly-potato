@@ -140,7 +140,7 @@ export const ViralWidgetsTool: React.FC = () => {
       ${selectedBillionaire.name} earns ${currency === 'INR' ? `₹${Math.round(billionairePerSecINR).toLocaleString()} per second` : `$${Math.round(billionairePerSecUSD).toLocaleString()} per second`}.
     </div>
   </div>
-  <a href="https://billionairewatch.in" style="font-size:0.75rem; color:#f9c74f; text-decoration:none;">Powered by BillionaireWatch.in &rarr;</a>
+  <a href="https://www.billionairewatch.in" style="font-size:0.75rem; color:#f9c74f; text-decoration:none;">Powered by BillionaireWatch.in &rarr;</a>
 </div>
 <!-- END: BillionaireWatch.in Widget -->`;
 

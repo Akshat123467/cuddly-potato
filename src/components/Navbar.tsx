@@ -101,19 +101,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Wealth Blueprint</span>
           </a>
           <a
-            href="/spend-elon-money.html"
+            href="/spend-elon-money"
             className="whitespace-nowrap px-2.5 py-1.5 rounded-md text-mutedInk hover:text-gold transition"
           >
             Spend $1T
           </a>
           <a
-            href="/profiles.html"
+            href="/profiles"
             className="whitespace-nowrap px-2.5 py-1.5 rounded-md text-mutedInk hover:text-gold transition"
           >
             All Profiles
           </a>
           <a
-            href="/articles.html"
+            href="/articles"
             className="whitespace-nowrap px-2.5 py-1.5 rounded-md text-mutedInk hover:text-gold transition"
           >
             Stories
@@ -242,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               Saved Dashboard
             </button>
             <a
-              href="/articles.html"
+              href="/articles"
               className="rounded-lg border border-hairline bg-canvas px-3 py-2 text-ink"
             >
               Stories

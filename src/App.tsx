@@ -38,7 +38,7 @@ const ADVISOR_FAQS = [
   },
   {
     q: 'How does Personal Financial Advisor connect with the Wealth Blueprint Calculator?',
-    a: 'Your monthly income, savings rate, and existing cash reserve sync bidirectionally via URL parameters between Personal Advisor (/advisor) and the separate Wealth Blueprint Compounding Simulator (/tools/wealth-blueprint.html), letting you plan monthly cash flow first and model 10–30 year inflation-adjusted compounding next.',
+    a: 'Your monthly income, savings rate, and existing cash reserve sync bidirectionally via URL parameters between Personal Advisor (/advisor) and the separate Wealth Blueprint Compounding Simulator (/tools/wealth-blueprint), letting you plan monthly cash flow first and model 10–30 year inflation-adjusted compounding next.',
   },
   {
     q: 'Are the INR cash-flow, net worth, and EMI calculations exact?',
@@ -611,7 +611,7 @@ export function App() {
                       Wealth-Building Guides &amp; Live Tracker
                     </h2>
                   </div>
-                  <a href="/articles.html" className="text-xs font-bold text-gold hover:underline">
+                  <a href="/articles" className="text-xs font-bold text-gold hover:underline">
                     Read All Stories →
                   </a>
                 </div>
@@ -619,7 +619,7 @@ export function App() {
                   {RESEARCH_ARTICLES.slice(0, 3).map((art) => (
                     <a
                       key={art.id}
-                      href="/articles.html"
+                      href="/articles"
                       className="text-left bw-panel hover:border-gold rounded-xl p-5 transition-colors block no-underline"
                     >
                       <span className="text-[11px] font-mono font-bold text-gold">{art.category}</span>

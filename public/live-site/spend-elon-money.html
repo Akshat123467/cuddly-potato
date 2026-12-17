@@ -26,25 +26,26 @@
     <meta name="google-adsense-account" content="ca-pub-2776727085751679">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2776727085751679" crossorigin="anonymous"></script>
 
-    <title>Spend $1 Trillion Dollars Game | BillionaireWatch</title>
+    <title>Spend Elon Musk's Money – $1 Trillion Game (2026)</title>
     <meta name="description" content="Try spending $1,000,000,000,000 before the clock hits zero! Buy IPL &amp; NBA teams, Starships &amp; AI clusters, then share your itemized billionaire receipt.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="spend 1 trillion dollars game, spend 1t dollars, can you spend 1 trillion dollars, spend elon musks money, spend bill gates money alternative, 1 trillion net worth simulator, 60 second wealth challenge">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Spend $1 Trillion Dollars Game (2026): 60s Speedrun &amp; Receipt">
+    <meta property="og:title" content="Spend Elon Musk's Money – $1 Trillion Game (2026)">
     <meta property="og:description" content="Try spending $1,000,000,000,000 before time runs out! Buy Starships, IPL &amp; NBA teams, islands &amp; AI clusters, then share your receipt.">
     <meta property="og:url" content="https://www.billionairewatch.in/spend-elon-money">
     <meta property="og:image" content="https://www.billionairewatch.in/images/og-trillionaire.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Spend $1 Trillion Dollars Game (2026): 60s Speedrun &amp; Receipt">
+    <meta name="twitter:title" content="Spend Elon Musk's Money – $1 Trillion Game (2026)">
     <meta name="twitter:description" content="Can you spend $1,000,000,000,000 in 60 seconds? Buy Starships, IPL teams &amp; Big Macs and share your itemized receipt.">
     <meta name="twitter:image" content="https://www.billionairewatch.in/images/og-trillionaire.jpg">
 
     <link rel="canonical" href="https://www.billionairewatch.in/spend-elon-money">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Billionaire Wealth Tracker","item":"https://www.billionairewatch.in/"},{"@type":"ListItem","position":2,"name":"Spend Elon Musk's Money Game","item":"https://www.billionairewatch.in/spend-elon-money"}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Spend $1 Trillion Dollars Game","url":"https://www.billionairewatch.in/spend-elon-money","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive Spend $1 Trillion Dollars simulator where players try to spend $1,000,000,000,000 across 47 real-world items, mega-assets, and 60-second speedrun challenges."}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you spend $1 trillion dollars in this game?","acceptedAnswer":{"@type":"Answer","text":"Yes. You start with $1,000,000,000,000 and can use x1, x10, x100, or x1,000 bulk-buy multipliers across luxury assets, sports teams, space fleets, and global megaprojects—or challenge yourself in 60-Second Speedrun Mode."}},{"@type":"Question","name":"How long would it take to spend $1 trillion in real life?","acceptedAnswer":{"@type":"Answer","text":"If you spent $10,000,000 every single day without stopping, it would take 100,000 days—nearly 274 years—to spend $1,000,000,000,000."}},{"@type":"Question","name":"How many Big Macs can $1 trillion dollars buy?","acceptedAnswer":{"@type":"Answer","text":"At $5 per Big Mac, $1 trillion dollars can purchase 200 billion Big Macs—enough for roughly 25 burgers for every living person on Earth."}}]}</script>
     <!-- Font Awesome (non-blocking load for faster FCP/LCP) -->
@@ -857,14 +858,19 @@
 
     <!-- Hero -->
     <section class="game-hero">
-        <div class="author-badge">
+        <div class="author-badge" id="gameHeroBadge">
             <i class="fas fa-bolt"></i> Spend $1 Trillion Game &bull; Free Play &amp; 60s Speedrun
         </div>
-        <h1>Spend $1,000,000,000,000 ($1 Trillion)</h1>
-        <p>
+        <h1 id="gameHeroTitle">Spend $1,000,000,000,000 ($1 Trillion)</h1>
+        <p id="gameHeroDesc">
             Start with Elon Musk's peak <strong>$1 Trillion fortune</strong> and try to empty the bank.
             Use <strong>×10 / ×100 / ×1,000 bulk buy</strong>, try the <strong>60-Second Speedrun Challenge</strong>, and share your final itemized receipt!
         </p>
+        <div id="gameModeSwitchWrap" style="display:none; margin-top: 12px;">
+            <a href="/spend-elon-money" style="display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; border:1px solid var(--border-color); background:var(--surface); color:var(--accent); font-size:0.82rem; font-weight:700; text-decoration:none;">
+                🚀 Switch to $1 Trillion Mode &rarr;
+            </a>
+        </div>
     </section>
 
     <div id="milestoneToast" class="milestone-toast" aria-live="polite"></div>
@@ -874,7 +880,7 @@
         
         <!-- Sticky Balance Bar -->
         <div class="sticky-balance-bar" id="balanceBar">
-            <div class="balance-label">🚀 Remaining Balance of Your $1,000,000,000,000 Fortune</div>
+            <div class="balance-label" id="gameBalanceLabel">🚀 Remaining Balance of Your $1,000,000,000,000 Fortune</div>
             <div class="balance-amount" id="balanceDisplay">$1,000,000,000,000</div>
             <div class="balance-inr" id="balanceInrDisplay">≈ ₹92.54 Lakh Crore</div>
             <div class="spender-rank-chip" id="spenderRankBadge">Rank: Window Shopper ($0 Spent)</div>
@@ -1038,7 +1044,15 @@
     (function() {
         'use strict';
 
-        const STARTING_BALANCE = 1000000000000; // $1,000,000,000,000 ($1 Trillion)
+        const URL_PARAMS = new URLSearchParams(window.location.search);
+        const TARGET_WHO_ID = (URL_PARAMS.get('who') || '').trim().toLowerCase();
+        const TARGET_NAME_PARAM = (URL_PARAMS.get('name') || '').trim();
+        const TARGET_WORTH_B = Number(URL_PARAMS.get('worth') || 0);
+
+        let STARTING_BALANCE = (TARGET_WORTH_B > 0.1 && TARGET_WORTH_B < 5000)
+            ? Math.round(TARGET_WORTH_B * 1e9)
+            : 1000000000000;
+        let ACTIVE_PERSON_NAME = TARGET_NAME_PARAM || '';
         let USD_TO_INR = 92.54;
         try {
             const cachedFx = localStorage.getItem('bw_forex_rate_v2');
@@ -1048,15 +1062,45 @@
             }
         } catch (e) {}
 
-        // Hydrate live FX from synchronized billionaires.json first, then open.er-api fallback
+        function applyCustomPersonHeader() {
+            if (!TARGET_WHO_ID && !(TARGET_WORTH_B > 0)) return;
+            const displayWho = ACTIVE_PERSON_NAME || TARGET_WHO_ID.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'Billionaire';
+            const compactStr = STARTING_BALANCE >= 1e12
+                ? '$1 Trillion'
+                : `$${(STARTING_BALANCE / 1e9).toFixed(1)}B`;
+            const titleEl = document.getElementById('gameHeroTitle');
+            const descEl = document.getElementById('gameHeroDesc');
+            const balLabelEl = document.getElementById('gameBalanceLabel');
+            const switchWrap = document.getElementById('gameModeSwitchWrap');
+            if (titleEl) titleEl.textContent = `Spend ${displayWho}'s ${compactStr} Fortune`;
+            if (descEl) descEl.innerHTML = `Start with <strong>${displayWho}'s ${formatUSD(STARTING_BALANCE)} (${compactStr}) fortune</strong> and try to empty the bank with bulk multipliers and the 60s Speedrun Challenge.`;
+            if (balLabelEl) balLabelEl.textContent = `🚀 Remaining Balance of ${displayWho}'s ${compactStr} Fortune`;
+            if (switchWrap) switchWrap.style.display = 'block';
+        }
+
+        // Hydrate live FX and target person's exact net worth from synchronized billionaires.json
         fetch('/data/billionaires.json?v=' + Date.now(), { cache: 'no-store' })
             .then(res => res.ok ? res.json() : null)
             .then(db => {
-                if (db && db.usdToInr > 75 && db.usdToInr < 120) {
+                if (!db) return;
+                if (db.usdToInr > 75 && db.usdToInr < 120) {
                     USD_TO_INR = Number(db.usdToInr);
                     if (typeof updateItemInrDisplays === 'function') updateItemInrDisplays();
-                    if (typeof updateView === 'function') updateView();
                 }
+                if (TARGET_WHO_ID && Array.isArray(db.billionaires)) {
+                    const person = db.billionaires.find(b => b.id === TARGET_WHO_ID);
+                    if (person) {
+                        const prevSpent = typeof getSpent === 'function' ? getSpent() : 0;
+                        ACTIVE_PERSON_NAME = String(person.name || ACTIVE_PERSON_NAME).replace(/\s*\(Estate.*?\)/, '').trim();
+                        const liveWorthB = Number(person.netWorthUSD ?? person.netWorthUsd ?? 0);
+                        if (liveWorthB > 0) {
+                            STARTING_BALANCE = Math.round(liveWorthB * 1e9);
+                            balance = Math.max(0, STARTING_BALANCE - prevSpent);
+                        }
+                        applyCustomPersonHeader();
+                    }
+                }
+                if (typeof updateView === 'function') updateView();
             })
             .catch(() => {});
 
@@ -1469,6 +1513,7 @@
 
         // Init Game Immediately
         function startGame() {
+            applyCustomPersonHeader();
             buildGrid();
             updateView();
 

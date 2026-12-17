@@ -52,6 +52,81 @@ function formatInrLakhCr(crores) {
   return `₹${formatInrCrores(num)} Cr`;
 }
 
+function formatInrTitleCompact(crores) {
+  const num = Number(crores || 0);
+  const lakhCr = num / 100000;
+  if (lakhCr >= 1) return `₹${lakhCr.toFixed(1)}L Cr`;
+  return `₹${formatInrCrores(num)} Cr`;
+}
+
+function getCleanShortName(name, fallback = '') {
+  const cleaned = String(name || fallback)
+    .replace(/\s*\(Estate.*?\)/i, '')
+    .replace(/\s*& family/gi, '')
+    .trim();
+  return cleaned || fallback;
+}
+
+const COMPARE_PAIR_SLUGS = [
+  'elon-musk-vs-jeff-bezos',
+  'gautam-adani-vs-mukesh-ambani',
+  'rob-walton-vs-jim-walton',
+  'elon-musk-vs-mark-zuckerberg',
+  'larry-page-vs-sergey-brin',
+  'bernard-arnault-vs-jeff-bezos',
+  'shiv-nadar-vs-gautam-adani',
+  'warren-buffett-vs-bill-gates'
+];
+
+function summarizeStocks(person) {
+  const list = Array.isArray(person.disclosures) ? person.disclosures : [];
+  if (list.length > 0) {
+    return list
+      .slice(0, 3)
+      .map((d) => `${d.companyName}${d.ticker && d.ticker !== 'PRIVATE' ? ` (${d.ticker})` : ''}: $${Number(d.valueBillions).toFixed(2)}B`)
+      .join(', ');
+  }
+  return `${person.source} (${person.primaryTicker || 'Private Holdings'})`;
+}
+
+function buildRequiredFaqs(person, { isLegacy, usdStr, inrCrore, fxRate, perSecFormatted, lastUpdatedHuman }) {
+  const shortName = getCleanShortName(person.name, person.id);
+  const stocksSummary = summarizeStocks(person);
+  const pubPct = Math.min(99, Math.max(1, Math.round((Number(person.publicEquityUsd || 0) / Math.max(0.1, Number(person.netWorthUsd || 1))) * 100)));
+
+  const baseFaqs = [
+    {
+      q: `How much does ${shortName} earn per second?`,
+      a: isLegacy
+        ? `${shortName}'s legacy estate is settled at $0 per second (~99.5% of his final ${usdStr} Berkshire Hathaway estate goes to charitable trusts following his passing on December 1, 2026, after donating $60B+ while alive).`
+        : `${shortName} generates an estimated +$${perSecFormatted} per second in annualized paper-wealth velocity (or roughly +$${Math.round(Number(perSecFormatted.replace(/,/g, '')) * 60).toLocaleString('en-US')}/minute), driven by underlying stock compounding across ${person.source}.`
+    },
+    {
+      q: `What stocks does ${shortName} own?`,
+      a: `Based on SEC EDGAR and BSE/NSE filings as of ${lastUpdatedHuman}, ${shortName}'s tracked equity and asset breakdown (${pubPct}% public equity) includes ${stocksSummary}.`
+    },
+    {
+      q: `What is ${shortName}'s net worth in INR?`,
+      a: `At the live exchange rate of $1 USD = ₹${fxRate.toFixed(2)}, ${shortName}'s estimated ${usdStr} USD fortune equals ${formatInrLakhCr(inrCrore)} (₹${formatInrCrores(inrCrore)} Crore INR).`
+    }
+  ];
+
+  const existing = Array.isArray(person.faqs) ? person.faqs : [];
+  const merged = [...baseFaqs];
+  for (const item of existing) {
+    const qLower = String(item.q || '').toLowerCase();
+    const isDuplicateTopic =
+      qLower.includes('per second') ||
+      qLower.includes('what stocks') ||
+      qLower.includes('net worth in inr') ||
+      qLower.includes('indian rupees');
+    if (!isDuplicateTopic && item.q && item.a) {
+      merged.push(item);
+    }
+  }
+  return merged.slice(0, 5);
+}
+
 function formatHumanDate(iso) {
   try {
     return new Date(iso).toLocaleDateString('en-US', {
@@ -419,22 +494,19 @@ export function generateSite() {
       </li>`
     ).join('\n');
 
-    const faqs = Array.isArray(person.faqs) && person.faqs.length > 0
-      ? person.faqs
-      : [
-          {
-            q: `What is ${person.name}'s estimated net worth right now?`,
-            a: `As of ${lastUpdatedHuman}, ${person.name} has an estimated net worth of ${usdStr} USD (${formatInrLakhCr(person.netWorthInrCrore)}), ranking #${person.globalRank} globally.`
-          },
-          {
-            q: `How does BillionaireWatch calculate ${person.name}'s net worth?`,
-            a: `We combine disclosed beneficial shareholdings from SEC EDGAR or BSE/NSE filings multiplied by live market equity quotes (${person.primaryTicker || 'market benchmark'}) plus estimated private and liquid holdings.`
-          },
-          {
-            q: `What is ${person.name}'s primary source of wealth?`,
-            a: `The majority of ${person.name}'s fortune is anchored in ${person.source} within the ${person.primarySector} sector.`
-          }
-        ];
+    const perSecNum = isLegacy ? 0 : Number(person.perSecondUSD ?? person.perSecondUsd ?? Math.round(usdNum * 10.35));
+    const perSecFormatted = perSecNum.toLocaleString('en-US');
+    const shortName = getCleanShortName(person.name, person.id);
+    const inrTitleStr = formatInrTitleCompact(person.netWorthInrCrore);
+
+    const faqs = buildRequiredFaqs(person, {
+      isLegacy,
+      usdStr,
+      inrCrore: person.netWorthInrCrore,
+      fxRate,
+      perSecFormatted,
+      lastUpdatedHuman
+    });
 
     const faqHtml = faqs.map((f) =>
       `<div class="py-4 first:pt-2 last:pb-0">
@@ -536,8 +608,22 @@ export function generateSite() {
       }))
     };
 
-    const perSecNum = isLegacy ? 0 : Number(person.perSecondUSD ?? person.perSecondUsd ?? Math.round(usdNum * 10.35));
-    const perSecFormatted = perSecNum.toLocaleString('en-US');
+    const matchingComparePair = COMPARE_PAIR_SLUGS.find((pair) => {
+      const m = pair.match(/^([a-z0-9-]+)-vs-([a-z0-9-]+)$/);
+      return m && (m[1] === person.id || m[2] === person.id);
+    });
+    const comparePeerId = adjacentRanks[0]?.id || (person.id === 'elon-musk' ? 'jeff-bezos' : 'elon-musk');
+    const compareCtaHref = matchingComparePair
+      ? `/compare/${matchingComparePair}`
+      : `/?compare=${encodeURIComponent(person.id)},${encodeURIComponent(comparePeerId)}#compare`;
+
+    const spendCtaHref = person.id === 'elon-musk'
+      ? '/spend-elon-money'
+      : `/spend-elon-money?who=${encodeURIComponent(person.id)}&name=${encodeURIComponent(shortName)}&worth=${usdNum.toFixed(1)}`;
+    const spendCtaLabel = person.id === 'elon-musk'
+      ? "Spend Elon's Fortune ($1T Game)"
+      : `Spend ${shortName}'s Fortune`;
+
     const legacyBannerHtml = isLegacy
       ? `<section class="ledger-panel rounded-2xl border-gold/50 p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="space-y-1">
@@ -548,25 +634,26 @@ export function generateSite() {
         </section>`
       : '';
 
+    const exactProfileTitle = `${shortName} Net Worth Today (${usdStr} / ${inrTitleStr}) – Live Wealth Tracker`;
+    const exactProfileDesc = isLegacy
+      ? `Warren Buffett settled net worth today (${usdStr} / ${inrTitleStr}): SEC Form 4 BRK-A filings, stock ownership breakdown, $60B+ lifetime giving & ~99.5% charity trust ($0/sec velocity).`
+      : `#${person.globalRank} ${shortName} net worth today is ${usdStr} (${inrTitleStr}), earning +$${perSecFormatted}/sec. Verified via live SEC & BSE/NSE filings & stock ownership breakdown (${person.source}).`;
+
     let html = template;
     const replacements = {
       '{{ID}}': person.id,
       '{{NAME}}': escapeHtml(person.name),
+      '{{SHORT_NAME}}': escapeHtml(shortName),
+      '{{SPEND_CTA_HREF}}': spendCtaHref,
+      '{{SPEND_CTA_LABEL}}': escapeHtml(spendCtaLabel),
+      '{{COMPARE_CTA_HREF}}': compareCtaHref,
       '{{INITIALS}}': escapeHtml(getInitials(person.name)),
       '{{IS_LEGACY_ESTATE}}': isLegacy ? 'true' : 'false',
       '{{LEGACY_BANNER_HTML}}': legacyBannerHtml,
-      '{{PAGE_TITLE}}': isLegacy
-        ? `Warren Buffett Net Worth & Estate (${usdStr}) | BillionaireWatch`
-        : `${person.name} Net Worth 2026: ${usdStr} Live | BillionaireWatch`,
-      '{{META_DESCRIPTION}}': isLegacy
-        ? `Warren Buffett's settled ${usdStr} (${formatInrLakhCr(person.netWorthInrCrore)}) Berkshire estate dossier: 197,000 BRK-A shares, $60B+ lifetime giving & ~99.5% final charity trust.`
-        : `#${person.globalRank} ${person.name} net worth is ${usdStr} (${formatInrLakhCr(person.netWorthInrCrore)})—earning +$${perSecFormatted}/sec via ${person.source}. Live SEC & NSE stakes.`,
-      '{{OG_TITLE}}': isLegacy
-        ? `Warren Buffett Net Worth & Settled Estate (${usdStr} · ~99.5% Charity)`
-        : `${person.name} Net Worth 2026: ${usdStr} Live (+$${perSecFormatted}/sec)`,
-      '{{OG_DESCRIPTION}}': isLegacy
-        ? `Honoring Warren Buffett (1930–2026): $60B+ given in life and ~99.5% of his settled $157.5B estate pledged to charity.`
-        : `Global #${person.globalRank}. Watch ${person.name}'s fortune tick live in USD, INR & EUR, backed by ${person.source} filings.`,
+      '{{PAGE_TITLE}}': escapeHtml(exactProfileTitle),
+      '{{META_DESCRIPTION}}': escapeHtml(exactProfileDesc),
+      '{{OG_TITLE}}': escapeHtml(exactProfileTitle),
+      '{{OG_DESCRIPTION}}': escapeHtml(exactProfileDesc),
       '{{MODIFIED_ISO}}': lastUpdatedIso,
       '{{LAST_UPDATED_HUMAN}}': escapeHtml(lastUpdatedHuman),
       '{{LAST_UPDATED_SHORT}}': escapeHtml(lastUpdatedShort),
@@ -780,6 +867,92 @@ export function generateSite() {
       indexHtml = indexHtml.replace(noscriptRegex, () => noscriptBlock);
     }
 
+    // Sync SSR Market Pulse Bar, Top 25 Ledger Rows & Sync Stamp (zero "Loading..." placeholders for crawlers)
+    const activeMovers = mergedList.filter((b) => !b.isLegacyEstate);
+    const topSurge = [...activeMovers].sort((a, b) => Number(b.dailyChangePct || 0) - Number(a.dailyChangePct || 0))[0];
+    const topDrop = [...activeMovers].sort((a, b) => Number(a.dailyChangePct || 0) - Number(b.dailyChangePct || 0))[0];
+    const upCount = activeMovers.filter((b) => Number(b.dailyChangePct || 0) > 0).length;
+    const downCount = activeMovers.filter((b) => Number(b.dailyChangePct || 0) < 0).length;
+
+    if (topSurge && topDrop) {
+      const surgeDelta = Math.abs(Number(topSurge.dailyDollarChangeBillions ?? (topSurge.netWorthUsd * Number(topSurge.dailyChangePct || 0)) / 100));
+      const dropDelta = Math.abs(Number(topDrop.dailyDollarChangeBillions ?? (topDrop.netWorthUsd * Number(topDrop.dailyChangePct || 0)) / 100));
+      const marketBarHtml = `<!-- MARKET_PULSE_BAR_START -->
+      <div class="grid gap-2.5 sm:grid-cols-3 text-xs">
+        <button id="marketTopSurgeBtn" type="button" data-view-profile="${escapeHtml(topSurge.id)}" class="flex items-center justify-between gap-2 rounded-xl border border-gainGreen/30 bg-canvas px-3.5 py-2.5 text-left hover:border-gainGreen transition cursor-pointer">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gainGreen">▲ Biggest Surge Today</span>
+            <span id="marketTopSurgeName" class="block truncate font-semibold text-ink mt-0.5">${escapeHtml(topSurge.name)} (+$${surgeDelta.toFixed(2)}B)</span>
+          </div>
+          <span id="marketTopSurgeVal" class="font-mono font-bold text-gainGreen tabular-nums shrink-0">+${Number(topSurge.dailyChangePct || 0).toFixed(2)}%</span>
+        </button>
+
+        <button id="marketTopDropBtn" type="button" data-view-profile="${escapeHtml(topDrop.id)}" class="flex items-center justify-between gap-2 rounded-xl border border-lossRed/30 bg-canvas px-3.5 py-2.5 text-left hover:border-lossRed transition cursor-pointer">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-lossRed">▼ Biggest Drop Today</span>
+            <span id="marketTopDropName" class="block truncate font-semibold text-ink mt-0.5">${escapeHtml(topDrop.name)} (${Number(topDrop.dailyChangePct || 0) >= 0 ? '+' : '-'}$${dropDelta.toFixed(2)}B)</span>
+          </div>
+          <span id="marketTopDropVal" class="font-mono font-bold ${Number(topDrop.dailyChangePct || 0) < 0 ? 'text-lossRed' : 'text-gainGreen'} tabular-nums shrink-0">${Number(topDrop.dailyChangePct || 0).toFixed(2)}%</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas px-3.5 py-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gold">Live Stock Market Pulse</span>
+            <span id="marketBreadthText" class="block truncate font-semibold text-ink mt-0.5">${upCount} Surging · ${downCount} Dropping today</span>
+          </div>
+          <span class="font-mono text-[10px] font-bold text-gold border border-gold/40 rounded px-1.5 py-0.5 shrink-0">15m Live</span>
+        </div>
+      </div>
+      <!-- MARKET_PULSE_BAR_END -->`;
+      const pulseMarker = /<!-- MARKET_PULSE_BAR_START -->[\s\S]*?<!-- MARKET_PULSE_BAR_END -->/;
+      if (pulseMarker.test(indexHtml)) {
+        indexHtml = indexHtml.replace(pulseMarker, () => marketBarHtml);
+      }
+    }
+
+    const ssrLedgerRows = mergedList.slice(0, 25).map((b) => {
+      const legacy = Boolean(b.isLegacyEstate);
+      const pct = Number(b.dailyChangePct ?? 0);
+      const deltaUsd = Math.abs(Number(b.dailyDollarChangeBillions ?? (b.netWorthUsd * pct) / 100));
+      const sign = pct >= 0 ? '+' : '-';
+      const pubUsd = Number(b.publicStakeUSD_Billions ?? b.publicEquityUsd ?? 0);
+      const privUsd = Number(b.privateAssetsBillions ?? b.privateAssetsUsd ?? 0);
+      const perSec = legacy ? 0 : Math.max(10, Number(b.perSecondUSD ?? b.perSecondUsd ?? Math.round(b.netWorthUsd * 10.35)));
+      const pubLabel = b.verification?.publicSource || (pubUsd > 0 ? `${b.primaryTicker || 'Stock'} Holdings` : 'Private Business');
+      const tenderLabel = b.verification?.tenderBenchmark || (privUsd > 0 ? 'Private Shares & Cash' : '—');
+      return `<tr class="transition hover:bg-surfaceSoft/60">
+        <td class="sticky left-0 z-10 bg-surface px-3 sm:px-4 py-3.5 font-mono text-xs font-bold ${b.globalRank <= 3 || legacy ? 'text-gold' : 'text-mutedInk'} tabular-nums whitespace-nowrap">${legacy ? 'Estate' : `#${b.globalRank}`}</td>
+        <td class="px-4 py-3.5">
+          <div class="flex items-center gap-3">
+            <div class="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-hairline bg-canvas">
+              <img src="/images/avatars/${escapeHtml(b.id)}.jpg" alt="${escapeHtml(b.name)}" loading="lazy" class="h-full w-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="min-w-0">
+              <button type="button" data-view-profile="${escapeHtml(b.id)}" class="text-left block truncate font-display font-bold text-ink hover:text-gold">${escapeHtml(b.name)}</button>
+              <div class="text-xs text-mutedInk">${escapeHtml(b.countryName || b.country)} · ${escapeHtml(b.source)}</div>
+            </div>
+          </div>
+        </td>
+        <td class="px-4 py-3.5 text-right tabular-nums"><div class="font-mono font-bold text-gold">$${Number(b.netWorthUsd).toFixed(1)}B</div></td>
+        <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold tabular-nums ${legacy ? 'text-mutedInk' : (pct >= 0 ? 'text-gainGreen' : 'text-lossRed')}">${legacy ? '<div>Settled Trust</div><div class="text-[11px]">Dec 1, 2026</div>' : `<div>${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div><div class="text-[11px]">${sign}$${deltaUsd.toFixed(2)}B</div>`}</td>
+        <td class="px-4 py-3.5 text-right font-mono tabular-nums whitespace-nowrap">${legacy ? '<div class="text-xs font-bold text-gold">Legacy Estate</div><div class="text-[11px] text-mutedInk">$0/sec</div>' : `<div class="text-xs font-bold text-gainGreen" data-live-earned="${escapeHtml(b.id)}">+$0</div><div class="text-[11px] text-mutedInk">+$${perSec.toLocaleString('en-US')}/sec</div>`}</td>
+        <td class="px-4 py-3.5 max-w-[230px]"><div class="font-mono text-xs font-semibold text-ink tabular-nums">$${pubUsd.toFixed(2)}B <span class="text-mutedInk font-normal">(${escapeHtml(b.primaryTicker || 'PRIVATE')})</span></div><div class="truncate text-[11px] text-gold">${escapeHtml(pubLabel)}</div></td>
+        <td class="px-4 py-3.5 max-w-[210px]"><div class="font-mono text-xs font-semibold text-privateBlue tabular-nums">$${privUsd.toFixed(2)}B</div><div class="truncate text-[11px] text-mutedInk">${escapeHtml(tenderLabel)}</div></td>
+        <td class="px-4 py-3.5 text-right font-mono text-xs text-mutedInk tabular-nums">${legacy ? '1930–2026' : (b.age || '—')}</td>
+        <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" data-view-profile="${escapeHtml(b.id)}" class="mr-1.5 rounded-md bg-goldBtn px-2.5 py-1 text-[11px] font-bold text-goldInk hover:brightness-105 transition">View Detailed Profile</button><a href="/billionaire/${escapeHtml(b.id)}" class="rounded-md border border-hairline bg-canvas px-2 py-1 text-[11px] font-semibold text-mutedInk hover:border-gold hover:text-ink transition">Story &rarr;</a></td>
+      </tr>`;
+    }).join('\n');
+
+    const ledgerMarker = /<!-- LEDGER_TBODY_START -->[\s\S]*?<!-- LEDGER_TBODY_END -->/;
+    if (ledgerMarker.test(indexHtml)) {
+      indexHtml = indexHtml.replace(ledgerMarker, () => `<!-- LEDGER_TBODY_START -->\n${ssrLedgerRows}\n<!-- LEDGER_TBODY_END -->`);
+    }
+
+    const syncCardMarker = /<!-- SYNC_CARD_STAMP_START -->[\s\S]*?<!-- SYNC_CARD_STAMP_END -->/;
+    if (syncCardMarker.test(indexHtml)) {
+      indexHtml = indexHtml.replace(syncCardMarker, () => `<!-- SYNC_CARD_STAMP_START -->\n          <div class="rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-[11px] text-gold" data-bw-sync-stamp>Last Synced: ${escapeHtml(lastUpdatedShort)}</div>\n          <!-- SYNC_CARD_STAMP_END -->`);
+    }
+
     fs.writeFileSync(indexPath, indexHtml, 'utf8');
   }
 
@@ -870,16 +1043,7 @@ Sitemap: https://www.billionairewatch.in/sitemap.xml
   if (!fs.existsSync(compareDir)) fs.mkdirSync(compareDir, { recursive: true });
   const mergedMap = new Map(mergedList.map((b) => [b.id, b]));
   const baseCompareHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
-  const compareSlugs = [
-    'elon-musk-vs-jeff-bezos',
-    'gautam-adani-vs-mukesh-ambani',
-    'rob-walton-vs-jim-walton',
-    'elon-musk-vs-mark-zuckerberg',
-    'larry-page-vs-sergey-brin',
-    'bernard-arnault-vs-jeff-bezos',
-    'shiv-nadar-vs-gautam-adani',
-    'warren-buffett-vs-bill-gates'
-  ];
+  const compareSlugs = COMPARE_PAIR_SLUGS;
 
   if (baseCompareHtml) {
     for (const pair of compareSlugs) {
@@ -887,19 +1051,65 @@ Sitemap: https://www.billionairewatch.in/sitemap.xml
       if (!m) continue;
       const a = mergedMap.get(m[1]);
       const b = mergedMap.get(m[2]);
-      const shortName = (p, fallback) => (p ? p.name.replace(/\s*\(Estate.*?\)/, '').replace(/\s*& family/i, '') : fallback);
-      const nameA = shortName(a, m[1]);
-      const nameB = shortName(b, m[2]);
-      const worthA = a ? `$${Number(a.netWorthUsd).toFixed(1)}B` : '';
-      const worthB = b ? `$${Number(b.netWorthUsd).toFixed(1)}B` : '';
-      const gap = a && b ? `$${Math.abs(Number(a.netWorthUsd) - Number(b.netWorthUsd)).toFixed(1)}B` : '';
+      const nameA = getCleanShortName(a?.name, m[1]);
+      const nameB = getCleanShortName(b?.name, m[2]);
+      const worthA = a ? `$${Number(a.netWorthUsd).toFixed(1)}B` : '$0.0B';
+      const worthB = b ? `$${Number(b.netWorthUsd).toFixed(1)}B` : '$0.0B';
+      const gap = a && b ? `$${Math.abs(Number(a.netWorthUsd) - Number(b.netWorthUsd)).toFixed(1)}B` : '$0.0B';
+      const leader = (a && b && Number(a.netWorthUsd) >= Number(b.netWorthUsd)) ? a : (b || a);
+      const trailer = leader === a ? b : a;
+      const leaderName = leader === a ? nameA : nameB;
+      const trailerName = trailer === a ? nameA : nameB;
 
-      const rawTitle = `${nameA} vs ${nameB} Net Worth | BillionaireWatch`;
-      const pageTitle = rawTitle.length <= 60 ? rawTitle : `${nameA} vs ${nameB} Live Wealth`;
+      const pageTitle = `${nameA} vs ${nameB} Net Worth (${worthA} vs ${worthB}) – Live Comparison`;
       const pageDesc = a && b
-        ? `Compare ${nameA} (${worthA}) vs ${nameB} (${worthB}) live net worth: ${gap} gap, public vs private equity stakes, per-second pace & INR conversion.`
-        : `Compare ${nameA} vs ${nameB} live net worth, stock disclosures, and asset breakdown on BillionaireWatch.`;
+        ? `Compare ${nameA} (${worthA}) vs ${nameB} (${worthB}) live net worth using SEC EDGAR & BSE/NSE filings, stock ownership breakdowns (${gap} gap), INR values & per-second earnings.`
+        : `Compare ${nameA} vs ${nameB} live net worth, SEC & BSE/NSE stock disclosures, and per-second earnings on BillionaireWatch.`;
       const canonicalUrl = `https://www.billionairewatch.in/compare/${pair}`;
+      const ogImageUrl = leader
+        ? `https://www.billionairewatch.in/images/og-billionaires/${leader.id}.jpg`
+        : 'https://www.billionairewatch.in/images/og-image.jpg';
+
+      const perSecA = a?.isLegacyEstate ? 0 : Math.max(10, Number(a?.perSecondUSD ?? a?.perSecondUsd ?? Math.round((a?.netWorthUsd || 1) * 10.35)));
+      const perSecB = b?.isLegacyEstate ? 0 : Math.max(10, Number(b?.perSecondUSD ?? b?.perSecondUsd ?? Math.round((b?.netWorthUsd || 1) * 10.35)));
+      const compareFaqSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `Who is richer right now: ${nameA} or ${nameB}?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${leaderName} leads ${trailerName} by ${gap} USD (${nameA}: ${worthA} vs ${nameB}: ${worthB}) as of ${lastUpdatedHuman}.`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `How much do ${nameA} and ${nameB} earn per second?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${nameA} averages ${a?.isLegacyEstate ? '$0/sec (Settled Charitable Trust)' : `+$${perSecA.toLocaleString('en-US')}/sec`}, while ${nameB} averages ${b?.isLegacyEstate ? '$0/sec (Settled Charitable Trust)' : `+$${perSecB.toLocaleString('en-US')}/sec`} in paper-wealth compounding.`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `What stocks do ${nameA} and ${nameB} own?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${nameA}'s holdings focus on ${a ? summarizeStocks(a) : 'tracked holdings'}; ${nameB}'s holdings focus on ${b ? summarizeStocks(b) : 'tracked holdings'}, backed by SEC EDGAR and BSE/NSE disclosures.`
+            }
+          },
+          {
+            '@type': 'Question',
+            name: `What is ${nameA} vs ${nameB}'s net worth in INR?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `At ₹${fxRate.toFixed(2)} per USD, ${nameA}'s net worth equals ${a ? formatInrLakhCr(a.netWorthInrCrore) : 'N/A'} while ${nameB}'s net worth equals ${b ? formatInrLakhCr(b.netWorthInrCrore) : 'N/A'}.`
+            }
+          }
+        ]
+      };
 
       const pairSchema = `<script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org',
@@ -915,7 +1125,38 @@ Sitemap: https://www.billionairewatch.in/sitemap.xml
         description: pageDesc,
         url: canonicalUrl,
         dateModified: lastUpdatedIso
-      })}</script>`;
+      })}</script>\n  <script type="application/ld+json">${JSON.stringify(compareFaqSchema)}</script>`;
+
+      const renderSsrCompareCard = (p, shortN, perSecVal) => {
+        if (!p) return '';
+        const pubUsd = Number(p.publicStakeUSD_Billions ?? p.publicEquityUsd ?? 0);
+        const privUsd = Number(p.privateAssetsBillions ?? p.privateAssetsUsd ?? 0);
+        const pubPct = Math.round((pubUsd / Math.max(0.1, Number(p.netWorthUsd || 1))) * 100);
+        return `<div class="rounded-xl border border-hairline bg-canvas p-4 space-y-2.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <a href="/billionaire/${escapeHtml(p.id)}" class="font-display text-base font-bold text-ink hover:text-gold">${escapeHtml(shortN)}</a>
+            <span class="font-mono text-xs text-mutedInk">${p.isLegacyEstate ? 'Legacy Estate' : `#${p.globalRank}`} · ${escapeHtml(p.countryName || p.country)}</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="font-mono text-xl font-bold text-gold tabular-nums">$${Number(p.netWorthUsd).toFixed(1)}B</div>
+            <span class="font-mono text-xs font-semibold text-gainGreen tabular-nums">${formatInrLakhCr(p.netWorthInrCrore)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono tabular-nums text-mutedInk border-t border-hairline/60">
+            <div>Stocks: <span class="text-ink">${pubPct}% ($${pubUsd.toFixed(1)}B)</span></div>
+            <div class="text-right">Pace: <span class="text-gainGreen font-bold">${p.isLegacyEstate ? '$0/s (Estate)' : `+$${perSecVal.toLocaleString('en-US')}/s`}</span></div>
+          </div>
+          <div class="truncate text-[11px] text-mutedInk">${escapeHtml(p.source)} (${escapeHtml(p.primaryTicker || 'Private')}) · Private: $${privUsd.toFixed(1)}B</div>
+        </div>`;
+      };
+
+      const cmpSsrHeadline = `<!-- HERO_HEADLINE_START -->
+          <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl leading-[1.08]" style="text-wrap: balance;">
+            ${escapeHtml(nameA)} vs ${escapeHtml(nameB)} Net Worth (${worthA} vs ${worthB})
+          </h1>
+          <p class="max-w-2xl text-sm leading-relaxed text-mutedInk sm:text-base">
+            Live wealth comparison (${escapeHtml(gap)} spread) backed by <strong class="text-ink">SEC EDGAR &amp; BSE/NSE filings</strong>, public vs. private stock breakdowns, INR Crores conversion, and real-time per-second earnings.
+          </p>
+          <!-- HERO_HEADLINE_END -->`;
 
       let cmpHtml = baseCompareHtml
         .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(pageTitle)}</title>`)
@@ -924,9 +1165,13 @@ Sitemap: https://www.billionairewatch.in/sitemap.xml
         .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${canonicalUrl}" />`)
         .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${escapeHtml(pageTitle)}" />`)
         .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${escapeHtml(pageDesc)}" />`)
+        .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${ogImageUrl}" />`)
         .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtml(pageTitle)}" />`)
         .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtml(pageDesc)}" />`)
-        .replace(/<!-- SEO_SCHEMA_START -->[\s\S]*?<!-- SEO_SCHEMA_END -->/, () => `<!-- SEO_SCHEMA_START -->\n  ${pairSchema}\n  <!-- SEO_SCHEMA_END -->`);
+        .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${ogImageUrl}" />`)
+        .replace(/<!-- SEO_SCHEMA_START -->[\s\S]*?<!-- SEO_SCHEMA_END -->/, () => `<!-- SEO_SCHEMA_START -->\n  ${pairSchema}\n  <!-- SEO_SCHEMA_END -->`)
+        .replace(/<!-- HERO_HEADLINE_START -->[\s\S]*?<!-- HERO_HEADLINE_END -->/, () => cmpSsrHeadline)
+        .replace(/<!-- CMP_RESULT_START -->[\s\S]*?<!-- CMP_RESULT_END -->/, () => `<!-- CMP_RESULT_START -->${renderSsrCompareCard(a, nameA, perSecA)}${renderSsrCompareCard(b, nameB, perSecB)}<!-- CMP_RESULT_END -->`);
 
       fs.writeFileSync(path.join(compareDir, `${pair}.html`), cmpHtml, 'utf8');
     }

@@ -58,6 +58,11 @@
       "permanent": true
     },
     {
+      "source": "/compare/:pair.html",
+      "destination": "/compare/:pair",
+      "permanent": true
+    },
+    {
       "source": "/advisor.html",
       "destination": "/advisor",
       "permanent": true

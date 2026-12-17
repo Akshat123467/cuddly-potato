@@ -776,8 +776,20 @@ function injectPreviewDownloadBar(html: string, req: Request): string {
     <span style="color:#cbd5e1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Not on live site</span>
   </div>
   <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+    <a id="__bwPreviewIconBtn" href="/api/__preview/download-icon-256" download="billionairewatch-icon-256x256.png" onclick="event.preventDefault();var m=document.getElementById('__bwPreviewIconModal');if(m){m.style.display='flex';}fetch('/api/__preview/download-icon-256',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(function(blob){var u=URL.createObjectURL(blob);var img=document.getElementById('__bwPreviewIconImg');if(img&&!img.dataset.set){img.src=u;img.dataset.set='1';}var a=document.createElement('a');a.href=u;a.download='billionairewatch-icon-256x256.png';document.body.appendChild(a);a.click();a.remove();}).catch(function(){window.location.href='/api/__preview/download-icon-256';});" style="display:inline-flex;align-items:center;gap:5px;background:#1e293b;color:#f8fafc;border:1px solid #d4af37;font-weight:700;padding:6px 10px;border-radius:7px;text-decoration:none;white-space:nowrap;">&#8595; Icon 256&times;256</a>
     <a id="__bwPreviewZipBtn" href="/api/__preview/download-zip" download="billionairewatch-site.zip" onclick="event.preventDefault();var b=this;if(b.dataset.busy==='1')return;b.dataset.busy='1';b.textContent='Packing .zip...';fetch('/api/__preview/download-zip',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();}).then(function(blob){var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='billionairewatch-site.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},30000);b.textContent='Saved .zip!';b.dataset.busy='0';setTimeout(function(){b.innerHTML='&#8595; Download .zip';},3000);}).catch(function(){b.dataset.busy='0';b.innerHTML='&#8595; Download .zip';window.location.href='/api/__preview/download-zip';});" style="display:inline-flex;align-items:center;gap:6px;background:#d4af37;color:#0b1020;font-weight:800;padding:6px 12px;border-radius:7px;text-decoration:none;white-space:nowrap;">&#8595; Download .zip</a>
     <button type="button" aria-label="Dismiss preview download" onclick="var e=document.getElementById('__bwPreviewExportBar');if(e)e.remove();" style="background:transparent;border:1px solid #334155;border-radius:6px;color:#cbd5e1;font-size:14px;line-height:1;cursor:pointer;padding:4px 7px;">&times;</button>
+  </div>
+</div>
+<div id="__bwPreviewIconModal" style="display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(5,8,20,0.86);align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="background:#0f172a;border:1px solid #d4af37;border-radius:14px;padding:20px;max-width:320px;width:100%;text-align:center;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+    <div style="font-weight:800;font-size:14px;margin-bottom:4px;">BillionaireWatch Icon (256&times;256 PNG)</div>
+    <div style="color:#94a3b8;font-size:11px;margin-bottom:14px;">Long-press image on mobile or click Save PNG</div>
+    <img id="__bwPreviewIconImg" src="/logo-256.png" alt="BillionaireWatch 256x256 Icon" width="256" height="256" style="width:256px;height:256px;display:block;margin:0 auto 14px;border-radius:12px;border:1px solid #334155;" />
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <a href="/api/__preview/download-icon-256" download="billionairewatch-icon-256x256.png" onclick="event.preventDefault();fetch('/api/__preview/download-icon-256',{cache:'no-store'}).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='billionairewatch-icon-256x256.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},15000);});" style="background:#d4af37;color:#0b1020;font-weight:800;padding:8px 14px;border-radius:8px;text-decoration:none;font-size:12px;">&#8595; Save PNG</a>
+      <button type="button" onclick="document.getElementById('__bwPreviewIconModal').style.display='none';" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;">Close</button>
+    </div>
   </div>
 </div>`;
   const bodyMatch = html.match(/<body\b[^>]*>/i);
@@ -1169,6 +1181,23 @@ Current User Question: ${prompt}`;
     }
   });
 
+  app.get('/api/__preview/download-icon-256', (req: Request, res: Response) => {
+    if (!isPreviewHost(req)) {
+      res.status(404).send('Not found');
+      return;
+    }
+    const iconPath = path.resolve(__dirname, 'public', 'live-site', 'logo-256.png');
+    if (!fs.existsSync(iconPath)) {
+      res.status(404).send('Icon not found');
+      return;
+    }
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Content-Disposition', 'attachment; filename="billionairewatch-icon-256x256.png"');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.status(200).send(fs.readFileSync(iconPath));
+  });
+
   app.use('/mobile-vercel', express.static(path.resolve(__dirname, 'public', 'mobile-vercel')));
 
   const sendStaticFile = (req: Request, res: Response, absPath: string, next: NextFunction) => {
@@ -1323,35 +1352,81 @@ Current User Question: ${prompt}`;
         .join(' ');
     let nameA = prettySlug(slugA);
     let nameB = prettySlug(slugB);
-    let summaryDesc = `Compare ${nameA} vs ${nameB} live net worth, public equity holdings, per-second wealth velocity, and asset allocation on BillionaireWatch.`;
+    let pageTitle = `${nameA} vs ${nameB} Net Worth – Live Comparison`;
+    let summaryDesc = `Compare ${nameA} vs ${nameB} live net worth using SEC EDGAR & BSE/NSE filings, stock ownership breakdowns, INR conversion & per-second earnings.`;
+    let ogImage = 'https://www.billionairewatch.in/images/og-image.jpg';
+    let faqSchemaScript = '';
 
     try {
       const disk = readDiskFallbackPayload();
       const map = new Map((disk?.all || []).map((b) => [b.id, b]));
       const a = map.get(slugA);
       const b = map.get(slugB);
-      if (a) nameA = a.name.replace(/\s*\(Estate.*?\)/, '');
-      if (b) nameB = b.name.replace(/\s*\(Estate.*?\)/, '');
+      if (a) nameA = a.name.replace(/\s*\(Estate.*?\)/, '').replace(/\s*& family/i, '').trim();
+      if (b) nameB = b.name.replace(/\s*\(Estate.*?\)/, '').replace(/\s*& family/i, '').trim();
       if (a && b) {
-        const gap = Math.abs(a.netWorthUsd - b.netWorthUsd).toFixed(1);
-        summaryDesc = `Side-by-side live wealth comparison: ${nameA} ($${a.netWorthUsd.toFixed(1)}B) vs ${nameB} ($${b.netWorthUsd.toFixed(1)}B) — $${gap}B gap, stock holdings, and INR ₹ Cr conversion.`;
+        const worthA = `$${a.netWorthUsd.toFixed(1)}B`;
+        const worthB = `$${b.netWorthUsd.toFixed(1)}B`;
+        const gap = `$${Math.abs(a.netWorthUsd - b.netWorthUsd).toFixed(1)}B`;
+        const leader = a.netWorthUsd >= b.netWorthUsd ? a : b;
+        const leaderName = leader === a ? nameA : nameB;
+        const trailerName = leader === a ? nameB : nameA;
+        const perSecA = a.isLegacyEstate ? 0 : Math.max(10, Number(a.perSecondUsd ?? Math.round(a.netWorthUsd * 10.35)));
+        const perSecB = b.isLegacyEstate ? 0 : Math.max(10, Number(b.perSecondUsd ?? Math.round(b.netWorthUsd * 10.35)));
+        pageTitle = `${nameA} vs ${nameB} Net Worth (${worthA} vs ${worthB}) – Live Comparison`;
+        summaryDesc = `Compare ${nameA} (${worthA}) vs ${nameB} (${worthB}) live net worth using SEC EDGAR & BSE/NSE filings, stock ownership breakdowns (${gap} gap), INR values & per-second earnings.`;
+        ogImage = `https://www.billionairewatch.in/images/og-billionaires/${leader.id}.jpg`;
+        const faqObj = {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: `Who is richer right now: ${nameA} or ${nameB}?`,
+              acceptedAnswer: { '@type': 'Answer', text: `${leaderName} leads ${trailerName} by ${gap} USD (${nameA}: ${worthA} vs ${nameB}: ${worthB}).` }
+            },
+            {
+              '@type': 'Question',
+              name: `How much do ${nameA} and ${nameB} earn per second?`,
+              acceptedAnswer: { '@type': 'Answer', text: `${nameA} averages +$${perSecA.toLocaleString('en-US')}/sec while ${nameB} averages +$${perSecB.toLocaleString('en-US')}/sec.` }
+            },
+            {
+              '@type': 'Question',
+              name: `What stocks do ${nameA} and ${nameB} own?`,
+              acceptedAnswer: { '@type': 'Answer', text: `${nameA}'s core stake is ${a.source} (${a.primaryTicker || 'Private'}) and ${nameB}'s core stake is ${b.source} (${b.primaryTicker || 'Private'}), verified via SEC EDGAR & BSE/NSE filings.` }
+            }
+          ]
+        };
+        const breadcrumbObj = {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Live Billionaire Net Worth Tracker', item: 'https://www.billionairewatch.in/' },
+            { '@type': 'ListItem', position: 2, name: `${nameA} vs ${nameB}`, item: `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}` }
+          ]
+        };
+        faqSchemaScript = `<!-- SEO_SCHEMA_START -->\n  <script type="application/ld+json">${JSON.stringify(breadcrumbObj)}</script>\n  <script type="application/ld+json">${JSON.stringify(faqObj)}</script>\n  <!-- SEO_SCHEMA_END -->`;
       }
     } catch {
       // fallback pretty names
     }
 
-    const pageTitle = `${nameA} vs ${nameB} Live Wealth | BillionaireWatch`;
     const canonicalUrl = `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}`;
     let html = fs.readFileSync(indexPath, 'utf8');
     html = html
-      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${pageTitle}</title>`)
-      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${summaryDesc}" />`)
-      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${pageTitle}" />`)
-      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${summaryDesc}" />`)
-      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`)
-      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${pageTitle}" />`)
-      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${summaryDesc}" />`)
-      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+      .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${pageTitle}</title>`)
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${summaryDesc}" />`)
+      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${pageTitle}" />`)
+      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${summaryDesc}" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${ogImage}" />`)
+      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${pageTitle}" />`)
+      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${summaryDesc}" />`)
+      .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${ogImage}" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${canonicalUrl}" />`);
+    if (faqSchemaScript) {
+      html = html.replace(/<!-- SEO_SCHEMA_START -->[\s\S]*?<!-- SEO_SCHEMA_END -->/, () => faqSchemaScript);
+    }
 
     if (isPreviewHost(req)) {
       html = injectPreviewDownloadBar(html, req);

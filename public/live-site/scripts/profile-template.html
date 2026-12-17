@@ -313,9 +313,36 @@
       </div>
     </section>
 
+    <!-- High-Contrast Interactive Retention & Pageview Callouts -->
+    <section aria-label="Interactive Wealth Tools" class="grid gap-3 sm:grid-cols-3">
+      <a href="{{SPEND_CTA_HREF}}" class="group flex items-center justify-between gap-3 rounded-xl bg-goldBtn px-4 py-3.5 text-goldInk shadow-lg transition hover:brightness-105">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono font-bold uppercase tracking-wider opacity-80">Interactive Simulator</div>
+          <div class="truncate font-display text-sm font-extrabold">{{SPEND_CTA_LABEL}}</div>
+        </div>
+        <span class="shrink-0 font-mono text-base font-bold transition-transform group-hover:translate-x-0.5">&rarr;</span>
+      </a>
+
+      <a href="/?focus={{ID}}#stress-lab" class="group flex items-center justify-between gap-3 rounded-xl border border-gold/60 bg-surface px-4 py-3.5 text-ink transition hover:border-gold hover:bg-surfaceSoft">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-gold">Market Shock Stress Test</div>
+          <div class="truncate font-display text-sm font-bold">What-If Stock Crash Simulator</div>
+        </div>
+        <span class="shrink-0 font-mono text-base font-bold text-gold transition-transform group-hover:translate-x-0.5">&rarr;</span>
+      </a>
+
+      <a href="{{COMPARE_CTA_HREF}}" class="group flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-4 py-3.5 text-ink transition hover:border-gold hover:bg-surfaceSoft">
+        <div class="min-w-0">
+          <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-privateBlue">Head-to-Head Matchup</div>
+          <div class="truncate font-display text-sm font-bold">Compare vs Another Billionaire</div>
+        </div>
+        <span class="shrink-0 font-mono text-base font-bold text-gold transition-transform group-hover:translate-x-0.5">&rarr;</span>
+      </a>
+    </section>
+
     <!-- AdSense Leaderboard Slot (Zero CLS) -->
-    <div class="ledger-panel flex min-h-[90px] items-center justify-center rounded-xl p-2 text-center" aria-label="Sponsored">
-      <ins class="adsbygoogle block w-full"
+    <div class="ledger-panel my-2 flex min-h-[90px] items-center justify-center rounded-xl p-2 text-center" aria-label="Sponsored">
+      <ins class="adsbygoogle block w-full min-h-[90px]"
            style="display:block;min-height:90px;"
            data-ad-client="ca-pub-2776727085751679"
            data-ad-slot="auto"
