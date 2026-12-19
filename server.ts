@@ -1284,9 +1284,353 @@ Current User Question: ${prompt}`;
     res.redirect(301, slug === 'index' ? `/insights${qs}` : `/insights/${slug}${qs}`);
   });
 
-  // Clean Extensionless Routes (200 OK)
+  // SSR Live Metadata & JSON-LD Hydration Helpers (zero client JS wait for crawlers)
+  const escapeHtmlAttr = (str: string) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const safeJsonLd = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c');
+
+  const formatInrCroresSrv = (crores: number) => {
+    const rounded = Math.round(Number(crores || 0)).toString();
+    let lastThree = rounded.slice(-3);
+    const rest = rounded.slice(0, -3);
+    if (rest !== '') lastThree = ',' + lastThree;
+    return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+  };
+
+  const formatInrLakhCrSrv = (crores: number) => {
+    const num = Number(crores || 0);
+    const lakhCr = num / 100000;
+    return lakhCr >= 1 ? `₹${lakhCr.toFixed(2)} Lakh Cr` : `₹${formatInrCroresSrv(num)} Cr`;
+  };
+
+  const formatInrCompactSrv = (crores: number) => {
+    const num = Number(crores || 0);
+    const lakhCr = num / 100000;
+    return lakhCr >= 1 ? `₹${lakhCr.toFixed(1)}L Cr` : `₹${formatInrCroresSrv(num)} Cr`;
+  };
+
+  const getCleanShortNameSrv = (name: string, fallback = '') =>
+    String(name || fallback)
+      .replace(/\s*\(Estate.*?\)/i, '')
+      .replace(/\s*& family/gi, '')
+      .trim() || fallback;
+
+  const summarizeStocksSrv = (p: NormalizedBillionaire) => {
+    const list = Array.isArray(p.disclosures) ? p.disclosures : [];
+    if (list.length > 0) {
+      return list
+        .slice(0, 3)
+        .map((d) => `${d.companyName}${d.ticker && d.ticker !== 'PRIVATE' ? ` (${d.ticker})` : ''}: $${Number(d.valueBillions).toFixed(2)}B`)
+        .join(', ');
+    }
+    return `${p.source} (${p.primaryTicker || 'Private Holdings'})`;
+  };
+
+  const applyHeadSeo = (
+    html: string,
+    opts: { title: string; description: string; canonicalUrl: string; ogImage?: string }
+  ) => {
+    const t = escapeHtmlAttr(opts.title);
+    const d = escapeHtmlAttr(opts.description);
+    let out = html
+      .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${t}</title>`)
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${d}" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${opts.canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${opts.canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${t}" />`)
+      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${d}" />`)
+      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${t}" />`)
+      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${d}" />`);
+    if (opts.ogImage) {
+      out = out
+        .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${opts.ogImage}" />`)
+        .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${opts.ogImage}" />`);
+    }
+    return out;
+  };
+
+  const replaceJsonLdByType = (html: string, schemaType: string, payload: Record<string, unknown>) => {
+    const regex = new RegExp(
+      `<script\\s+type="application\\/ld\\+json">\\s*\\{[^<]*?"@type"\\s*:\\s*"${schemaType}"[\\s\\S]*?<\\/script>`,
+      'i'
+    );
+    const replacement = `<script type="application/ld+json">${safeJsonLd(payload)}</script>`;
+    return regex.test(html) ? html.replace(regex, () => replacement) : html;
+  };
+
+  const sendSsrHtml = (req: Request, res: Response, html: string) => {
+    const finalHtml = isPreviewHost(req) ? injectPreviewDownloadBar(html, req) : html;
+    res.setHeader('Cache-Control', isPreviewHost(req) ? 'no-store' : 'public, max-age=300');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Vary', 'Accept-Encoding');
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    const raw = Buffer.from(finalHtml, 'utf8');
+    if (acceptEnc.includes('gzip')) {
+      zlib.gzip(raw, (err, gz) => {
+        if (err) {
+          res.status(200).send(raw);
+          return;
+        }
+        res.setHeader('Content-Encoding', 'gzip');
+        res.status(200).send(gz);
+      });
+    } else {
+      res.status(200).send(raw);
+    }
+  };
+
+  const getSsrPayload = (): LivePayload | null => cachedLiveIndex.data || readDiskFallbackPayload();
+
+  // Clean Extensionless Routes (200 OK) with SSR Live Single-Source-of-Truth Hydration
   app.get('/', (req: Request, res: Response, next: NextFunction) => {
-    sendStaticFile(req, res, path.join(LIVE_SITE_DIR, 'index.html'), next);
+    const indexPath = path.join(LIVE_SITE_DIR, 'index.html');
+    if (!fs.existsSync(indexPath)) {
+      next();
+      return;
+    }
+    try {
+      let html = fs.readFileSync(indexPath, 'utf8');
+      const live = getSsrPayload();
+      const rows = live?.all || [];
+      const activeList = rows.filter((b) => !b.isLegacyEstate);
+      const topActive = activeList[0] || rows[0];
+      const indiaLeader = rows.find((b) => b.country === 'IN') || topActive;
+      if (live && topActive && indiaLeader) {
+        const fxRate = Number(live.usdToInr || 92.99);
+        const eurToUsd = Number(live.eurToUsd || 1.0939);
+        const usdToEur = Number((1 / eurToUsd).toFixed(4));
+        const lastUpdatedIso = String(live.lastUpdated || new Date().toISOString());
+        const dObj = new Date(lastUpdatedIso);
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const pad2 = (n: number) => String(n).padStart(2, '0');
+        const lastUpdatedHuman = isNaN(dObj.getTime())
+          ? 'Live Market'
+          : `${months[dObj.getUTCMonth()]} ${dObj.getUTCDate()}, ${dObj.getUTCFullYear()} · ${pad2(dObj.getUTCHours())}:${pad2(dObj.getUTCMinutes())} UTC`;
+        const lastUpdatedShort = isNaN(dObj.getTime())
+          ? 'Live Market'
+          : `${dObj.getUTCFullYear()}-${pad2(dObj.getUTCMonth() + 1)}-${pad2(dObj.getUTCDate())} ${pad2(dObj.getUTCHours())}:${pad2(dObj.getUTCMinutes())} UTC`;
+
+        const exactTop10Usd = parseFloat(activeList.slice(0, 10).reduce((s, b) => s + Number(b.netWorthUsd), 0).toFixed(1));
+        const topSurge = [...activeList].sort((a, b) => Number(b.dailyChangePct || 0) - Number(a.dailyChangePct || 0))[0];
+        const topDrop = [...activeList].sort((a, b) => Number(a.dailyChangePct || 0) - Number(b.dailyChangePct || 0))[0];
+        const upCount = activeList.filter((b) => Number(b.dailyChangePct || 0) > 0).length;
+        const downCount = activeList.filter((b) => Number(b.dailyChangePct || 0) < 0).length;
+
+        const topShort = getCleanShortNameSrv(topActive.name, topActive.id);
+        const topWorth = `$${Number(topActive.netWorthUsd).toFixed(1)}B`;
+        const homeTitle = `Live Billionaire Net Worth Tracker (2026): #1 ${topShort} (${topWorth})`;
+        const homeDesc = `Track live billionaire net worth (2026) led by #1 ${topShort} (${topWorth}). Audited SEC & BSE/NSE filings, rankings & per-second earnings.`;
+
+        html = applyHeadSeo(html, {
+          title: homeTitle,
+          description: homeDesc,
+          canonicalUrl: 'https://www.billionairewatch.in/',
+        });
+        html = html.replace(
+          /<meta\s+property="article:modified_time"\s+content="[^"]*"\s*\/?>/i,
+          () => `<meta property="article:modified_time" content="${escapeHtmlAttr(lastUpdatedIso)}" />`
+        );
+
+        const replaceByIdText = (src: string, id: string, text: string, classAttr?: string) => {
+          const rx = new RegExp(`(<[a-z0-9]+\\b[^>]*id="${id}"[^>]*>)([\\s\\S]*?)(<\\/[a-z0-9]+>)`, 'i');
+          return src.replace(rx, (_m, open: string, _inner: string, close: string) => {
+            const updatedOpen = classAttr ? open.replace(/class="[^"]*"/i, `class="${classAttr}"`) : open;
+            return `${updatedOpen}${escapeHtmlAttr(text)}${close}`;
+          });
+        };
+
+        html = replaceByIdText(html, 'fxStamp', `1 USD = ₹${fxRate.toFixed(2)} · €${usdToEur.toFixed(3)}`);
+        html = replaceByIdText(html, 'fxCardInr', fxRate.toFixed(2));
+        html = replaceByIdText(html, 'fxCardEur', usdToEur.toFixed(4));
+        html = replaceByIdText(html, 'kpiGlobal1Name', topActive.name);
+        html = replaceByIdText(html, 'kpiGlobal1Val', `$${Number(topActive.netWorthUsd).toFixed(1)}B`);
+        html = replaceByIdText(html, 'kpiIndia1Name', indiaLeader.name);
+        html = replaceByIdText(html, 'kpiIndia1Val', `$${Number(indiaLeader.netWorthUsd).toFixed(1)}B`);
+        html = replaceByIdText(html, 'kpiTop10Val', `$${exactTop10Usd.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B`);
+        html = replaceByIdText(html, 'stressTop10Out', `$${exactTop10Usd.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}B`);
+        html = replaceByIdText(html, 'stressIndia1Out', `$${Number(indiaLeader.netWorthUsd).toFixed(1)}B`);
+        if (topSurge) {
+          const sp = Number(topSurge.dailyChangePct || 0);
+          html = replaceByIdText(html, 'kpiMoverName', topSurge.name);
+          html = replaceByIdText(
+            html,
+            'kpiMoverDelta',
+            `${sp >= 0 ? '+' : ''}${sp.toFixed(2)}%`,
+            `mt-0.5 font-mono text-lg font-bold tabular-nums ${sp >= 0 ? 'text-gainGreen' : 'text-lossRed'}`
+          );
+        }
+        html = replaceByIdText(
+          html,
+          'faqNum1',
+          `${topActive.name} holds #1 globally at $${Number(topActive.netWorthUsd).toFixed(1)}B thanks to stakes in ${topActive.source}.`
+        );
+
+        html = html.replace(
+          /<!-- SYNC_CARD_STAMP_START -->[\s\S]*?<!-- SYNC_CARD_STAMP_END -->/,
+          () => `<!-- SYNC_CARD_STAMP_START -->\n          <div class="rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-[11px] text-gold" data-bw-sync-stamp>Last Synced: ${escapeHtmlAttr(lastUpdatedShort)}</div>\n          <!-- SYNC_CARD_STAMP_END -->`
+        );
+
+        if (topSurge && topDrop) {
+          const surgeDelta = Math.abs(Number(topSurge.dailyChangeUsd ?? (topSurge.netWorthUsd * Number(topSurge.dailyChangePct || 0)) / 100));
+          const dropDelta = Math.abs(Number(topDrop.dailyChangeUsd ?? (topDrop.netWorthUsd * Number(topDrop.dailyChangePct || 0)) / 100));
+          const marketBarHtml = `<!-- MARKET_PULSE_BAR_START -->
+      <div class="grid gap-2.5 sm:grid-cols-3 text-xs">
+        <button id="marketTopSurgeBtn" type="button" data-view-profile="${escapeHtmlAttr(topSurge.id)}" class="flex items-center justify-between gap-2 rounded-xl border border-gainGreen/30 bg-canvas px-3.5 py-2.5 text-left hover:border-gainGreen transition cursor-pointer">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gainGreen">▲ Biggest Surge Today</span>
+            <span id="marketTopSurgeName" class="block truncate font-semibold text-ink mt-0.5">${escapeHtmlAttr(topSurge.name)} (+$${surgeDelta.toFixed(2)}B)</span>
+          </div>
+          <span id="marketTopSurgeVal" class="font-mono font-bold text-gainGreen tabular-nums shrink-0">+${Number(topSurge.dailyChangePct || 0).toFixed(2)}%</span>
+        </button>
+
+        <button id="marketTopDropBtn" type="button" data-view-profile="${escapeHtmlAttr(topDrop.id)}" class="flex items-center justify-between gap-2 rounded-xl border border-lossRed/30 bg-canvas px-3.5 py-2.5 text-left hover:border-lossRed transition cursor-pointer">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-lossRed">▼ Biggest Drop Today</span>
+            <span id="marketTopDropName" class="block truncate font-semibold text-ink mt-0.5">${escapeHtmlAttr(topDrop.name)} (${Number(topDrop.dailyChangePct || 0) >= 0 ? '+' : '-'}$${dropDelta.toFixed(2)}B)</span>
+          </div>
+          <span id="marketTopDropVal" class="font-mono font-bold ${Number(topDrop.dailyChangePct || 0) < 0 ? 'text-lossRed' : 'text-gainGreen'} tabular-nums shrink-0">${Number(topDrop.dailyChangePct || 0).toFixed(2)}%</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas px-3.5 py-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gold">Live Stock Market Pulse</span>
+            <span id="marketBreadthText" class="block truncate font-semibold text-ink mt-0.5">${upCount} Surging · ${downCount} Dropping today</span>
+          </div>
+          <span class="font-mono text-[10px] font-bold text-gold border border-gold/40 rounded px-1.5 py-0.5 shrink-0">15m Live</span>
+        </div>
+      </div>
+      <!-- MARKET_PULSE_BAR_END -->`;
+          html = html.replace(/<!-- MARKET_PULSE_BAR_START -->[\s\S]*?<!-- MARKET_PULSE_BAR_END -->/, () => marketBarHtml);
+        }
+
+        const ssrLedgerRows = rows.slice(0, 25).map((b) => {
+          const legacy = Boolean(b.isLegacyEstate);
+          const pct = Number(b.dailyChangePct ?? 0);
+          const deltaUsd = Math.abs(Number(b.dailyChangeUsd ?? (b.netWorthUsd * pct) / 100));
+          const sign = pct >= 0 ? '+' : '-';
+          const pubUsd = Number(b.publicEquityUsd ?? 0);
+          const privUsd = Number(b.privateAssetsUsd ?? 0);
+          const perSec = legacy ? 0 : Math.max(10, Number(b.perSecondUsd ?? Math.round(b.netWorthUsd * 10.35)));
+          const pubLabel = String((b.verification?.publicSource as string) || (pubUsd > 0 ? `${b.primaryTicker || 'Stock'} Holdings` : 'Private Business'));
+          const tenderLabel = String((b.verification?.tenderBenchmark as string) || (privUsd > 0 ? 'Private Shares & Cash' : '—'));
+          return `<tr class="transition hover:bg-surfaceSoft/60">
+        <td class="sticky left-0 z-10 bg-surface px-3 sm:px-4 py-3.5 font-mono text-xs font-bold ${b.globalRank <= 3 || legacy ? 'text-gold' : 'text-mutedInk'} tabular-nums whitespace-nowrap">${legacy ? 'Estate' : `#${b.globalRank}`}</td>
+        <td class="px-4 py-3.5">
+          <div class="flex items-center gap-3">
+            <div class="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-hairline bg-canvas">
+              <img src="/images/avatars/${escapeHtmlAttr(b.id)}.jpg" alt="${escapeHtmlAttr(b.name)}" loading="lazy" class="h-full w-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="min-w-0">
+              <button type="button" data-view-profile="${escapeHtmlAttr(b.id)}" class="text-left block truncate font-display font-bold text-ink hover:text-gold">${escapeHtmlAttr(b.name)}</button>
+              <div class="text-xs text-mutedInk">${escapeHtmlAttr(b.countryName || b.country)} · ${escapeHtmlAttr(b.source)}</div>
+            </div>
+          </div>
+        </td>
+        <td class="px-4 py-3.5 text-right tabular-nums"><div class="font-mono font-bold text-gold">$${Number(b.netWorthUsd).toFixed(1)}B</div></td>
+        <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold tabular-nums ${legacy ? 'text-mutedInk' : (pct >= 0 ? 'text-gainGreen' : 'text-lossRed')}">${legacy ? '<div>Settled Trust</div><div class="text-[11px]">Dec 1, 2026</div>' : `<div>${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div><div class="text-[11px]">${sign}$${deltaUsd.toFixed(2)}B</div>`}</td>
+        <td class="px-4 py-3.5 text-right font-mono tabular-nums whitespace-nowrap">${legacy ? '<div class="text-xs font-bold text-gold">Legacy Estate</div><div class="text-[11px] text-mutedInk">$0/sec</div>' : `<div class="text-xs font-bold text-gainGreen" data-live-earned="${escapeHtmlAttr(b.id)}">+$0</div><div class="text-[11px] text-mutedInk">+$${perSec.toLocaleString('en-US')}/sec</div>`}</td>
+        <td class="px-4 py-3.5 max-w-[230px]"><div class="font-mono text-xs font-semibold text-ink tabular-nums">$${pubUsd.toFixed(2)}B <span class="text-mutedInk font-normal">(${escapeHtmlAttr(b.primaryTicker || 'PRIVATE')})</span></div><div class="truncate text-[11px] text-gold">${escapeHtmlAttr(pubLabel)}</div></td>
+        <td class="px-4 py-3.5 max-w-[210px]"><div class="font-mono text-xs font-semibold text-privateBlue tabular-nums">$${privUsd.toFixed(2)}B</div><div class="truncate text-[11px] text-mutedInk">${escapeHtmlAttr(tenderLabel)}</div></td>
+        <td class="px-4 py-3.5 text-right font-mono text-xs text-mutedInk tabular-nums">${legacy ? '1930–2026' : (b.age || '—')}</td>
+        <td class="px-4 py-3.5 text-right whitespace-nowrap"><button type="button" data-view-profile="${escapeHtmlAttr(b.id)}" class="mr-1.5 rounded-md bg-goldBtn px-2.5 py-1 text-[11px] font-bold text-goldInk hover:brightness-105 transition">View Detailed Profile</button><a href="/billionaire/${escapeHtmlAttr(b.id)}" class="rounded-md border border-hairline bg-canvas px-2 py-1 text-[11px] font-semibold text-mutedInk hover:border-gold hover:text-ink transition">Story &rarr;</a></td>
+      </tr>`;
+        }).join('\n');
+        html = html.replace(
+          /<!-- LEDGER_TBODY_START -->[\s\S]*?<!-- LEDGER_TBODY_END -->/,
+          () => `<!-- LEDGER_TBODY_START -->\n${ssrLedgerRows}\n<!-- LEDGER_TBODY_END -->`
+        );
+
+        const directoryRows = rows.map((b) => {
+          const inrCr = Math.round(Number(b.netWorthUsd) * fxRate * 100);
+          return `<tr class="hover:bg-surfaceSoft/50 transition"><td class="px-4 py-2 font-mono font-semibold ${b.isLegacyEstate || b.globalRank <= 3 ? 'text-gold' : 'text-mutedInk'} whitespace-nowrap">${b.isLegacyEstate ? `Estate #${b.globalRank}` : `#${b.globalRank}`}</td><td class="px-4 py-2"><a href="/billionaire/${escapeHtmlAttr(b.id)}" class="font-semibold text-ink hover:text-gold">${escapeHtmlAttr(b.name)}</a></td><td class="px-4 py-2 text-mutedInk whitespace-nowrap">${escapeHtmlAttr(b.countryName || b.country)}</td><td class="px-4 py-2 text-right font-mono text-gold tabular-nums whitespace-nowrap">$${Number(b.netWorthUsd).toFixed(1)}B</td><td class="px-4 py-2 text-right font-mono text-mutedInk tabular-nums whitespace-nowrap">₹${formatInrCroresSrv(inrCr)} Cr</td><td class="px-4 py-2 text-mutedInk">${escapeHtmlAttr(b.source)}</td></tr>`;
+        }).join('');
+        html = html.replace(
+          /<!-- COMPLETE_DIRECTORY_START -->[\s\S]*?<!-- COMPLETE_DIRECTORY_END -->/,
+          () => `<!-- COMPLETE_DIRECTORY_START -->\n  <section id="completeDirectorySection" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6">\n    <details class="bw-panel rounded-2xl overflow-hidden">\n      <summary class="cursor-pointer list-none px-6 py-4 flex flex-wrap items-center justify-between gap-2 hover:bg-surfaceSoft/50 transition">\n        <span id="completeDirectoryHeading" class="font-display text-sm sm:text-base font-bold text-ink">Complete Billionaire Net Worth Directory (${escapeHtmlAttr(lastUpdatedHuman)})</span>\n        <span class="font-mono text-[11px] text-gold">Show / Hide All ${rows.length} Synced Rows &darr;</span>\n      </summary>\n      <div class="bw-scroll-x overflow-x-auto border-t border-hairline">\n        <table class="w-full min-w-[680px] text-left text-xs">\n          <thead class="border-b border-hairline bg-surfaceSoft/70 text-mutedInk">\n            <tr><th class="px-4 py-2.5">Rank</th><th class="px-4 py-2.5">Name</th><th class="px-4 py-2.5">Country</th><th class="px-4 py-2.5 text-right">USD</th><th class="px-4 py-2.5 text-right">INR</th><th class="px-4 py-2.5">Source</th></tr>\n          </thead>\n          <tbody id="completeDirectoryTbody" class="divide-y divide-hairline">${directoryRows}</tbody>\n        </table>\n      </div>\n    </details>\n  </section>\n  <!-- COMPLETE_DIRECTORY_END -->`
+        );
+
+        const noscriptRows = rows.map((b) => {
+          const inrCr = Math.round(Number(b.netWorthUsd) * fxRate * 100);
+          return `<tr><td>${b.isLegacyEstate ? `Estate #${b.globalRank}` : `#${b.globalRank}`}</td><td><a href="/billionaire/${escapeHtmlAttr(b.id)}">${escapeHtmlAttr(b.name)}</a></td><td>${escapeHtmlAttr(b.countryName || b.country)}</td><td>$${Number(b.netWorthUsd).toFixed(1)}B</td><td>₹${formatInrCroresSrv(inrCr)} Cr</td><td>${escapeHtmlAttr(b.source)}</td></tr>`;
+        }).join('');
+        html = html.replace(
+          /<!-- NOSCRIPT_TABLE_START -->[\s\S]*?<!-- NOSCRIPT_TABLE_END -->/,
+          () => `<!-- NOSCRIPT_TABLE_START -->\n  <noscript><section style="max-width:1100px;margin:24px auto;padding:16px;color:inherit;"><h2>Complete Billionaire Net Worth Directory (${escapeHtmlAttr(lastUpdatedHuman)})</h2><table style="width:100%;border-collapse:collapse;"><thead><tr><th>Rank</th><th>Name</th><th>Country</th><th>USD</th><th>INR</th><th>Source</th></tr></thead><tbody>${noscriptRows}</tbody></table></section></noscript>\n  <!-- NOSCRIPT_TABLE_END -->`
+        );
+
+        const fallbackPayload = {
+          lastUpdated: lastUpdatedIso,
+          lastUpdatedFormatted: lastUpdatedHuman,
+          usdToInr: fxRate,
+          eurToUsd,
+          top10CombinedUSD: exactTop10Usd,
+          indiaTop5CombinedINR_Cr: rows.filter((b) => b.country === 'IN').slice(0, 5).reduce((s, b) => s + Math.round(Number(b.netWorthUsd) * fxRate * 100), 0),
+          billionaires: rows,
+        };
+        html = html.replace(
+          /<!-- BW_FALLBACK_DATA_START -->[\s\S]*?<!-- BW_FALLBACK_DATA_END -->/,
+          () => `<!-- BW_FALLBACK_DATA_START -->\n  <script id="bw-fallback-data" type="application/json">${safeJsonLd(fallbackPayload)}</script>\n  <!-- BW_FALLBACK_DATA_END -->`
+        );
+
+        html = replaceJsonLdByType(html, 'ItemList', {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'World & India Richest List: Global Top 10 Live Wealth Rankings',
+          numberOfItems: 10,
+          itemListElement: activeList.slice(0, 10).map((b) => ({
+            '@type': 'ListItem',
+            position: b.globalRank,
+            url: `https://www.billionairewatch.in/billionaire/${b.id}`,
+            name: `${b.name} ($${Number(b.netWorthUsd).toFixed(1)}B)`,
+          })),
+        });
+        html = replaceJsonLdByType(html, 'FAQPage', {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Who is #1 on the live billionaire net worth tracker right now?',
+              acceptedAnswer: { '@type': 'Answer', text: `${topActive.name} holds Rank #1 globally at $${Number(topActive.netWorthUsd).toFixed(1)}B USD as of ${lastUpdatedHuman}.` },
+            },
+            {
+              '@type': 'Question',
+              name: 'Who leads the India Richest List in INR Crores?',
+              acceptedAnswer: { '@type': 'Answer', text: `${indiaLeader.name} ranks #1 in India at ${formatInrLakhCrSrv(Math.round(Number(indiaLeader.netWorthUsd) * fxRate * 100))} ($${Number(indiaLeader.netWorthUsd).toFixed(1)}B USD).` },
+            },
+            {
+              '@type': 'Question',
+              name: 'What happened to Warren Buffett on the BillionaireWatch rankings?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Following Warren Buffett’s passing on December 1, 2026 at age 96, having already given $60B+ in his lifetime, ~99.5% of his final $157.5B Berkshire Hathaway estate went to charitable trusts. His profile moved to Legacy Estate #65, moving living ranks #7 through #64 up one spot.' },
+            },
+            {
+              '@type': 'Question',
+              name: 'Are real-time earnings per second paid out in cash?',
+              acceptedAnswer: { '@type': 'Answer', text: 'No. Per-second counters illustrate annualized paper-wealth velocity derived from underlying equity appreciation and compounding, rather than liquid cash payouts.' },
+            },
+            {
+              '@type': 'Question',
+              name: 'Can I simulate how a 20% market crash affects billionaire rankings?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Yes. The interactive What-If Equity Shock & USD/INR Stress Simulator on BillionaireWatch shocks public stakes by up to ±30% while leaving private tender valuations anchored and re-ranks the Top 10 live.' },
+            },
+            {
+              '@type': 'Question',
+              name: 'How are private companies like ByteDance or Red Bull valued?',
+              acceptedAnswer: { '@type': 'Answer', text: 'Unlisted holdings use dated institutional tender offer benchmarks, secondary share sale disclosures, and public peer EV/EBITDA multiples.' },
+            },
+          ],
+        });
+      }
+      sendSsrHtml(req, res, html);
+    } catch {
+      sendStaticFile(req, res, indexPath, next);
+    }
   });
   app.get(
     ['/profiles', '/about', '/analysis', '/articles', '/contact', '/disclaimer', '/privacy-policy', '/terms', '/spend-elon-money'],
@@ -1321,11 +1665,97 @@ Current User Question: ${prompt}`;
       return;
     }
     const candidate = path.join(LIVE_SITE_DIR, 'profiles', `${slug}.html`);
-    if (fs.existsSync(candidate)) {
-      sendStaticFile(req, res, candidate, next);
+    if (!fs.existsSync(candidate)) {
+      next();
       return;
     }
-    next();
+    try {
+      let html = fs.readFileSync(candidate, 'utf8');
+      const live = getSsrPayload();
+      const person = live?.all?.find((b) => b.id === slug);
+      if (person && live) {
+        const isLegacy = Boolean(person.isLegacyEstate);
+        const shortName = getCleanShortNameSrv(person.name, person.id);
+        const usdNum = Number(person.netWorthUsd);
+        const usdStr = `$${usdNum.toFixed(1)}B`;
+        const inrCompact = formatInrCompactSrv(person.netWorthInrCrore);
+        const inrLakhCr = formatInrLakhCrSrv(person.netWorthInrCrore);
+        const inrCrFull = `₹${formatInrCroresSrv(person.netWorthInrCrore)} Crore INR`;
+        const fxRate = Number(live.usdToInr || 92.99);
+        const perSecNum = isLegacy ? 0 : Math.max(10, Number(person.perSecondUsd ?? Math.round(usdNum * 10.35)));
+        const perSecFmt = perSecNum.toLocaleString('en-US');
+        const pubPct = Math.min(99, Math.max(1, Math.round((Number(person.publicEquityUsd || 0) / Math.max(0.1, usdNum || 1)) * 100)));
+        const countryAnchor = person.country === 'IN' ? 'india-pulse' : 'index';
+        const updatedHuman = new Date(live.lastUpdated).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC',
+        });
+
+        const pageTitle = `${shortName} Net Worth Today: ${usdStr} (${inrCompact}) | BillionaireWatch`;
+        const pageDesc = isLegacy
+          ? `Track ${shortName}'s settled net worth (${usdStr}) from SEC Form 4 filings. See charitable trust details ($0/sec) and Berkshire Hathaway stock holdings.`
+          : `Track ${shortName}'s live net worth (${usdStr}) updated daily from SEC & BSE/NSE filings. See real-time per-second earnings (+$${perSecFmt}/sec) and stock holdings.`;
+        const canonicalUrl = `https://www.billionairewatch.in/billionaire/${person.id}`;
+
+        const breadcrumbObj = {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.billionairewatch.in/' },
+            { '@type': 'ListItem', position: 2, name: person.countryName || person.country, item: `https://www.billionairewatch.in/#${countryAnchor}` },
+            { '@type': 'ListItem', position: 3, name: person.name, item: canonicalUrl },
+          ],
+        };
+        const faqObj = {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: `What is ${shortName}'s net worth today?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: isLegacy
+                  ? `${shortName}'s settled legacy estate is valued at ${usdStr} USD (${inrLakhCr} / ${inrCrFull}) at ₹${fxRate.toFixed(2)} per USD as of ${updatedHuman}. Archived at Legacy Estate #${person.globalRank} following his passing on December 1, 2026 (~99.5% goes to charitable trusts).`
+                  : `${shortName}'s live net worth today is ${usdStr} USD (${inrLakhCr} / ${inrCrFull}) at ₹${fxRate.toFixed(2)} per USD, ranking Global #${person.globalRank} as of ${updatedHuman}.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: `How much money does ${shortName} make per second?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: isLegacy
+                  ? `${shortName}'s legacy estate earns $0 per second because his Berkshire Hathaway shares are frozen in a settled charitable trust transition (~99.5% committed to philanthropy after $60B+ in lifetime giving).`
+                  : `${shortName} makes an estimated +$${perSecFmt} per second (about +$${Math.round(perSecNum * 60).toLocaleString('en-US')}/minute) in annualized paper-wealth velocity driven by stock compounding across ${person.source}.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: `Which companies and stocks make up ${shortName}'s wealth?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `Verified SEC EDGAR and BSE/NSE filings as of ${updatedHuman} show ${shortName}'s wealth (${pubPct}% public equity) comes primarily from ${summarizeStocksSrv(person)}.`,
+              },
+            },
+          ],
+        };
+
+        html = applyHeadSeo(html, {
+          title: pageTitle,
+          description: pageDesc,
+          canonicalUrl,
+          ogImage: `https://www.billionairewatch.in/images/og-billionaires/${person.id}.jpg`,
+        });
+        html = replaceJsonLdByType(html, 'BreadcrumbList', breadcrumbObj);
+        html = replaceJsonLdByType(html, 'FAQPage', faqObj);
+      }
+      sendSsrHtml(req, res, html);
+    } catch {
+      sendStaticFile(req, res, candidate, next);
+    }
   });
   app.get('/compare/:pair', (req: Request, res: Response, next: NextFunction) => {
     const pair = String(req.params.pair || '').toLowerCase();
@@ -1335,12 +1765,9 @@ Current User Question: ${prompt}`;
       return;
     }
     const preRendered = path.join(LIVE_SITE_DIR, 'compare', `${pair}.html`);
-    if (fs.existsSync(preRendered)) {
-      sendStaticFile(req, res, preRendered, next);
-      return;
-    }
     const indexPath = path.join(LIVE_SITE_DIR, 'index.html');
-    if (!fs.existsSync(indexPath)) {
+    const sourcePath = fs.existsSync(preRendered) ? preRendered : indexPath;
+    if (!fs.existsSync(sourcePath)) {
       next();
       return;
     }
@@ -1352,19 +1779,20 @@ Current User Question: ${prompt}`;
         .join(' ');
     let nameA = prettySlug(slugA);
     let nameB = prettySlug(slugB);
-    let pageTitle = `${nameA} vs ${nameB} Net Worth – Live Comparison`;
-    let summaryDesc = `Compare ${nameA} vs ${nameB} live net worth using SEC EDGAR & BSE/NSE filings, stock ownership breakdowns, INR conversion & per-second earnings.`;
+    const canonicalUrl = `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}`;
+    let pageTitle = `${nameA} vs ${nameB} Net Worth Live`;
+    let summaryDesc = `Compare ${nameA} vs ${nameB} live net worth from SEC & BSE/NSE filings. See stock ownership breakdowns, INR values & per-second earnings.`;
     let ogImage = 'https://www.billionairewatch.in/images/og-image.jpg';
-    let faqSchemaScript = '';
+    let schemaBlock = '';
 
     try {
-      const disk = readDiskFallbackPayload();
-      const map = new Map((disk?.all || []).map((b) => [b.id, b]));
+      const live = getSsrPayload();
+      const map = new Map((live?.all || []).map((b) => [b.id, b]));
       const a = map.get(slugA);
       const b = map.get(slugB);
-      if (a) nameA = a.name.replace(/\s*\(Estate.*?\)/, '').replace(/\s*& family/i, '').trim();
-      if (b) nameB = b.name.replace(/\s*\(Estate.*?\)/, '').replace(/\s*& family/i, '').trim();
-      if (a && b) {
+      if (a) nameA = getCleanShortNameSrv(a.name, slugA);
+      if (b) nameB = getCleanShortNameSrv(b.name, slugB);
+      if (a && b && live) {
         const worthA = `$${a.netWorthUsd.toFixed(1)}B`;
         const worthB = `$${b.netWorthUsd.toFixed(1)}B`;
         const gap = `$${Math.abs(a.netWorthUsd - b.netWorthUsd).toFixed(1)}B`;
@@ -1373,8 +1801,14 @@ Current User Question: ${prompt}`;
         const trailerName = leader === a ? nameB : nameA;
         const perSecA = a.isLegacyEstate ? 0 : Math.max(10, Number(a.perSecondUsd ?? Math.round(a.netWorthUsd * 10.35)));
         const perSecB = b.isLegacyEstate ? 0 : Math.max(10, Number(b.perSecondUsd ?? Math.round(b.netWorthUsd * 10.35)));
-        pageTitle = `${nameA} vs ${nameB} Net Worth (${worthA} vs ${worthB}) – Live Comparison`;
-        summaryDesc = `Compare ${nameA} (${worthA}) vs ${nameB} (${worthB}) live net worth using SEC EDGAR & BSE/NSE filings, stock ownership breakdowns (${gap} gap), INR values & per-second earnings.`;
+        const updatedHuman = new Date(live.lastUpdated).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC',
+        });
+        pageTitle = `${nameA} vs ${nameB} Net Worth (${worthA} vs ${worthB}) Live`;
+        summaryDesc = `Compare ${nameA} (${worthA}) vs ${nameB} (${worthB}) live net worth from SEC & BSE/NSE filings. See the ${gap} gap, INR values & per-second earnings.`;
         ogImage = `https://www.billionairewatch.in/images/og-billionaires/${leader.id}.jpg`;
         const faqObj = {
           '@context': 'https://schema.org',
@@ -1382,60 +1816,64 @@ Current User Question: ${prompt}`;
           mainEntity: [
             {
               '@type': 'Question',
-              name: `Who is richer right now: ${nameA} or ${nameB}?`,
-              acceptedAnswer: { '@type': 'Answer', text: `${leaderName} leads ${trailerName} by ${gap} USD (${nameA}: ${worthA} vs ${nameB}: ${worthB}).` }
+              name: `What is ${nameA} vs ${nameB}'s net worth today?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${leaderName} leads ${trailerName} by ${gap} USD as of ${updatedHuman}: ${nameA} is worth ${worthA} (${formatInrLakhCrSrv(a.netWorthInrCrore)}) and ${nameB} is worth ${worthB} (${formatInrLakhCrSrv(b.netWorthInrCrore)}).`,
+              },
             },
             {
               '@type': 'Question',
-              name: `How much do ${nameA} and ${nameB} earn per second?`,
-              acceptedAnswer: { '@type': 'Answer', text: `${nameA} averages +$${perSecA.toLocaleString('en-US')}/sec while ${nameB} averages +$${perSecB.toLocaleString('en-US')}/sec.` }
+              name: `How much money do ${nameA} and ${nameB} make per second?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${nameA} makes ${a.isLegacyEstate ? '$0/sec (Settled Charitable Trust)' : `+$${perSecA.toLocaleString('en-US')}/sec`}, while ${nameB} makes ${b.isLegacyEstate ? '$0/sec (Settled Charitable Trust)' : `+$${perSecB.toLocaleString('en-US')}/sec`} in annualized paper-wealth velocity.`,
+              },
             },
             {
               '@type': 'Question',
-              name: `What stocks do ${nameA} and ${nameB} own?`,
-              acceptedAnswer: { '@type': 'Answer', text: `${nameA}'s core stake is ${a.source} (${a.primaryTicker || 'Private'}) and ${nameB}'s core stake is ${b.source} (${b.primaryTicker || 'Private'}), verified via SEC EDGAR & BSE/NSE filings.` }
-            }
-          ]
+              name: `Which companies and stocks make up ${nameA} and ${nameB}'s wealth?`,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${nameA}'s wealth is anchored in ${summarizeStocksSrv(a)}, while ${nameB}'s wealth comes from ${summarizeStocksSrv(b)}, verified from SEC EDGAR and BSE/NSE filings.`,
+              },
+            },
+          ],
         };
         const breadcrumbObj = {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Live Billionaire Net Worth Tracker', item: 'https://www.billionairewatch.in/' },
-            { '@type': 'ListItem', position: 2, name: `${nameA} vs ${nameB}`, item: `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}` }
-          ]
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.billionairewatch.in/' },
+            { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://www.billionairewatch.in/#compare' },
+            { '@type': 'ListItem', position: 3, name: `${nameA} vs ${nameB}`, item: canonicalUrl },
+          ],
         };
-        faqSchemaScript = `<!-- SEO_SCHEMA_START -->\n  <script type="application/ld+json">${JSON.stringify(breadcrumbObj)}</script>\n  <script type="application/ld+json">${JSON.stringify(faqObj)}</script>\n  <!-- SEO_SCHEMA_END -->`;
+        const webPageObj = {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: pageTitle,
+          description: summaryDesc,
+          url: canonicalUrl,
+          dateModified: live.lastUpdated,
+        };
+        schemaBlock = `<!-- SEO_SCHEMA_START -->\n  <script type="application/ld+json">${safeJsonLd(breadcrumbObj)}</script>\n  <script type="application/ld+json">${safeJsonLd(webPageObj)}</script>\n  <script type="application/ld+json">${safeJsonLd(faqObj)}</script>\n  <!-- SEO_SCHEMA_END -->`;
       }
     } catch {
-      // fallback pretty names
+      // keep safe pretty fallback metadata
     }
 
-    const canonicalUrl = `https://www.billionairewatch.in/compare/${slugA}-vs-${slugB}`;
-    let html = fs.readFileSync(indexPath, 'utf8');
-    html = html
-      .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${pageTitle}</title>`)
-      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="description" content="${summaryDesc}" />`)
-      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:title" content="${pageTitle}" />`)
-      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:description" content="${summaryDesc}" />`)
-      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:url" content="${canonicalUrl}" />`)
-      .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta property="og:image" content="${ogImage}" />`)
-      .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:title" content="${pageTitle}" />`)
-      .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:description" content="${summaryDesc}" />`)
-      .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i, () => `<meta name="twitter:image" content="${ogImage}" />`)
-      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, () => `<link rel="canonical" href="${canonicalUrl}" />`);
-    if (faqSchemaScript) {
-      html = html.replace(/<!-- SEO_SCHEMA_START -->[\s\S]*?<!-- SEO_SCHEMA_END -->/, () => faqSchemaScript);
+    let html = fs.readFileSync(sourcePath, 'utf8');
+    html = applyHeadSeo(html, {
+      title: pageTitle,
+      description: summaryDesc,
+      canonicalUrl,
+      ogImage,
+    });
+    if (schemaBlock) {
+      html = html.replace(/<!-- SEO_SCHEMA_START -->[\s\S]*?<!-- SEO_SCHEMA_END -->/, () => schemaBlock);
     }
-
-    if (isPreviewHost(req)) {
-      html = injectPreviewDownloadBar(html, req);
-      res.setHeader('Cache-Control', 'no-store');
-    } else {
-      res.setHeader('Cache-Control', 'public, max-age=300');
-    }
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.status(200).send(html);
+    sendSsrHtml(req, res, html);
   });
 
   app.use((req: Request, res: Response, next: NextFunction) => {

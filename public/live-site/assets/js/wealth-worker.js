@@ -2,8 +2,8 @@
 'use strict';
 
 let currency = 'USD';
-let fxInr = 92.44;
-let fxEur = 0.9108;
+let fxInr = 92.99;
+let fxEur = 0.9142;
 let sessionStart = Date.now();
 let focusId = 'elon-musk';
 let modalId = null;
